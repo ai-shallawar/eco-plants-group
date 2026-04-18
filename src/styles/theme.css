@@ -1,0 +1,360 @@
+/* Eco Plants Group - Enhanced Theme & Design Tokens */
+
+/* ===== CSS Custom Properties (Design Tokens) ===== */
+:root {
+  /* === Brand Colors === */
+  --brand-primary: #059671;
+  --brand-primary-dark: #047863;
+  --brand-primary-light: #16a481;
+  --brand-primary-lighter: #d1fae8;
+  --brand-secondary: #0d926e;
+  --brand-secondary-dark: #0b7a5c;
+
+  /* === Accent Colors === */
+  --accent-warm: #f59240;
+  --accent-warm-dark: #d67b2a;
+  --accent-gold: #f59e0b;
+  --accent-gold-light: #fef3c7;
+
+  /* === Neutral Colors === */
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8ed;
+  --neutral-300: #cbd5e0;
+  --neutral-400: #94a0ac;
+  --neutral-500: #6b7278;
+  --neutral-600: #4b5561;
+  --neutral-700: #374151;
+  --neutral-800: #1f2937;
+  --neutral-900: #111827;
+
+  /* === Semantic Colors === */
+  --success: #10b87e;
+  --success-bg: #d1fae8;
+  --warning: #f59240;
+  --warning-bg: #fef3c7;
+  --error: #ef4444;
+  --error-bg: #fee2e2;
+  --info: #3b82f6;
+  --info-bg: #dbeafe;
+
+  /* === Background Colors === */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f0fdf5;
+  --bg-gradient-hero: linear-gradient(135deg, #024c3a 0%, #059671 100%);
+  --bg-gradient-card: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  --bg-gradient-primary: linear-gradient(135deg, #059671 0%, #0d926e 100%);
+  --bg-gradient-warm: linear-gradient(135deg, #f59240 0%, #d67b2a 100%);
+
+  /* === Text Colors === */
+  --text-heading: #1f2937;
+  --text-body: #4b5561;
+  --text-muted: #6b7278;
+  --text-light: #94a0ac;
+  --text-inverse: #ffffff;
+  --text-brand: #059671;
+
+  /* === Border Colors === */
+  --border-light: #e2e8ed;
+  --border-medium: #cbd5e0;
+  --border-brand: #a7f3d0;
+  --border-gold: #f59e0b;
+
+  /* === Shadow System === */
+  --shadow-xs: 0 1px 2px rgba(5, 150, 113, 0.05);
+  --shadow-sm: 0 2px 8px rgba(5, 150, 113, 0.08);
+  --shadow-md: 0 4px 20px rgba(5, 150, 113, 0.12);
+  --shadow-lg: 0 8px 30px rgba(5, 150, 113, 0.16);
+  --shadow-xl: 0 12px 40px rgba(5, 150, 113, 0.2);
+  --shadow-brand: 0 10px 15px rgba(20, 142, 83, 0.3);
+  --shadow-brand-hover: 0 15px 25px rgba(20, 142, 83, 0.4);
+  --shadow-gold: 0 8px 30px rgba(245, 158, 11, 0.15);
+  --shadow-gold-hover: 0 12px 40px rgba(245, 158, 11, 0.25);
+
+  /* === Border Radius === */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-full: 9999px;
+
+  /* === Transition Easing === */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* === Z-Index Layers === */
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-fixed: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+}
+
+/* ===== Hover Effect Classes ===== */
+
+/* Card Hover Effects */
+.hover-lift {
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hover-lift-strong:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Brand Hover Effect */
+.hover-brand {
+  transition: all var(--transition-base);
+}
+
+.hover-brand:hover {
+  box-shadow: var(--shadow-brand-hover);
+  transform: translateY(-2px);
+}
+
+/* Gold Hover Effect */
+.hover-gold:hover {
+  box-shadow: var(--shadow-gold-hover);
+  transform: translateY(-4px);
+  border-color: var(--border-gold) !important;
+}
+
+/* Scale Hover Effect */
+.hover-scale {
+  transition: transform var(--transition-spring);
+}
+
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+/* === Interactive Elements ===== */
+
+/* Button Hover States */
+.btn-primary {
+  background: var(--bg-gradient-primary);
+  color: var(--text-inverse);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-brand-hover);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 2px solid var(--brand-primary);
+  color: var(--brand-primary);
+  transition: all var(--transition-base);
+}
+
+.btn-outline:hover {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-brand);
+}
+
+/* Link Hover Effect */
+.link-branded {
+  color: var(--brand-primary);
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.link-branded::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--bg-gradient-primary);
+  transition: width var(--transition-base);
+}
+
+.link-branded:hover {
+  color: var(--brand-primary-dark);
+}
+
+.link-branded:hover::after {
+  width: 100%;
+}
+
+/* === Focus States (Accessibility) ===== */
+.focus-ring {
+  transition:
+    outline var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(5, 150, 113, 0.2);
+}
+
+/* === Background Hover Effects ===== */
+.bg-gradient-hover {
+  transition: background var(--transition-slow);
+}
+
+.bg-gradient-hover:hover {
+  background: var(--bg-gradient-primary);
+}
+
+/* === Text Gradient Animation ===== */
+.text-gradient-animated {
+  background: linear-gradient(
+    135deg,
+    var(--brand-primary) 0%,
+    var(--brand-secondary) 50%,
+    var(--brand-primary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: background-size var(--transition-slow);
+}
+
+.text-gradient-animated:hover {
+  background-size: 300% auto;
+}
+
+/* === Shimmer Loading Effect ===== */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* === Pulse Animation ===== */
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* === Glow Effect ===== */
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: var(--shadow-brand);
+  }
+  50% {
+    box-shadow: var(--shadow-brand-hover);
+  }
+}
+
+.glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* === Floating Animation ===== */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* === Ripple Effect ===== */
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: 0;
+}
+
+.ripple-effect:active::after {
+  animation: ripple 0.6s ease-out;
+}
+
+/* ===== Dark Mode Support ===== ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1a1f2e;
+    --bg-secondary: #0f172a;
+    --bg-tertiary: #1e293b;
+    --text-heading: #f1f5f9;
+    --text-body: #cbd5e0;
+    --text-muted: #94a0ac;
+    --neutral-200: #334155;
+    --neutral-300: #475569;
+    --border-light: #334155;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ===== Reduced Motion ===== ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

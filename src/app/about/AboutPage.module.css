@@ -1,0 +1,203 @@
+/* About Page Styles */
+.container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Hero Section */
+.heroSection {
+  background-color: #047863;
+  color: white;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.heroTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .heroTitle {
+    font-size: 3rem;
+  }
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  color: #a7f3d0;
+}
+
+/* Our Story Section */
+.storySection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.storyTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 2rem;
+}
+
+.storyContent {
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.storyContent p {
+  margin-bottom: 1rem;
+}
+
+/* Our Values Section */
+.valuesSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: #d1fae8;
+}
+
+.valuesTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .valuesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.valueCard {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.valueTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #047863;
+  margin-bottom: 0.75rem;
+}
+
+.valueDescription {
+  color: #4b5561;
+}
+
+/* Our Specialization Section */
+.specializationSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.specializationTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 2rem;
+}
+
+.specializationList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.specializationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.numberBadge {
+  background-color: #047863;
+  color: white;
+  border-radius: 1rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.specializationTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.specializationDescription {
+  color: #4b5561;
+}
+
+/* CTA Section */
+.ctaSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: #047863;
+  color: white;
+}
+
+.ctaTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.ctaSubtitle {
+  font-size: 1.25rem;
+  color: #a7f3d0;
+  margin-bottom: 2rem;
+}
+
+.ctaButtons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+.ctaButton.primary {
+  background-color: white;
+  color: #047863;
+}
+
+.ctaButton.secondary {
+  background-color: #16a481;
+}
+
+.ctaButton:hover {
+  background-color: #035f4d;
+}

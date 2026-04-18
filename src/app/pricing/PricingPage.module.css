@@ -1,0 +1,275 @@
+/* Pricing Page Styles */
+.container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Hero Section */
+.heroSection {
+  background-color: #047863;
+  color: white;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.heroTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  color: #a7f3d0;
+}
+
+/* Explanation Section */
+.explanationSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.explanationTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 2rem;
+}
+
+.explanationContent {
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.explanationContent p {
+  margin-bottom: 1rem;
+}
+
+.explanationContent ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.explanationContent li {
+  margin-bottom: 0.5rem;
+}
+
+/* Pricing Table Section */
+.pricingTableSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: #d1fae8;
+}
+
+.pricingGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .pricingGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pricingGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pricingCard {
+  background-color: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.cardHeader {
+  background: linear-gradient(135deg, #0d926e 0%, #047863 100%);
+  padding: 1.5rem;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+}
+
+.cardContent {
+  padding: 1.5rem;
+}
+
+.priceRangeTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.priceRange {
+  margin-bottom: 1rem;
+}
+
+.minPrice,
+.maxPrice {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #047863;
+}
+
+.priceSeparator {
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+  font-size: 1.25rem;
+  color: #6b7278;
+  font-weight: 500;
+}
+
+.pricePerFoot {
+  font-size: 0.875rem;
+  color: #6b7278;
+}
+
+.factorsSection {
+  background-color: #d1fae8;
+  border-radius: 1.5rem;
+  padding: 2rem;
+}
+
+.factorsTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+.factorsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .factorsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .factorsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.factorItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.checkmark {
+  color: #16a481;
+  margin-top: 0.25rem;
+}
+
+.factorText {
+  color: #4b5561;
+}
+
+/* Calculator Section */
+.calculatorSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.calculatorTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* FAQ Section */
+.faqSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: #d1fae8;
+}
+
+.faqTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 2rem;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.faqItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.faqQuestion {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.faqAnswer {
+  font-size: 1rem;
+  color: #4b5561;
+}
+
+/* Contact Section */
+.contactSection {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: #047863;
+  color: white;
+}
+
+.contactTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.contactSubtitle {
+  font-size: 1.25rem;
+  color: #a7f3d0;
+  margin-bottom: 2rem;
+}
+
+.contactButtons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.contactButton {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background-color: white;
+  color: #047863;
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+.contactButton:hover {
+  background-color: #f3f4f6;
+}
