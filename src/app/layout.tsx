@@ -7,7 +7,7 @@ import { SITE } from '@/lib/constants'
 import { businessSchema, JsonLd, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces' })
+const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', axes: ['opsz', 'SOFT'], display: 'swap' })
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {

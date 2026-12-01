@@ -1,7 +1,9 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { FAQS, PLANTS, SERVICES, STATS, SITE, TESTIMONIALS, waLink } from '@/lib/constants'
 import { AirIcon, ArrowIcon, SERVICE_ICONS, WhatsAppIcon } from './Icons'
-import { PlantArt } from './PlantArt'
+import { PLANT_PHOTOS } from '@/lib/media'
+import { CountUp } from './CountUp'
 import { Reveal } from './Reveal'
 
 export function Container({ children, className = '' }: { children: React.ReactNode; className?: string }) {
@@ -42,7 +44,9 @@ export function StatsStrip() {
       <Container className="grid grid-cols-2 divide-forest/10 md:grid-cols-4 md:divide-x">
         {STATS.map((s) => (
           <div key={s.label} className="px-2 py-6 text-center md:py-8">
-            <p className="font-display text-2xl text-forest md:text-3xl">{s.value}</p>
+            <p className="font-display text-2xl text-forest md:text-3xl">
+              <CountUp value={s.value} />
+            </p>
             <p className="mt-1 text-sm text-bark">{s.label}</p>
           </div>
         ))}
@@ -79,13 +83,30 @@ export function PlantCard({ plant, index = 0 }: { plant: (typeof PLANTS)[number]
   return (
     <Reveal delay={index * 70} className="h-full">
       <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white">
-        <div className="relative flex aspect-[4/3] items-end justify-center bg-gradient-to-b from-leaf-soft to-sand/60">
+        <div className="group/photo relative aspect-[4/5] overflow-hidden bg-leaf-soft" tabIndex={0}>
+          <Image
+            src={PLANT_PHOTOS[plant.id].src}
+            alt={PLANT_PHOTOS[plant.id].alt}
+            fill
+            sizes="(min-width: 1280px) 20vw, (min-width: 640px) 45vw, 100vw"
+            className="object-cover transition duration-700 group-hover/photo:scale-105 group-hover/photo:opacity-0 group-focus/photo:opacity-0"
+          />
+          <Image
+            src={PLANT_PHOTOS[plant.id].bulk}
+            alt={PLANT_PHOTOS[plant.id].bulkAlt}
+            fill
+            sizes="(min-width: 1280px) 20vw, (min-width: 640px) 45vw, 100vw"
+            className="scale-110 object-cover opacity-0 transition duration-700 group-hover/photo:scale-100 group-hover/photo:opacity-100 group-focus/photo:scale-100 group-focus/photo:opacity-100"
+          />
           {plant.featured && (
-            <span className="absolute left-4 top-4 rounded-full bg-forest px-3 py-1 text-xs font-semibold text-cream">
+            <span className="absolute left-4 top-4 rounded-full bg-forest px-3 py-1 text-xs font-semibold text-cream shadow">
               Our specialty
             </span>
           )}
-          <PlantArt id={plant.id} className="h-[88%] w-auto" />
+          <span className="absolute bottom-3 right-3 rounded-full bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-forest backdrop-blur transition group-hover/photo:bg-leaf group-hover/photo:text-forest-deep">
+            <span className="group-hover/photo:hidden">See it in bulk ↺</span>
+            <span className="hidden group-hover/photo:inline">Grown in bulk</span>
+          </span>
         </div>
         <div className="flex flex-1 flex-col p-5">
           <h3 className="text-xl text-forest">{plant.name}</h3>
@@ -160,14 +181,35 @@ export function CtaBand() {
   )
 }
 
-export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; title: string; text: string; children?: React.ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  text,
+  children,
+  media,
+}: {
+  eyebrow: string
+  title: string
+  text: string
+  children?: React.ReactNode
+  media?: React.ReactNode
+}) {
   return (
-    <section className="bg-forest text-cream">
-      <Container className="py-14 md:py-20">
-        <Eyebrow light>{eyebrow}</Eyebrow>
-        <h1 className="mt-3 max-w-3xl text-4xl leading-tight md:text-6xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-cream/75">{text}</p>
-        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+    <section className="relative overflow-hidden bg-forest text-cream">
+      <Container className={`py-14 md:py-20 ${media ? 'grid items-center gap-10 md:grid-cols-[1.3fr_1fr]' : ''}`}>
+        <div>
+          <div className="rise-in">
+            <Eyebrow light>{eyebrow}</Eyebrow>
+          </div>
+          <h1 className="rise-in mt-3 max-w-3xl text-4xl leading-tight [animation-delay:100ms] md:text-6xl">{title}</h1>
+          <p className="rise-in mt-5 max-w-2xl text-lg text-cream/75 [animation-delay:200ms]">{text}</p>
+          {children && <div className="rise-in mt-8 flex flex-wrap gap-3 [animation-delay:300ms]">{children}</div>}
+        </div>
+        {media && (
+          <div className="rise-in relative hidden aspect-[4/5] max-h-[460px] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-cream/10 [animation-delay:250ms] md:block">
+            {media}
+          </div>
+        )}
       </Container>
     </section>
   )

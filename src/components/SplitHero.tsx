@@ -2,8 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { PLANTS, SITE } from '@/lib/constants'
 import { ArrowIcon, CheckIcon } from './Icons'
-import { PlantArt } from './PlantArt'
-import { FarmScene, GardenScene } from './Scenes'
+import { FARM_PHOTO, PLANT_PHOTOS, VIDEOS } from '@/lib/media'
+import { AutoVideo } from './AutoVideo'
 
 /**
  * Two doors on one screen: Landscaping (left) and Bulk plants (right).
@@ -24,11 +24,11 @@ export function SplitHero() {
               priority
               className="flutter hidden h-16 w-auto md:block"
             />
-            <h1 className="text-[2rem] leading-[1.1] text-forest md:text-5xl">
+            <h1 className="rise-in text-[2rem] leading-[1.1] text-forest md:text-5xl">
               Beautiful gardens. <span className="italic text-leaf-dark">Cleaner air.</span>
             </h1>
           </div>
-          <p className="max-w-sm text-bark md:text-right">
+          <p className="rise-in max-w-sm text-bark [animation-delay:150ms] md:text-right">
             Bengaluru&apos;s Areca Palm farm &amp; landscaping team, since {SITE.established}. Choose what you need:
           </p>
         </div>
@@ -40,8 +40,13 @@ export function SplitHero() {
           href="/landscaping"
           className="group relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden px-6 py-7 text-cream md:min-h-[560px] md:p-12"
         >
-          <GardenScene className="absolute inset-0 -z-10 h-full w-full transition duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep via-forest-deep/60 to-transparent" />
+          <AutoVideo
+            src={VIDEOS.driveway.src}
+            poster={VIDEOS.driveway.poster}
+            label="A villa garden landscaped by Eco Plants Group"
+            className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-1000 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep via-forest-deep/55 to-forest-deep/10" />
           <span className="w-fit rounded-full bg-cream/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur">
             Eco Plants Group · Landscaping
           </span>
@@ -68,8 +73,17 @@ export function SplitHero() {
           href="/plants"
           className="group relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden px-6 py-7 text-forest md:min-h-[560px] md:p-12"
         >
-          <FarmScene className="absolute inset-0 -z-10 h-full w-full transition duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cream via-cream/80 to-transparent" />
+          <div className="absolute inset-0 -z-10 overflow-hidden">
+            <Image
+              src={FARM_PHOTO.src}
+              alt={FARM_PHOTO.alt}
+              fill
+              priority
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="kenburns object-cover"
+            />
+          </div>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-cream via-cream/85 to-cream/5" />
           <span className="w-fit rounded-full bg-forest px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cream">
             Eco Plants Hub · Bulk supply
           </span>
@@ -77,13 +91,14 @@ export function SplitHero() {
             Air-purifying plants, farm-direct in bulk
           </h2>
           <div className="mt-5 flex gap-2">
-            {PLANTS.map((p) => (
+            {PLANTS.map((p, i) => (
               <div
                 key={p.id}
                 title={p.name}
-                className="flex h-14 w-14 items-end justify-center rounded-2xl border border-forest/10 bg-white/80 md:h-16 md:w-16"
+                className="pop relative h-14 w-14 overflow-hidden rounded-2xl border-2 border-white shadow-md transition group-hover:-translate-y-1 md:h-16 md:w-16"
+                style={{ animationDelay: `${400 + i * 90}ms`, transitionDelay: `${i * 40}ms` }}
               >
-                <PlantArt id={p.id} className="h-[90%] w-auto" />
+                <Image src={PLANT_PHOTOS[p.id].src} alt="" fill sizes="64px" className="object-cover" />
               </div>
             ))}
           </div>

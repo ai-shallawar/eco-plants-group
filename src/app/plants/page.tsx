@@ -4,7 +4,9 @@ import { Container, Eyebrow, PageHero, PlantCard, SectionHeading } from '@/compo
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { CheckIcon, LeafIcon, TruckIcon, WhatsAppIcon } from '@/components/Icons'
 import { Reveal } from '@/components/Reveal'
+import { FarmPhoto, PlantTicker } from '@/components/Media'
 import { BUYERS, PLANTS, SITE, waLink } from '@/lib/constants'
+import { FARM_PHOTO } from '@/lib/media'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/plants' },
@@ -20,6 +22,7 @@ export default function PlantsPage() {
         eyebrow={`${SITE.hubName} · by Eco Plants Group`}
         title="Air-purifying plants, farm-direct in bulk"
         text="We grow a short list of the best indoor air-purifying plants in large numbers — led by our specialty, the Areca Palm."
+        media={<Image src={FARM_PHOTO.src} alt={FARM_PHOTO.alt} fill priority sizes="40vw" className="kenburns object-cover" />}
       >
         <a
           href={waLink('Hi Eco Plants Hub, I need plants in bulk. Plant: __ , Quantity: __ , Size: __ , Location: __')}
@@ -30,6 +33,7 @@ export default function PlantsPage() {
           <WhatsAppIcon /> Get bulk price on WhatsApp
         </a>
       </PageHero>
+      <PlantTicker />
 
       <section className="py-16 md:py-24">
         <Container>
@@ -72,9 +76,14 @@ export default function PlantsPage() {
             </ul>
           </Reveal>
           <Reveal delay={120}>
-            <div className="h-full rounded-3xl bg-cream p-8">
+            <FarmPhoto className="aspect-[4/3] md:aspect-auto md:h-full md:min-h-[420px]" />
+          </Reveal>
+        </Container>
+        <Container className="mt-12">
+          <Reveal>
+            <div className="rounded-3xl bg-cream p-6 md:p-8">
               <Eyebrow>Who buys from us</Eyebrow>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {BUYERS.map((b) => (
                   <li key={b} className="flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-forest">
                     <CheckIcon className="h-4 w-4 text-leaf-dark" /> {b}

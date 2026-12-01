@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { Container, CtaBand, Eyebrow, PageHero, StatsStrip } from '@/components/Blocks'
+import { WorkReels } from '@/components/Media'
 import { Reveal } from '@/components/Reveal'
+import { FARM_PHOTO } from '@/lib/media'
 import { SITE } from '@/lib/constants'
 
 export const metadata: Metadata = {
@@ -17,6 +19,7 @@ export default function AboutPage() {
         eyebrow="About us"
         title="Growers first. Landscapers second."
         text={`Growing Areca Palms and building gardens since ${SITE.established}.`}
+        media={<Image src={FARM_PHOTO.src} alt={FARM_PHOTO.alt} fill priority sizes="40vw" className="kenburns object-cover" />}
       />
       <StatsStrip />
       <section className="py-16 md:py-24">
@@ -42,6 +45,7 @@ export default function AboutPage() {
           </Reveal>
         </Container>
       </section>
+      <WorkReels />
       <CtaBand />
     </>
   )

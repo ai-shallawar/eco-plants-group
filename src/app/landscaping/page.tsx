@@ -3,7 +3,10 @@ import { Container, CtaBand, Eyebrow, PageHero, SectionHeading, ServiceGrid, Tes
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { Estimator } from '@/components/Estimator'
 import { WhatsAppIcon } from '@/components/Icons'
+import { AutoVideo } from '@/components/AutoVideo'
+import { WorkReels } from '@/components/Media'
 import { Reveal } from '@/components/Reveal'
+import { VIDEOS } from '@/lib/media'
 import { PROCESS, SERVICES, waLink } from '@/lib/constants'
 
 export const metadata: Metadata = {
@@ -20,6 +23,14 @@ export default function LandscapingPage() {
         eyebrow="Eco Plants Group · Landscaping"
         title="Landscaping for villas, hotels & offices"
         text="Indoor, outdoor and vertical gardens across Bengaluru — designed, planted and maintained by our own team."
+        media={
+          <AutoVideo
+            src={VIDEOS.pergola.src}
+            poster={VIDEOS.pergola.poster}
+            label={VIDEOS.pergola.title}
+            className="h-full w-full object-cover"
+          />
+        }
       >
         <a
           href={waLink('Hi Eco Plants Group, I would like a free site visit for landscaping.')}
@@ -42,6 +53,8 @@ export default function LandscapingPage() {
           </div>
         </Container>
       </section>
+
+      <WorkReels />
 
       <section id="estimate" className="scroll-mt-24 bg-white py-16 md:py-24">
         <Container className="grid items-start gap-10 lg:grid-cols-2">

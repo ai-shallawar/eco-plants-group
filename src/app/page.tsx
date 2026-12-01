@@ -13,6 +13,7 @@ import {
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { Estimator } from '@/components/Estimator'
 import { ArrowIcon, CheckIcon, LeafIcon, TruckIcon } from '@/components/Icons'
+import { FarmPhoto, PlantTicker, WorkReels } from '@/components/Media'
 import { Reveal } from '@/components/Reveal'
 import { SplitHero } from '@/components/SplitHero'
 import type { Metadata } from 'next'
@@ -70,6 +71,9 @@ export default function Home() {
         </Container>
       </section>
 
+      <WorkReels dark />
+      <PlantTicker />
+
       {/* Eco Plants Hub */}
       <section id="plants" className="bg-white py-16 md:py-24">
         <Container>
@@ -101,7 +105,7 @@ export default function Home() {
 
       {/* Farm story */}
       <section className="bg-forest py-16 text-cream md:py-24">
-        <Container className="grid items-center gap-10 md:grid-cols-2">
+        <Container className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
           <Reveal>
             <Eyebrow light>From our farm</Eyebrow>
             <h2 className="mt-3 text-3xl leading-tight md:text-5xl">
@@ -111,19 +115,22 @@ export default function Home() {
               Since {SITE.established}, Eco Plants Group has grown Areca Palms on our own farm in Kaggalipura.
               The same healthy plants go into our landscaping projects and our bulk orders — no middlemen.
             </p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              {[
+                { Icon: LeafIcon, t: 'Farm-grown', d: 'Healthy, acclimatised stock' },
+                { Icon: TruckIcon, t: 'Delivered', d: 'Bengaluru & beyond' },
+                { Icon: CheckIcon, t: 'Fair prices', d: 'Direct from the grower' },
+              ].map(({ Icon, t, d }) => (
+                <div key={t} className="rounded-2xl bg-cream/5 p-4 transition hover:bg-cream/10">
+                  <Icon className="h-6 w-6 text-leaf" />
+                  <p className="mt-2 font-display text-lg">{t}</p>
+                  <p className="text-sm text-cream/60">{d}</p>
+                </div>
+              ))}
+            </div>
           </Reveal>
-          <Reveal delay={120} className="grid gap-4 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-            {[
-              { Icon: LeafIcon, t: 'Farm-grown', d: 'Healthy, acclimatised stock' },
-              { Icon: TruckIcon, t: 'Delivered', d: 'Bengaluru & beyond' },
-              { Icon: CheckIcon, t: 'Fair prices', d: 'Direct from the grower' },
-            ].map(({ Icon, t, d }) => (
-              <div key={t} className="rounded-2xl bg-cream/5 p-5">
-                <Icon className="h-7 w-7 text-leaf" />
-                <p className="mt-3 font-display text-lg">{t}</p>
-                <p className="text-sm text-cream/60">{d}</p>
-              </div>
-            ))}
+          <Reveal delay={150}>
+            <FarmPhoto className="aspect-[4/5] md:aspect-[5/6]" />
           </Reveal>
         </Container>
       </section>
