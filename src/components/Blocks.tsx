@@ -229,7 +229,7 @@ export function Testimonials() {
           >
             <span className="font-display text-2xl">{SITE.google.rating}</span>
             <span className="text-[#e9b949]">★★★★★</span>
-            <span className="text-sm text-bark">{SITE.google.reviewCount} Google reviews →</span>
+            <span className="text-sm text-bark">Google rating →</span>
           </a>
         </Reveal>
         <div className="mt-12 grid gap-4 md:grid-cols-2">

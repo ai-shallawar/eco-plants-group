@@ -23,7 +23,6 @@ export const SITE = {
     profile: 'https://share.google/5KmstBt6CVDREJgxk',
     maps: 'https://www.google.com/maps/search/?api=1&query=Eco+Plants+Group+Kaggalipura',
     rating: 4.5,
-    reviewCount: 23,
   },
   hours: [
     { days: 'Mon – Fri', time: '8 AM – 8 PM' },
@@ -36,7 +35,7 @@ export const STATS = [
   { value: 'Since 2007', label: 'Growing & landscaping' },
   { value: '2,000+', label: 'Happy clients' },
   { value: '500+', label: 'Gardens built' },
-  { value: '4.5 ★', label: 'Google rating (23 reviews)' },
+  { value: '4.5 ★', label: 'Google rating' },
 ] as const
 
 /** Build a WhatsApp link with a ready-made message. */

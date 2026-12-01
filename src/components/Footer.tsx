@@ -72,7 +72,7 @@ export function Footer() {
             <li>Mon–Fri 8–8 · Sat 8–2</li>
             <li>
               <a href={SITE.google.profile} target="_blank" rel="noopener" className="hover:text-cream">
-                ★ {SITE.google.rating} · {SITE.google.reviewCount} Google reviews
+                ★ {SITE.google.rating} Google rating
               </a>
             </li>
           </ul>
