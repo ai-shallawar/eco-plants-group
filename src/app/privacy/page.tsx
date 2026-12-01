@@ -14,6 +14,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
     p: [
       'When you send an enquiry we receive the details you type in: your name, phone number, email (if given), the kind of project or plants you need, and any message.',
       'When you contact us on WhatsApp or by phone, we see your number and the messages you send.',
+      'We count website visits anonymously with Vercel Web Analytics (pages viewed, country, device type). It uses no cookies and does not identify you.',
       'We do not use advertising cookies or sell any data.',
     ],
   },
