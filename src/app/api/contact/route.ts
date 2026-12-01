@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import nodemailer from 'nodemailer'
 
 const TO_EMAIL = process.env.TO_EMAIL || 'info@ecoplantsgroup.in, ecoplantsgroup@gmail.com'
-const SMTP_USER = process.env.SMTP_USER || 'majairoidu@gmail.com'
+const SMTP_USER = process.env.SMTP_USER || ''
 const SMTP_PASS = process.env.SMTP_PASS || ''
 const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com'
 const SMTP_PORT = parseInt(process.env.SMTP_PORT || '587')
@@ -24,6 +24,9 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const { name, phone, kind } = body
+
+    // Spam trap filled in → pretend success, send nothing
+    if (body.company_site) return Response.json({ success: true })
 
     if (!name || !phone) {
       return Response.json({ error: 'Name and phone are required' }, { status: 400 })

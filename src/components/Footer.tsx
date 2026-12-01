@@ -89,6 +89,9 @@ export function Footer() {
                 {n.name}
               </Link>
             ))}
+            <Link href="/privacy" className="hover:text-cream">
+              Privacy
+            </Link>
           </nav>
         </div>
       </div>

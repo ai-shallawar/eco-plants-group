@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { PLANTS, SERVICES, waLink } from '@/lib/constants'
 import { CheckIcon, WhatsAppIcon } from './Icons'
@@ -43,6 +44,8 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
 
   return (
     <form onSubmit={onSubmit} className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
+      {/* Spam trap: hidden from people, bots fill it in */}
+      <input type="text" name="company_site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <div className="grid grid-cols-2 gap-1 rounded-full bg-cream p-1">
         {(
           [
@@ -131,6 +134,12 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
 
       <p className="mt-4 flex items-center justify-center gap-2 text-xs text-bark">
         <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> Faster? WhatsApp us — we reply in minutes.
+      </p>
+      <p className="mt-2 text-center text-xs text-bark/80">
+        We use your details only to reply to this enquiry.{' '}
+        <Link href="/privacy" className="underline hover:text-forest">
+          Privacy policy
+        </Link>
       </p>
     </form>
   )

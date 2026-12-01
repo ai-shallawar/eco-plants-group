@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/blog', 0.7],
     ['/about', 0.6],
     ['/contact', 0.6],
+    ['/privacy', 0.2],
   ]
   return [
     ...pages.map(([path, priority]) => ({

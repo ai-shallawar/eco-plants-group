@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Inter } from 'next/font/google'
+import { Inter, Playfair_Display } from 'next/font/google'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { MobileActionBar } from '@/components/MobileActionBar'
@@ -7,7 +7,7 @@ import { SITE } from '@/lib/constants'
 import { businessSchema, JsonLd, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', axes: ['opsz', 'SOFT'], display: 'swap' })
+const playfair = Playfair_Display({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-playfair', display: 'swap' })
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ export const viewport: Viewport = { themeColor: '#1f3a2b' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen">
         <JsonLd data={businessSchema} />
         <JsonLd data={websiteSchema} />
