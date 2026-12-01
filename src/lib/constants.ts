@@ -25,8 +25,8 @@ export const SITE = {
     rating: 4.5,
   },
   hours: [
-    { days: 'Mon – Fri', time: '8 AM – 8 PM' },
-    { days: 'Saturday', time: '8 AM – 2 PM' },
+    { days: 'Mon – Fri', time: '9 AM – 5 PM' },
+    { days: 'Saturday', time: '9 AM – 9 PM' },
     { days: 'Sunday', time: 'Closed' },
   ],
 } as const
