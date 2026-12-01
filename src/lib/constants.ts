@@ -11,7 +11,7 @@ export const SITE = {
     street: 'No. 147, 1st Block, Kaggalipura',
     city: 'Bengaluru',
     region: 'Karnataka',
-    pincode: '560082',
+    pincode: '560116',
   },
   phone: '+91 86600 39954',
   phoneRaw: '+918660039954',
