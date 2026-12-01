@@ -34,7 +34,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-leaf">Bulk Plants · {SITE.hubName}</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-leaf">Bulk Plants</p>
           <ul className="space-y-2 text-sm">
             {PLANTS.map((p) => (
               <li key={p.id}>
