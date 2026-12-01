@@ -72,7 +72,7 @@ export const POSTS: Post[] = [
         type: 'table',
         head: ['Space', 'Suggested plants'],
         rows: [
-          ['Reception / lobby', '2–4 large Areca Palms (4–6 ft)'],
+          ['Reception / lobby', '2–4 Areca Palms (medium up to 4.5 ft, or large 7–10 ft)'],
           ['Open workspace', '1 medium plant per 4–6 desks'],
           ['Cabins & meeting rooms', '1–2 Snake Plants or Peace Lilies'],
           ['Cafeteria / breakout', 'Spider Plants or Money Plants in hanging pots'],
@@ -135,7 +135,7 @@ export const POSTS: Post[] = [
       {
         type: 'cta',
         kind: 'plants',
-        text: 'Need healthy Areca Palms in 2–6 ft sizes? Get farm-direct bulk prices from Eco Plants Hub.',
+        text: 'Need healthy Areca Palms, from small (up to 1.5 ft) to large (7–10 ft)? Get farm-direct bulk prices from Eco Plants Hub.',
       },
     ],
   },

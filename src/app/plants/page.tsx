@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/plants' },
   title: 'Bulk Areca Palm & Air-Purifying Plants Supplier, Bengaluru — Eco Plants Hub',
   description:
-    'Farm-direct bulk supply of Areca Palm, Snake Plant, Spider Plant, Peace Lily and Money Plant for offices, builders, hotels and nurseries in Bengaluru.',
+    'Farm-direct bulk supply of Areca Palm (up to 10 ft), Snake Plant, Spider Plant, Peace Lily, Money Plant, Fern and Ribbon Grass for offices, builders, hotels and nurseries in Bengaluru.',
 }
 
 export default function PlantsPage() {
@@ -41,13 +41,13 @@ export default function PlantsPage() {
             <Image src="/brand/logo-butterfly.png" alt="" width={56} height={53} className="flutter h-12 w-auto" />
             <SectionHeading eyebrow="Our range" title="What we grow" />
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PLANTS.map((p, i) => (
               <PlantCard key={p.id} plant={p} index={i} />
             ))}
           </div>
           <p className="mt-6 text-sm text-bark">
-            Sizes are indicative and stock changes with the season — message us for current availability.
+            Stock changes with the season — message us for current availability and prices.
           </p>
         </Container>
       </section>

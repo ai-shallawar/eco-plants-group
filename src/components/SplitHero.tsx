@@ -90,12 +90,12 @@ export function SplitHero() {
           <h2 className="mt-3 text-[2rem] leading-tight md:mt-4 md:text-5xl">
             Air-purifying plants, farm-direct in bulk
           </h2>
-          <div className="mt-5 flex gap-2">
+          <div className="mt-5 flex -space-x-3">
             {PLANTS.map((p, i) => (
               <div
                 key={p.id}
                 title={p.name}
-                className="pop relative h-14 w-14 overflow-hidden rounded-2xl border-2 border-white shadow-md transition group-hover:-translate-y-1 md:h-16 md:w-16"
+                className="pop relative h-12 w-12 overflow-hidden rounded-full border-[3px] border-cream shadow-md transition-all duration-500 group-hover:mx-1 group-hover:-translate-y-1 md:h-16 md:w-16"
                 style={{ animationDelay: `${400 + i * 90}ms`, transitionDelay: `${i * 40}ms` }}
               >
                 <Image src={PLANT_PHOTOS[p.id].src} alt="" fill sizes="64px" className="object-cover" />

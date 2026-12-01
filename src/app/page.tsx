@@ -87,7 +87,7 @@ export default function Home() {
               See sizes & order <ArrowIcon />
             </Link>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PLANTS.map((p, i) => (
               <PlantCard key={p.id} plant={p} index={i} />
             ))}

@@ -81,9 +81,12 @@ export function ServiceGrid() {
 
 export function PlantCard({ plant, index = 0 }: { plant: (typeof PLANTS)[number]; index?: number }) {
   return (
-    <Reveal delay={index * 70} className="h-full">
+    <Reveal delay={index * 70} className={`h-full ${plant.featured ? 'sm:col-span-2' : ''}`}>
       <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white">
-        <div className="group/photo relative aspect-[4/5] overflow-hidden bg-leaf-soft" tabIndex={0}>
+        <div
+          className={`group/photo relative overflow-hidden bg-leaf-soft ${plant.featured ? 'aspect-[4/5] sm:aspect-[8/5]' : 'aspect-[4/5]'}`}
+          tabIndex={0}
+        >
           <Image
             src={PLANT_PHOTOS[plant.id].src}
             alt={PLANT_PHOTOS[plant.id].alt}

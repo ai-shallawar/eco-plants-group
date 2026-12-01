@@ -9,7 +9,7 @@ import { Reveal } from './Reveal'
 
 /** Three vertical clips of finished gardens. Swipe on mobile, row on desktop. */
 export function WorkReels({ dark = false }: { dark?: boolean }) {
-  const reels = [VIDEOS.driveway, VIDEOS.pergola, VIDEOS.balcony]
+  const reels = [VIDEOS.driveway, VIDEOS.arecaBed, VIDEOS.pergola, VIDEOS.balcony]
   return (
     <section className={`overflow-hidden py-16 md:py-24 ${dark ? 'bg-forest-deep text-cream' : 'bg-sand/50'}`}>
       <Container>
@@ -30,7 +30,7 @@ export function WorkReels({ dark = false }: { dark?: boolean }) {
           </Link>
         </div>
 
-        <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+        <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-4 md:overflow-visible md:px-0 md:pb-0">
           {reels.map((v, i) => (
             <Reveal key={v.src} delay={i * 120} className="w-[72%] shrink-0 snap-center sm:w-[46%] md:w-auto">
               <figure className="group">
@@ -57,7 +57,7 @@ export function WorkReels({ dark = false }: { dark?: boolean }) {
 
 /** Endless strip of the plant range — a quiet bit of motion between sections. */
 export function PlantTicker() {
-  const items = [...PLANTS, ...PLANTS, ...PLANTS, ...PLANTS]
+  const items = [...PLANTS, ...PLANTS]
   return (
     <div className="marquee-wrap overflow-hidden border-y border-forest/10 bg-white py-4" aria-hidden>
       <div className="marquee flex w-max items-center gap-10">

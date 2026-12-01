@@ -129,7 +129,7 @@ export const PROCESS = [
 // ── Plants (Eco Plants Hub) ─────────────────────────────────
 // Keep this list short (5–8). Areca Palm is always first.
 
-export type PlantId = 'areca' | 'snake' | 'spider' | 'peace-lily' | 'money-plant'
+export type PlantId = 'areca' | 'snake' | 'spider' | 'peace-lily' | 'money-plant' | 'fern' | 'ribbon-grass'
 
 export const PLANTS: {
   id: PlantId
@@ -146,7 +146,7 @@ export const PLANTS: {
     botanical: 'Dypsis lutescens',
     benefit: 'Our specialty. A natural humidifier that freshens large rooms and lobbies.',
     light: 'Bright, indirect light',
-    sizes: ['2 ft', '3 ft', '4 ft', '5 ft', '6 ft+'],
+    sizes: ['Small · up to 1.5 ft', 'Medium · up to 4.5 ft', 'Large · 7–10 ft'],
     featured: true,
   },
   {
@@ -155,7 +155,7 @@ export const PLANTS: {
     botanical: 'Sansevieria',
     benefit: 'Releases oxygen at night. Almost impossible to kill.',
     light: 'Low to bright light',
-    sizes: ['1 ft', '2 ft', '3 ft'],
+    sizes: ['Small · 0.5–1.5 ft', 'Medium · up to 3.5 ft'],
   },
   {
     id: 'spider',
@@ -163,7 +163,7 @@ export const PLANTS: {
     botanical: 'Chlorophytum comosum',
     benefit: 'Fast-growing and great in hanging pots and desks.',
     light: 'Bright, indirect light',
-    sizes: ['Small', 'Medium', 'Hanging'],
+    sizes: ['Small · up to 1.5 ft'],
   },
   {
     id: 'peace-lily',
@@ -179,7 +179,23 @@ export const PLANTS: {
     botanical: 'Epipremnum aureum (Pothos)',
     benefit: 'Trailing, hardy and loved in Indian homes.',
     light: 'Low to bright light',
-    sizes: ['Small', 'Medium', 'Totem / Moss stick'],
+    sizes: ['Small · up to 1.5 ft'],
+  },
+  {
+    id: 'fern',
+    name: 'Fern',
+    botanical: 'Nephrolepis exaltata (Boston Fern)',
+    benefit: 'Soft, lush fronds that add humidity. Lovely in hanging baskets and shaded corners.',
+    light: 'Medium, indirect light',
+    sizes: ['Small · up to 1.5 ft'],
+  },
+  {
+    id: 'ribbon-grass',
+    name: 'Ribbon Grass',
+    botanical: 'Chlorophytum laxum',
+    benefit: 'Hardy striped foliage for borders, edging and mass planting.',
+    light: 'Partial shade to bright light',
+    sizes: ['Small · up to 1.5 ft'],
   },
 ]
 

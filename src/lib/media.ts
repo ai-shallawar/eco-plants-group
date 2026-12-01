@@ -36,6 +36,18 @@ export const PLANT_PHOTOS: Record<PlantId, { src: string; bulk: string; alt: str
     alt: 'Trailing Money Plant on a wall shelf',
     bulkAlt: 'Money Plant grown on a moss stick',
   },
+  fern: {
+    src: '/images/plants/fern.webp',
+    bulk: '/images/plants/fern-bulk.webp',
+    alt: 'Two ferns in hanging baskets indoors',
+    bulkAlt: 'Fern in a hanging basket on a porch',
+  },
+  'ribbon-grass': {
+    src: '/images/plants/ribbon-grass.webp',
+    bulk: '/images/plants/ribbon-grass-bulk.webp',
+    alt: 'Ribbon Grass with white-striped leaves',
+    bulkAlt: 'A bed of Ribbon Grass planted in bulk',
+  },
 }
 
 export const FARM_PHOTO = {
@@ -57,6 +69,12 @@ export const VIDEOS = {
     poster: '/images/video/villa-pergola.webp',
     title: 'Villa pergola & potted garden',
     caption: 'Creeper pergola, hanging baskets, layered pots',
+  },
+  arecaBed: {
+    src: '/images/video/areca-bed.mp4',
+    poster: '/images/video/areca-bed.webp',
+    title: 'Areca Palm feature bed',
+    caption: 'Edging, mulch, pebbles, layered plants and garden lights',
   },
   balcony: {
     src: '/images/video/balcony.mp4',
@@ -100,6 +118,7 @@ export const WORK: WorkItem[] = [
     h: 1000,
   },
   { kind: 'video', category: 'villa', video: VIDEOS.pergola },
+  { kind: 'video', category: 'villa', video: VIDEOS.arecaBed },
   {
     kind: 'photo',
     category: 'vertical',
