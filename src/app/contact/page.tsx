@@ -37,12 +37,30 @@ export default function ContactPage() {
               <PhoneIcon className="h-8 w-8 text-leaf-dark" />
               <div>
                 <p className="font-display text-xl">{SITE.phone}</p>
-                <p className="text-bark">Call us</p>
+                <p className="text-bark">Call us · also {SITE.phone2}</p>
               </div>
             </a>
             <div className="rounded-3xl bg-white p-6 text-forest">
               <p className="font-display text-xl">Farm &amp; office</p>
-              <p className="text-bark">{SITE.location}</p>
+              <p className="text-bark">
+                {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.pincode}
+              </p>
+              <dl className="mt-4 grid grid-cols-2 gap-y-1 text-sm">
+                {SITE.hours.map((h) => (
+                  <div key={h.days} className="contents">
+                    <dt className="text-bark">{h.days}</dt>
+                    <dd className="font-medium">{h.time}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a href={SITE.google.maps} target="_blank" rel="noopener" className="rounded-full bg-forest px-4 py-2 text-sm font-semibold text-cream">
+                  Get directions
+                </a>
+                <a href={SITE.google.profile} target="_blank" rel="noopener" className="rounded-full border border-forest/15 px-4 py-2 text-sm font-semibold">
+                  ★ {SITE.google.rating} on Google
+                </a>
+              </div>
               <a href={`mailto:${SITE.email}`} className="mt-2 block text-leaf-dark">
                 {SITE.email}
               </a>

@@ -64,7 +64,18 @@ export function Footer() {
                 {SITE.email}
               </a>
             </li>
-            <li>{SITE.location}</li>
+            <li>{SITE.phone2}</li>
+            <li>
+              <a href={SITE.google.maps} target="_blank" rel="noopener" className="hover:text-cream">
+                {SITE.address.street}, {SITE.address.city} {SITE.address.pincode}
+              </a>
+            </li>
+            <li>Mon–Fri 8–8 · Sat 8–2</li>
+            <li>
+              <a href={SITE.google.profile} target="_blank" rel="noopener" className="hover:text-cream">
+                ★ {SITE.google.rating} · {SITE.google.reviewCount} Google reviews
+              </a>
+            </li>
           </ul>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FAQS, PLANTS, SERVICES, STATS, TESTIMONIALS, waLink } from '@/lib/constants'
+import { FAQS, PLANTS, SERVICES, STATS, SITE, TESTIMONIALS, waLink } from '@/lib/constants'
 import { AirIcon, ArrowIcon, SERVICE_ICONS, WhatsAppIcon } from './Icons'
 import { PlantArt } from './PlantArt'
 import { Reveal } from './Reveal'
@@ -178,6 +178,18 @@ export function Testimonials() {
     <section className="py-16 md:py-24">
       <Container>
         <SectionHeading eyebrow="What clients say" title="Loved by homeowners across Bengaluru" center />
+        <Reveal className="mt-6 flex justify-center">
+          <a
+            href={SITE.google.profile}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-3 rounded-full border border-forest/10 bg-white px-5 py-2.5 text-forest hover:border-leaf"
+          >
+            <span className="font-display text-2xl">{SITE.google.rating}</span>
+            <span className="text-[#e9b949]">★★★★★</span>
+            <span className="text-sm text-bark">{SITE.google.reviewCount} Google reviews →</span>
+          </a>
+        </Reveal>
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {TESTIMONIALS.map((t, i) => (
             <Reveal key={t.name} delay={i * 80} className="h-full">

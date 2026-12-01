@@ -7,19 +7,38 @@ export const SITE = {
   tagline: 'Make Your Dream Garden A Reality',
   established: 2007,
   location: 'Kaggalipura, Bengaluru',
+  address: {
+    street: 'No. 147, 1st Block, Kaggalipura',
+    city: 'Bengaluru',
+    region: 'Karnataka',
+    pincode: '560082',
+  },
   phone: '+91 86600 39954',
   phoneRaw: '+918660039954',
+  phone2: '+91 99459 77640',
+  phone2Raw: '+919945977640',
   whatsappNumber: '918660039954',
   email: 'info@ecoplantsgroup.in',
   altEmail: 'ecoplantsgroup@gmail.com',
   url: 'https://ecoplantsgroup.in',
+  google: {
+    profile: 'https://share.google/5KmstBt6CVDREJgxk',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Eco+Plants+Group+Kaggalipura',
+    rating: 4.5,
+    reviewCount: 23,
+  },
+  hours: [
+    { days: 'Mon – Fri', time: '8 AM – 8 PM' },
+    { days: 'Saturday', time: '8 AM – 2 PM' },
+    { days: 'Sunday', time: 'Closed' },
+  ],
 } as const
 
 export const STATS = [
   { value: 'Since 2007', label: 'Growing & landscaping' },
   { value: '2,000+', label: 'Happy clients' },
   { value: '500+', label: 'Gardens built' },
-  { value: 'Farm-direct', label: 'Our own nursery' },
+  { value: '4.5 ★', label: 'Google rating (23 reviews)' },
 ] as const
 
 /** Build a WhatsApp link with a ready-made message. */
