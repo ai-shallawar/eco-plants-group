@@ -1,151 +1,47 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import styles from './AboutPage.module.css'
-
-const APOSTROPHE = "'"
+import Image from 'next/image'
+import { Container, CtaBand, Eyebrow, PageHero, StatsStrip } from '@/components/Blocks'
+import { Reveal } from '@/components/Reveal'
+import { SITE } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title:
-    'About Us | Eco Plants Group - Areca Palm Landscaping Services in Bengaluru',
-  description:
-    'Learn about Eco Plants Group - Professional landscaping company since 2007 specializing in Areca Palm cultivation and garden design services.',
+  title: 'About Us — Areca Palm Growers & Landscapers Since 2007',
+  description: 'Eco Plants Group: Areca Palm farm and landscaping company in Kaggalipura, Bengaluru, since 2007.',
 }
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className={styles.heroSection}>
-        <div className={styles.container}>
-          <h1 className={styles.heroTitle}>About Eco Plants Group</h1>
-          <p className={styles.heroSubtitle}>
-            Professional landscaping company since 2007
-          </p>
-        </div>
+    <>
+      <PageHero
+        eyebrow="About us"
+        title="Growers first. Landscapers second."
+        text={`Growing Areca Palms and building gardens since ${SITE.established}.`}
+      />
+      <StatsStrip />
+      <section className="py-16 md:py-24">
+        <Container className="grid items-center gap-12 md:grid-cols-[1fr_1.4fr]">
+          <Reveal className="flex justify-center">
+            <Image src="/brand/logo-butterfly.png" alt="Eco Plants Group butterfly" width={320} height={305} className="flutter w-56 md:w-72" />
+          </Reveal>
+          <Reveal delay={120}>
+            <Eyebrow>Our story</Eyebrow>
+            <h2 className="mt-3 text-3xl text-forest md:text-4xl">{SITE.tagline}</h2>
+            <div className="mt-5 space-y-4 text-lg leading-relaxed text-bark">
+              <p>
+                Eco Plants Group started in {SITE.established} with Areca Palm farming in Kaggalipura, on the edge of
+                Bengaluru. As the farm grew, so did requests to design and build the gardens our plants were going into.
+              </p>
+              <p>
+                Today we do two things well: <strong className="text-forest">landscaping</strong> for villas, hotels and
+                offices, and <strong className="text-forest">bulk supply</strong> of a focused range of air-purifying
+                plants through Eco Plants Hub.
+              </p>
+              <p>Because we grow our own plants, our clients get healthier greenery and fairer prices.</p>
+            </div>
+          </Reveal>
+        </Container>
       </section>
-
-      {/* Our Story */}
-      <section className={styles.storySection}>
-        <div className={styles.container}>
-          <h2 className={styles.storyTitle}>Our Story</h2>
-          <div className={styles.storyContent}>
-            <p>
-              Eco Plants Group was established in 2007 in Bengaluru with a
-              vision to bring professional landscaping services to the city.
-              {'Over the years, we have evolved into India' +
-                APOSTROPHE +
-                's trusted Areca Palm'}
-              landscaping experts.
-            </p>
-            <p>
-              Our journey began with a simple idea: to create beautiful,
-              sustainable garden environments for people who want to enhance
-              their living and working spaces. We specialize in Areca Palm
-              cultivation and project-based landscaping services.
-            </p>
-            <p>
-              With 15+ years of experience, we have perfected our craft and now
-              offer comprehensive gardening solutions for villas, apartments,
-              commercial spaces, and more.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Values */}
-      <section className={styles.valuesSection}>
-        <div className={styles.container}>
-          <h2 className={styles.valuesTitle}>Our Values</h2>
-
-          <div className={styles.valuesGrid}>
-            {[
-              {
-                title: 'Expertise',
-                description:
-                  'Deep knowledge of Areca Palm cultivation and landscaping techniques.',
-              },
-              {
-                title: 'Quality',
-                description:
-                  'Premium plants and materials for long-lasting garden solutions.',
-              },
-              {
-                title: 'Service',
-                description:
-                  'End-to-end support from design to maintenance guidance.',
-              },
-            ].map((value, index) => (
-              <div key={index} className={styles.valueCard}>
-                <h3 className={styles.valueTitle}>{value.title}</h3>
-                <p className={styles.valueDescription}>{value.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Our Specialization */}
-      <section className={styles.specializationSection}>
-        <div className={styles.container}>
-          <h2 className={styles.specializationTitle}>Our Specialization</h2>
-
-          <div className={styles.specializationList}>
-            {[
-              {
-                title: 'Areca Palm Cultivation',
-                description:
-                  'Expertise in cultivating and supplying Areca Palm (Dypsis lutescens) for landscaping projects.',
-              },
-              {
-                title: 'Project-Based Landscaping',
-                description:
-                  'Pricing per square foot for comprehensive garden solutions.',
-              },
-              {
-                title: 'Bulk Plant Supply',
-                description:
-                  'Wholesale supply of premium plants for builders and commercial projects.',
-              },
-            ].map((item, index) => (
-              <div key={index} className={styles.specializationItem}>
-                <span className={styles.numberBadge}>{index + 1}</span>
-                <div>
-                  <h3 className={styles.specializationTitle}>{item.title}</h3>
-                  <p className={styles.specializationDescription}>
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className={styles.ctaSection}>
-        <div className={styles.container}>
-          <h2 className={styles.ctaTitle}>Ready to Transform Your Space?</h2>
-          <p className={styles.ctaSubtitle}>
-            Get a professional quote for your balcony garden, terrace garden, or
-            full landscaping project.
-          </p>
-
-          <div className={styles.ctaButtons}>
-            <Link
-              href="/contact"
-              className={`${styles.ctaButton} ${styles.primary}`}
-            >
-              <span>📝</span> Get Quote
-            </Link>
-            <a
-              href="tel:+918660039954"
-              className={`${styles.ctaButton} ${styles.secondary}`}
-            >
-              <span>📞</span> Call Now
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+      <CtaBand />
+    </>
   )
 }

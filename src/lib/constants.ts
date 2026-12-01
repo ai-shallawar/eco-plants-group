@@ -1,200 +1,208 @@
-// Eco Plants Group Constants
+// Eco Plants Group — single source of truth for site content.
+// Edit rates, plants and contact details here; every page reads from this file.
 
-export const SITE_INFO = {
+export const SITE = {
   name: 'Eco Plants Group',
-  tagline: 'Landscaping & Areca Palm Farming',
+  hubName: 'Eco Plants Hub',
+  tagline: 'Make Your Dream Garden A Reality',
   established: 2007,
   location: 'Kaggalipura, Bengaluru',
-  phone: '+91 8660039954',
+  phone: '+91 86600 39954',
+  phoneRaw: '+918660039954',
+  whatsappNumber: '918660039954',
   email: 'contact@ecoplantsgroup.com',
-}
+  url: 'https://ecoplantsgroup.com',
+} as const
+
+export const STATS = [
+  { value: 'Since 2007', label: 'Growing & landscaping' },
+  { value: '2,000+', label: 'Happy clients' },
+  { value: '500+', label: 'Gardens built' },
+  { value: 'Farm-direct', label: 'Our own nursery' },
+] as const
+
+/** Build a WhatsApp link with a ready-made message. */
+export const waLink = (message: string) =>
+  `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`
 
 export const NAVIGATION = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
-  { name: 'Services', href: '/services' },
-  { name: 'Wholesale Plants', href: '/wholesale-plants' },
+  { name: 'Landscaping', href: '/landscaping' },
+  { name: 'Bulk Plants', href: '/plants' },
   { name: 'Projects', href: '/projects' },
-  { name: 'Pricing', href: '/pricing' },
+  { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ] as const
 
-export const SERVICES = [
+// ── Landscaping ─────────────────────────────────────────────
+
+export type ServiceId =
+  | 'villa'
+  | 'office'
+  | 'hotel'
+  | 'vertical'
+  | 'terrace'
+  | 'indoor'
+
+/** Rates are ₹ per sq ft, "starting from" ranges. Confirm before going live. */
+export const SERVICES: {
+  id: ServiceId
+  title: string
+  short: string
+  description: string
+  rate: { min: number; max: number }
+}[] = [
   {
-    id: 'indoor-gardening',
-    title: 'Indoor Gardening',
+    id: 'villa',
+    title: 'Villa & Home Gardens',
+    short: 'Lawns, palms & pathways',
     description:
-      'Professional indoor plant landscaping for offices, homes, and commercial spaces with elegant plant arrangements.',
-    icon: 'indoor',
+      'Complete garden design for villas and independent homes — lawns, Areca palm borders, pathways, lighting and irrigation.',
+    rate: { min: 180, max: 500 },
   },
   {
-    id: 'balcony-gardening',
-    title: 'Balcony Gardening',
+    id: 'office',
+    title: 'Office & Corporate',
+    short: 'Green workspaces',
     description:
-      'Transform your balcony into a beautiful garden with our expert landscaping and plant installation services.',
-    icon: 'balcony',
+      'Indoor plant styling, reception greenery and campus landscaping, with monthly maintenance contracts.',
+    rate: { min: 200, max: 550 },
   },
   {
-    id: 'terrace-gardening',
-    title: 'Terrace Gardening',
+    id: 'hotel',
+    title: 'Hotels & Resorts',
+    short: 'Lobbies to poolside',
     description:
-      'Complete terrace garden solutions including plant supply, design, and irrigation setup for your top floor.',
-    icon: 'terrace',
+      'Premium planting for lobbies, courtyards and poolside areas, built to look perfect every day.',
+    rate: { min: 250, max: 700 },
   },
   {
-    id: 'vertical-gardening',
-    title: 'Vertical Gardening',
+    id: 'vertical',
+    title: 'Vertical Gardens',
+    short: 'Living green walls',
     description:
-      'Innovative vertical garden installations for walls and limited spaces with eco-friendly plant solutions.',
-    icon: 'vertical',
+      'Modular living walls with drip irrigation, indoors or outdoors. Big impact on small floor space.',
+    rate: { min: 450, max: 900 },
   },
   {
-    id: 'landscaping',
-    title: 'Landscaping',
+    id: 'terrace',
+    title: 'Terrace & Balcony',
+    short: 'Rooftop retreats',
     description:
-      'Comprehensive landscaping services for villas, apartments, and commercial spaces with custom garden design.',
-    icon: 'landscaping',
+      'Waterproof-safe terrace and balcony gardens with planters, lawns and seating corners.',
+    rate: { min: 150, max: 450 },
   },
   {
-    id: 'hardscaping',
-    title: 'Hardscaping',
+    id: 'indoor',
+    title: 'Indoor Plant Styling',
+    short: 'Cleaner air inside',
     description:
-      'Professional hardscape solutions integrating plants and natural elements with hard landscape structures.',
-    icon: 'hardscaping',
+      'Air-purifying plants placed and potted for homes and offices, with optional care visits.',
+    rate: { min: 120, max: 350 },
   },
-  {
-    id: 'irrigation-setup',
-    title: 'Irrigation Setup',
-    description:
-      'Automated irrigation systems for consistent plant health and low maintenance garden solutions.',
-    icon: 'irrigation',
-  },
+]
+
+export const PROCESS = [
+  { title: 'Free site visit', text: 'We see the space and listen to what you want.' },
+  { title: 'Design & quote', text: 'A clear design and a per-sq-ft quote. No surprises.' },
+  { title: 'We build it', text: 'Our own team plants with stock from our own farm.' },
+  { title: 'Care after', text: 'Maintenance plans so it stays green for years.' },
 ] as const
 
-export const WHOLESALE_PLANTS = [
+// ── Plants (Eco Plants Hub) ─────────────────────────────────
+// Keep this list short (5–8). Areca Palm is always first.
+
+export type PlantId = 'areca' | 'snake' | 'spider' | 'peace-lily' | 'money-plant'
+
+export const PLANTS: {
+  id: PlantId
+  name: string
+  botanical: string
+  benefit: string
+  light: string
+  sizes: string[]
+  featured?: boolean
+}[] = [
   {
-    id: 'areca-palm',
-    name: 'Areca Palm (Dypsis lutescens)',
-    description:
-      'The most popular plant for modern landscaping due to elegant appearance and air-purifying properties.',
-    type: 'main',
+    id: 'areca',
+    name: 'Areca Palm',
+    botanical: 'Dypsis lutescens',
+    benefit: 'Our specialty. A natural humidifier that freshens large rooms and lobbies.',
+    light: 'Bright, indirect light',
+    sizes: ['2 ft', '3 ft', '4 ft', '5 ft', '6 ft+'],
+    featured: true,
   },
   {
-    id: 'red-dracaena',
-    name: 'Red Dracaena',
-    description:
-      'Vibrant red-colored plant ideal for adding color contrast to garden designs.',
-    type: 'main',
+    id: 'snake',
+    name: 'Snake Plant',
+    botanical: 'Sansevieria',
+    benefit: 'Releases oxygen at night. Almost impossible to kill.',
+    light: 'Low to bright light',
+    sizes: ['1 ft', '2 ft', '3 ft'],
   },
   {
-    id: 'fern',
-    name: 'Fern',
-    description:
-      'Natural green plant that provides excellent texture and volume to garden landscapes.',
-    type: 'main',
+    id: 'spider',
+    name: 'Spider Plant',
+    botanical: 'Chlorophytum comosum',
+    benefit: 'Fast-growing and great in hanging pots and desks.',
+    light: 'Bright, indirect light',
+    sizes: ['Small', 'Medium', 'Hanging'],
   },
   {
     id: 'peace-lily',
     name: 'Peace Lily',
-    description:
-      'Elegant white plant that brings a sophisticated look to any garden or indoor space.',
-    type: 'main',
+    botanical: 'Spathiphyllum',
+    benefit: 'Elegant white blooms that thrive in office light.',
+    light: 'Low to medium light',
+    sizes: ['1 ft', '2 ft', '3 ft'],
   },
+  {
+    id: 'money-plant',
+    name: 'Money Plant',
+    botanical: 'Epipremnum aureum (Pothos)',
+    benefit: 'Trailing, hardy and loved in Indian homes.',
+    light: 'Low to bright light',
+    sizes: ['Small', 'Medium', 'Totem / Moss stick'],
+  },
+]
+
+export const BUYERS = [
+  'Offices & IT parks',
+  'Hotels & restaurants',
+  'Builders & apartments',
+  'Nurseries & resellers',
+  'Event decorators',
+  'Corporate gifting',
 ] as const
 
-export const PROJECT_TYPES = [
-  { id: 'balcony-garden', name: 'Balcony Garden' },
-  { id: 'terrace-garden', name: 'Terrace Garden' },
-  { id: 'landscaping', name: 'Landscaping' },
-  { id: 'vertical-garden', name: 'Vertical Garden' },
-  { id: 'hardscaping', name: 'Hardscaping' },
+// ── Projects ─────────────────────────────────────────────────
+// Real project photos + details go here when available.
+
+export const PROJECT_CATEGORIES = [
+  { id: 'villa', title: 'Villas & homes', text: 'Lawns, palm borders, pathways and lighting.' },
+  { id: 'office', title: 'Offices', text: 'Reception greenery, desks and campus courtyards.' },
+  { id: 'hotel', title: 'Hotels & resorts', text: 'Lobbies, courtyards and poolside planting.' },
+  { id: 'vertical', title: 'Vertical gardens', text: 'Living walls indoors and outdoors.' },
 ] as const
 
-export const PRICING = {
-  baseRates: {
-    'balcony-garden': { min: 150, max: 350 },
-    'terrace-garden': { min: 200, max: 450 },
-    landscaping: { min: 180, max: 500 },
-    'vertical-garden': { min: 220, max: 600 },
-    hardscaping: { min: 250, max: 700 },
-  } as const,
-
-  factors: [
-    'Site condition and accessibility',
-    'Design complexity and customization',
-    'Plant selection and quality',
-    'Irrigation system requirements',
-    'Materials and infrastructure used',
-  ] as const,
-} as const
-
-export const PROCESS_STEPS = [
+export const FAQS = [
   {
-    step: 1,
-    title: 'Site Visit',
-    description:
-      'Our team visits your site to assess the area and understand requirements.',
+    q: 'Do you supply plants without landscaping?',
+    a: 'Yes. Eco Plants Hub supplies plants in bulk straight from our farm to offices, builders, nurseries and decorators — no landscaping job needed.',
   },
   {
-    step: 2,
-    title: 'Area Measurement',
-    description: 'Accurate square footage calculation for precise quotation.',
+    q: 'What is the minimum order for bulk plants?',
+    a: 'Tell us what you need on WhatsApp. We quote for small bulk orders too, and prices drop as quantity goes up.',
   },
   {
-    step: 3,
-    title: 'Design Planning',
-    description: 'Custom garden design based on your space and preferences.',
+    q: 'How is landscaping priced?',
+    a: 'Per square foot, depending on the type of garden, plants and materials. The site visit and quote are free.',
   },
   {
-    step: 4,
-    title: 'Quotation',
-    description: 'Detailed cost breakdown based on your requirements.',
+    q: 'Which areas do you serve?',
+    a: 'All of Bengaluru and nearby towns for landscaping. Bulk plants can be delivered across Karnataka and neighbouring states.',
   },
   {
-    step: 5,
-    title: 'Installation',
-    description: 'Professional installation of plants and garden system.',
-  },
-  {
-    step: 6,
-    title: 'Maintenance Guidance',
-    description: 'Ongoing support and maintenance recommendations.',
+    q: 'Do you maintain the garden afterwards?',
+    a: 'Yes, we offer weekly or monthly maintenance plans for homes, offices and hotels.',
   },
 ] as const
-
-export const SEO = {
-  title: 'Eco Plants Group | Areca Palm Landscaping Services in Bengaluru',
-  description:
-    'Professional landscaping company in Bengaluru specializing in Areca Palm cultivation, balcony garden, terrace garden, vertical garden and per sqft garden development services.',
-  keywords:
-    'landscaping Bangalore, areca palm supplier Bangalore, terrace garden Bangalore, balcony garden Bangalore, vertical garden Bangalore',
-  primaryKeywords: [
-    'landscaping services Bengaluru',
-    'areca palm suppliers Bangalore',
-    'balcony garden setup Bangalore',
-    'terrace garden designers Bangalore',
-    'vertical garden installation Bangalore',
-    'landscape contractors Bangalore',
-    'garden development Bangalore',
-    'indoor plant landscaping Bangalore',
-  ],
-  secondaryKeywords: [
-    'areca palm wholesale Bangalore',
-    'commercial landscaping Bangalore',
-    'garden irrigation setup Bangalore',
-    'modern landscaping Bangalore',
-    'luxury garden design Bangalore',
-    'hardscape contractors Bangalore',
-  ],
-  longTailKeywords: [
-    'cost of balcony garden per sqft Bangalore',
-    'terrace garden price per sqft Bangalore',
-    'vertical garden installation cost Bangalore',
-    'areca palm bulk supplier Bangalore',
-    'landscape design cost per sqft Bangalore',
-  ],
-} as const
-
-export const SOCIAL_LINKS = {
-  whatsapp: 'https://wa.me/8660039954',
-} as const

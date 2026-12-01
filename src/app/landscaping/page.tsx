@@ -1,0 +1,113 @@
+import type { Metadata } from 'next'
+import { Container, CtaBand, Eyebrow, PageHero, SectionHeading, ServiceGrid } from '@/components/Blocks'
+import { EnquiryForm } from '@/components/EnquiryForm'
+import { Estimator } from '@/components/Estimator'
+import { WhatsAppIcon } from '@/components/Icons'
+import { Reveal } from '@/components/Reveal'
+import { PROCESS, SERVICES, waLink } from '@/lib/constants'
+
+export const metadata: Metadata = {
+  title: 'Landscaping Company in Bengaluru — Villas, Hotels, Offices & Vertical Gardens',
+  description:
+    'Indoor, outdoor and vertical garden landscaping in Bengaluru, priced per sq ft. Free site visit. Plants from our own farm.',
+}
+
+export default function LandscapingPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Eco Plants Group · Landscaping"
+        title="Landscaping for villas, hotels & offices"
+        text="Indoor, outdoor and vertical gardens across Bengaluru — designed, planted and maintained by our own team."
+      >
+        <a
+          href={waLink('Hi Eco Plants Group, I would like a free site visit for landscaping.')}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 font-semibold text-forest-deep"
+        >
+          <WhatsAppIcon /> Book free site visit
+        </a>
+        <a href="#estimate" className="rounded-full border border-cream/30 px-6 py-3.5 font-semibold">
+          Estimate cost
+        </a>
+      </PageHero>
+
+      <section className="py-16 md:py-24">
+        <Container>
+          <SectionHeading eyebrow="Services" title="What we build" />
+          <div className="mt-10">
+            <ServiceGrid />
+          </div>
+        </Container>
+      </section>
+
+      <section id="estimate" className="scroll-mt-24 bg-white py-16 md:py-24">
+        <Container className="grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              eyebrow="Pricing"
+              title="Simple per-sq-ft pricing"
+              text="Starting rates below. The final price depends on site condition, design, plant sizes, materials and irrigation."
+            />
+            <Reveal className="mt-8 overflow-hidden rounded-2xl border border-forest/10">
+              <table className="w-full text-left">
+                <thead className="bg-cream text-sm text-bark">
+                  <tr>
+                    <th className="px-5 py-3 font-medium">Space</th>
+                    <th className="px-5 py-3 font-medium">₹ / sq ft</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SERVICES.map((s) => (
+                    <tr key={s.id} className="border-t border-forest/10">
+                      <td className="px-5 py-3 text-forest">{s.title}</td>
+                      <td className="px-5 py-3 font-semibold text-forest">
+                        {s.rate.min} – {s.rate.max}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Reveal>
+          </div>
+          <Reveal delay={120}>
+            <Estimator />
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <Container>
+          <SectionHeading eyebrow="Process" title="From site visit to green" center />
+          <div className="mt-12 grid gap-4 md:grid-cols-4">
+            {PROCESS.map((p, i) => (
+              <Reveal key={p.title} delay={i * 80}>
+                <div className="h-full rounded-3xl border border-forest/10 bg-white p-6">
+                  <p className="font-display text-4xl text-leaf">0{i + 1}</p>
+                  <p className="mt-3 font-display text-xl text-forest">{p.title}</p>
+                  <p className="mt-2 text-bark">{p.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-16 md:py-24">
+        <Container className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <Eyebrow>Get started</Eyebrow>
+            <h2 className="mt-3 text-3xl text-forest md:text-5xl">Free site visit &amp; quote</h2>
+            <p className="mt-4 text-lg text-bark">
+              Share a few details and we&apos;ll call you back to fix a convenient time.
+            </p>
+          </div>
+          <EnquiryForm defaultKind="landscaping" />
+        </Container>
+      </section>
+
+      <CtaBand />
+    </>
+  )
+}

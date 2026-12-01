@@ -1,92 +1,146 @@
-import type { Metadata } from 'next'
+import Link from 'next/link'
+import {
+  Container,
+  CtaBand,
+  Eyebrow,
+  Faq,
+  PlantCard,
+  SectionHeading,
+  ServiceGrid,
+  StatsStrip,
+} from '@/components/Blocks'
+import { EnquiryForm } from '@/components/EnquiryForm'
+import { Estimator } from '@/components/Estimator'
+import { ArrowIcon, CheckIcon, LeafIcon, TruckIcon } from '@/components/Icons'
+import { Reveal } from '@/components/Reveal'
+import { SplitHero } from '@/components/SplitHero'
+import { BUYERS, PLANTS, PROCESS, SITE } from '@/lib/constants'
 
-export const metadata: Metadata = {
-  title: 'Eco Plants Group | Areca Palm Landscaping Services in Bengaluru',
-  description:
-    'Professional landscaping company in Bengaluru specializing in Areca Palm cultivation, balcony garden, terrace garden, vertical garden and per sqft garden development services.',
-  keywords:
-    'landscaping Bangalore, areca palm supplier Bangalore, terrace garden Bangalore, balcony garden Bangalore, vertical garden Bangalore',
-}
-
-import { Hero } from '@/components/Hero'
-import { Services } from '@/components/Services'
-import { Pricing } from '@/components/Pricing'
-import { ContactFormSection } from '@/components/ContactFormSection'
-
-export default function HomePage() {
+export default function Home() {
   return (
     <>
-      <Hero />
+      <SplitHero />
+      <StatsStrip />
 
-      {/* Core Expertise Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 max-w-3xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-            India&rsquo;s Trusted Areca Palm Landscaping Experts
-          </h2>
-          <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-            Areca Palm (Dypsis lutescens) is widely used in modern landscaping
-            due to its elegant appearance and air-purifying properties.
-          </p>
+      {/* Landscaping */}
+      <section id="landscaping" className="py-16 md:py-24">
+        <Container>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Landscaping"
+              title="Any space, made green"
+              text="Design, planting and care for homes and businesses — using plants grown on our own farm."
+            />
+            <Link href="/landscaping" className="inline-flex items-center gap-2 font-semibold text-forest hover:gap-3">
+              All landscaping services <ArrowIcon />
+            </Link>
+          </div>
+          <div className="mt-10">
+            <ServiceGrid />
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              'Indoor spaces',
-              'Villa landscapes',
-              'Office interiors',
-              'Balcony gardens',
-              'Terrace gardens',
-              'Commercial landscapes',
-            ].map((item, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
-                <p className="text-gray-700">{item}</p>
-              </div>
+          <div className="mt-16 grid items-start gap-10 lg:grid-cols-2">
+            <Reveal>
+              <Eyebrow>How it works</Eyebrow>
+              <h3 className="mt-3 text-3xl text-forest md:text-4xl">Four simple steps</h3>
+              <ol className="mt-8 space-y-6">
+                {PROCESS.map((p, i) => (
+                  <li key={p.title} className="flex gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest font-display text-cream">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <p className="font-display text-lg text-forest">{p.title}</p>
+                      <p className="text-bark">{p.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+            <Reveal delay={120}>
+              <Estimator />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* Eco Plants Hub */}
+      <section id="plants" className="bg-white py-16 md:py-24">
+        <Container>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Eco Plants Hub · Bulk supply"
+              title="Air-purifying plants we grow & supply in bulk"
+              text="A short list, grown in large numbers. Healthy, acclimatised and ready for offices, homes and projects."
+            />
+            <Link href="/plants" className="inline-flex items-center gap-2 font-semibold text-forest hover:gap-3">
+              See sizes & order <ArrowIcon />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {PLANTS.map((p, i) => (
+              <PlantCard key={p.id} plant={p} index={i} />
             ))}
           </div>
-        </div>
+          <Reveal className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-cream px-6 py-4 text-sm text-forest">
+            <span className="font-semibold">We supply:</span>
+            {BUYERS.map((b) => (
+              <span key={b} className="flex items-center gap-1.5">
+                <CheckIcon className="h-4 w-4 text-leaf-dark" /> {b}
+              </span>
+            ))}
+          </Reveal>
+        </Container>
       </section>
 
-      <Services />
+      {/* Farm story */}
+      <section className="bg-forest py-16 text-cream md:py-24">
+        <Container className="grid items-center gap-10 md:grid-cols-2">
+          <Reveal>
+            <Eyebrow light>From our farm</Eyebrow>
+            <h2 className="mt-3 text-3xl leading-tight md:text-5xl">
+              We grow it ourselves. That&apos;s the difference.
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-cream/75">
+              Since {SITE.established}, Eco Plants Group has grown Areca Palms on our own farm in Kaggalipura.
+              The same healthy plants go into our landscaping projects and our bulk orders — no middlemen.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="grid gap-4 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+            {[
+              { Icon: LeafIcon, t: 'Farm-grown', d: 'Healthy, acclimatised stock' },
+              { Icon: TruckIcon, t: 'Delivered', d: 'Bengaluru & beyond' },
+              { Icon: CheckIcon, t: 'Fair prices', d: 'Direct from the grower' },
+            ].map(({ Icon, t, d }) => (
+              <div key={t} className="rounded-2xl bg-cream/5 p-5">
+                <Icon className="h-7 w-7 text-leaf" />
+                <p className="mt-3 font-display text-lg">{t}</p>
+                <p className="text-sm text-cream/60">{d}</p>
+              </div>
+            ))}
+          </Reveal>
+        </Container>
+      </section>
 
-      {/* Per Sqft Pricing Section */}
-      <Pricing />
-
-      {/* Call To Action */}
-      <section className="py-16 bg-linear-to-r from-green-700 to-teal-600 text-white">
-        <div className="container mx-auto px-4 text-center max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Get Professional Landscaping Consultation
-          </h2>
-          <p className="text-green-100 mb-8 text-lg">
-            Transform your spaces with our expert landscaping services
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href={`tel:+918660039954`}
-              className="inline-flex items-center px-6 py-3 bg-white text-green-700 rounded-lg font-semibold transition-all duration-300 hover:scale-105 shadow-lg"
-            >
-              <span className="mr-2">📞</span> Call Now
-            </a>
-            <a
-              href="https://wa.me/8660039954"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 bg-green-500 hover:bg-green-400 text-white rounded-lg font-semibold transition-all duration-300 hover:scale-105 shadow-lg"
-            >
-              <span className="mr-2">💬</span> WhatsApp
-            </a>
-            <a
-              href="/contact"
-              className="inline-flex items-center px-6 py-3 bg-teal-700 hover:bg-teal-600 text-white rounded-lg font-semibold transition-all duration-300 hover:scale-105 shadow-lg"
-            >
-              <span className="mr-2">📝</span> Get Quote
-            </a>
+      {/* FAQ + form */}
+      <section id="enquire" className="py-16 md:py-24">
+        <Container className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHeading eyebrow="Questions" title="Good to know" />
+            <div className="mt-8">
+              <Faq />
+            </div>
           </div>
-        </div>
+          <div>
+            <SectionHeading eyebrow="Enquire" title="Tell us what you need" />
+            <div className="mt-8">
+              <EnquiryForm />
+            </div>
+          </div>
+        </Container>
       </section>
 
-      <ContactFormSection />
+      <CtaBand />
     </>
   )
 }
