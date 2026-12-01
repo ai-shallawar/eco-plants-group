@@ -15,8 +15,6 @@ export const SITE = {
   },
   phone: '+91 86600 39954',
   phoneRaw: '+918660039954',
-  phone2: '+91 99459 77640',
-  phone2Raw: '+919945977640',
   whatsappNumber: '918660039954',
   email: 'info@ecoplantsgroup.in',
   altEmail: 'ecoplantsgroup@gmail.com',

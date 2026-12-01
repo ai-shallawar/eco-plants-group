@@ -64,7 +64,6 @@ export function Footer() {
                 {SITE.email}
               </a>
             </li>
-            <li>{SITE.phone2}</li>
             <li>
               <a href={SITE.google.maps} target="_blank" rel="noopener" className="hover:text-cream">
                 {SITE.address.street}, {SITE.address.city} {SITE.address.pincode}

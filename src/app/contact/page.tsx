@@ -37,7 +37,7 @@ export default function ContactPage() {
               <PhoneIcon className="h-8 w-8 text-leaf-dark" />
               <div>
                 <p className="font-display text-xl">{SITE.phone}</p>
-                <p className="text-bark">Call us · also {SITE.phone2}</p>
+                <p className="text-bark">Call us</p>
               </div>
             </a>
             <div className="rounded-3xl bg-white p-6 text-forest">

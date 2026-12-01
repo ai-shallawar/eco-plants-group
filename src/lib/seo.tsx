@@ -16,7 +16,7 @@ export const businessSchema = {
   logo: abs('/brand/logo-full.png'),
   image: abs('/opengraph-image'),
   foundingDate: String(SITE.established),
-  telephone: [SITE.phoneRaw, SITE.phone2Raw],
+  telephone: SITE.phoneRaw,
   hasMap: SITE.google.maps,
   sameAs: [SITE.google.profile],
   openingHoursSpecification: [
