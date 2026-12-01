@@ -5,7 +5,7 @@ import { EnquiryForm } from '@/components/EnquiryForm'
 import { CheckIcon, LeafIcon, TruckIcon, WhatsAppIcon } from '@/components/Icons'
 import { Reveal } from '@/components/Reveal'
 import { FarmPhoto, PlantTicker } from '@/components/Media'
-import { BUYERS, PLANTS, SITE, waLink } from '@/lib/constants'
+import { BUYERS, PLANTS, PRICE_TIERS, SITE, waLink } from '@/lib/constants'
 import { FARM_PHOTO } from '@/lib/media'
 
 export const metadata: Metadata = {
@@ -48,6 +48,59 @@ export default function PlantsPage() {
           </div>
           <p className="mt-6 text-sm text-bark">
             Stock changes with the season — message us for current availability and prices.
+          </p>
+        </Container>
+      </section>
+
+      {/* Bulk pricing — tiers, no fixed prices */}
+      <section id="pricing" className="scroll-mt-24 bg-forest py-16 text-cream md:py-24">
+        <Container>
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <Eyebrow light>Bulk pricing</Eyebrow>
+            <h2 className="mt-3 text-3xl leading-tight md:text-5xl">The best price, straight from the grower</h2>
+            <p className="mt-4 text-lg text-cream/75">
+              No nursery or middleman in between, so our prices are among the best in the market. The more you
+              order, the lower the price per plant.
+            </p>
+          </Reveal>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {PRICE_TIERS.map((t, i) => (
+              <Reveal key={t.name} delay={i * 100} className="h-full">
+                <div
+                  className={`relative flex h-full flex-col rounded-3xl p-7 transition hover:-translate-y-1 ${
+                    'popular' in t && t.popular ? 'bg-leaf text-forest-deep shadow-2xl' : 'bg-cream/5 ring-1 ring-cream/10'
+                  }`}
+                >
+                  {'popular' in t && t.popular && (
+                    <span className="absolute -top-3 left-7 rounded-full bg-cream px-3 py-1 text-xs font-semibold text-forest">
+                      Most popular
+                    </span>
+                  )}
+                  <p className="text-sm font-semibold uppercase tracking-wider opacity-70">{t.name}</p>
+                  <p className="mt-2 font-display text-3xl">{t.qty}</p>
+                  <p className={`mt-2 flex-1 ${'popular' in t && t.popular ? 'text-forest-deep/80' : 'text-cream/70'}`}>{t.text}</p>
+                  <p className="mt-5 flex items-center gap-2 text-sm font-semibold">
+                    <CheckIcon className="h-4 w-4" />
+                    {i === 0 ? 'Farm-direct price' : i === 1 ? 'Lower price per plant' : 'Our lowest price per plant'}
+                  </p>
+                  <a
+                    href={waLink(`Hi Eco Plants Hub, I need ${t.qty.toLowerCase()}. Plant: __ , Size: __ , Location: __`)}
+                    target="_blank"
+                    rel="noopener"
+                    className={`mt-6 flex items-center justify-center gap-2 rounded-full py-3 font-semibold transition ${
+                      'popular' in t && t.popular
+                        ? 'bg-forest-deep text-cream hover:bg-forest'
+                        : 'bg-cream text-forest hover:bg-white'
+                    }`}
+                  >
+                    <WhatsAppIcon className="h-4 w-4" /> Get my price
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-sm text-cream/60">
+            Prices depend on plant, size and quantity. Send us your list on WhatsApp and we&apos;ll reply with a quote.
           </p>
         </Container>
       </section>

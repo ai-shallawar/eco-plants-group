@@ -83,9 +83,14 @@ export default function Home() {
               title="Air-purifying plants we grow & supply in bulk"
               text="A short list, grown in large numbers. Healthy, acclimatised and ready for offices, homes and projects."
             />
-            <Link href="/plants" className="inline-flex items-center gap-2 font-semibold text-forest hover:gap-3">
-              See sizes & order <ArrowIcon />
-            </Link>
+            <div className="flex flex-col items-start gap-3 md:items-end">
+              <span className="rounded-full bg-leaf-soft px-4 py-1.5 text-sm font-semibold text-leaf-dark">
+                Best farm-direct prices · bigger orders pay less
+              </span>
+              <Link href="/plants#pricing" className="inline-flex items-center gap-2 font-semibold text-forest hover:gap-3">
+                See sizes & bulk pricing <ArrowIcon />
+              </Link>
+            </div>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PLANTS.map((p, i) => (

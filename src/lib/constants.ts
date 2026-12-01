@@ -199,6 +199,14 @@ export const PLANTS: {
   },
 ]
 
+// Bulk pricing — no fixed rupee prices on the site (prices depend on size,
+// quantity and season). Tiers show that bigger orders get a better rate.
+export const PRICE_TIERS = [
+  { name: 'Starter', qty: 'Up to 100 plants', text: 'Homes, small offices and shops.' },
+  { name: 'Bulk', qty: '100 – 500 plants', text: 'Offices, restaurants and apartment projects.', popular: true },
+  { name: 'Wholesale', qty: '500+ plants', text: 'Builders, nurseries, resellers and large projects.' },
+] as const
+
 export const BUYERS = [
   'Offices & IT parks',
   'Hotels & restaurants',
