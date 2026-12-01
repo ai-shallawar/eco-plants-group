@@ -171,7 +171,7 @@ export const PLANTS: {
     botanical: 'Spathiphyllum',
     benefit: 'Elegant white blooms that thrive in office light.',
     light: 'Low to medium light',
-    sizes: ['1 ft', '2 ft', '3 ft'],
+    sizes: ['Up to 2 ft'],
   },
   {
     id: 'money-plant',
@@ -192,7 +192,7 @@ export const PLANTS: {
   {
     id: 'ribbon-grass',
     name: 'Ribbon Grass',
-    botanical: 'Chlorophytum laxum',
+    botanical: 'Chlorophytum comosum (spider plant family)',
     benefit: 'Hardy striped foliage for borders, edging and mass planting.',
     light: 'Partial shade to bright light',
     sizes: ['Small · up to 1.5 ft'],
