@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import nodemailer from 'nodemailer'
 
-const TO_EMAIL = process.env.TO_EMAIL || 'majairoidu@gmail.com'
+const TO_EMAIL = process.env.TO_EMAIL || 'info@ecoplantsgroup.in, ecoplantsgroup@gmail.com'
 const SMTP_USER = process.env.SMTP_USER || 'majairoidu@gmail.com'
 const SMTP_PASS = process.env.SMTP_PASS || ''
 const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com'
@@ -47,11 +47,11 @@ export async function POST(request: NextRequest) {
       )
       .join('')
 
-    const subject = `${isPlants ? '🌿 Bulk plant enquiry' : '🏡 Landscaping enquiry'} — ${esc(name)}`
+    const subject = `${isPlants ? '🌿 Bulk plant enquiry' : '🏡 Landscaping enquiry'} — ${String(name).replace(/[\r\n]/g, ' ').slice(0, 80)}`
     const html = `<div style="font-family:sans-serif;max-width:600px;margin:auto">
-      <h2 style="color:#1f3a2b">${subject}</h2>
+      <h2 style="color:#1f3a2b">${esc(subject)}</h2>
       <table style="width:100%;border-collapse:collapse">${table}</table>
-      <p style="color:#888;font-size:12px">Sent from ecoplantsgroup website · ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>
+      <p style="color:#888;font-size:12px">Sent from ecoplantsgroup.in · ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>
     </div>`
 
     await transporter.sendMail({ from: `"${FROM_NAME}" <${SMTP_USER}>`, to: TO_EMAIL, subject, html })

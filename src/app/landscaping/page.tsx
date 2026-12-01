@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Container, CtaBand, Eyebrow, PageHero, SectionHeading, ServiceGrid } from '@/components/Blocks'
+import { Container, CtaBand, Eyebrow, PageHero, SectionHeading, ServiceGrid, Testimonials } from '@/components/Blocks'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { Estimator } from '@/components/Estimator'
 import { WhatsAppIcon } from '@/components/Icons'
@@ -7,6 +7,7 @@ import { Reveal } from '@/components/Reveal'
 import { PROCESS, SERVICES, waLink } from '@/lib/constants'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/landscaping' },
   title: 'Landscaping Company in Bengaluru — Villas, Hotels, Offices & Vertical Gardens',
   description:
     'Indoor, outdoor and vertical garden landscaping in Bengaluru, priced per sq ft. Free site visit. Plants from our own farm.',
@@ -93,6 +94,8 @@ export default function LandscapingPage() {
           </div>
         </Container>
       </section>
+
+      <Testimonials />
 
       <section className="bg-white py-16 md:py-24">
         <Container className="grid gap-10 lg:grid-cols-2">

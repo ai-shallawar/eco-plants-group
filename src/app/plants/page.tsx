@@ -7,6 +7,7 @@ import { Reveal } from '@/components/Reveal'
 import { BUYERS, PLANTS, SITE, waLink } from '@/lib/constants'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/plants' },
   title: 'Bulk Areca Palm & Air-Purifying Plants Supplier, Bengaluru — Eco Plants Hub',
   description:
     'Farm-direct bulk supply of Areca Palm, Snake Plant, Spider Plant, Peace Lily and Money Plant for offices, builders, hotels and nurseries in Bengaluru.',

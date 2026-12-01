@@ -4,6 +4,7 @@ import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { MobileActionBar } from '@/components/MobileActionBar'
 import { SITE } from '@/lib/constants'
+import { businessSchema, JsonLd, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces' })
@@ -31,38 +32,21 @@ export const metadata: Metadata = {
     description:
       'Gardens for villas, hotels & offices. Areca Palm and air-purifying plants in bulk, straight from our Bengaluru farm.',
     type: 'website',
+    locale: 'en_IN',
     siteName: SITE.name,
   },
+  twitter: { card: 'summary_large_image' },
+  formatDetection: { telephone: true },
 }
 
 export const viewport: Viewport = { themeColor: '#1f3a2b' }
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LandscapingBusiness',
-  name: SITE.name,
-  slogan: SITE.tagline,
-  foundingDate: String(SITE.established),
-  telephone: SITE.phoneRaw,
-  email: SITE.email,
-  url: SITE.url,
-  areaServed: 'Bengaluru',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Kaggalipura, Bengaluru',
-    addressRegion: 'Karnataka',
-    addressCountry: 'IN',
-  },
-}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body className="min-h-screen">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={businessSchema} />
+        <JsonLd data={websiteSchema} />
         <Navbar />
         <main className="pb-16 md:pb-0">{children}</main>
         <Footer />

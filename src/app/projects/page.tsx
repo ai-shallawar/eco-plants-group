@@ -5,6 +5,7 @@ import { Reveal } from '@/components/Reveal'
 import { PROJECT_CATEGORIES, waLink } from '@/lib/constants'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/projects' },
   title: 'Projects — Villa, Office, Hotel & Vertical Garden Landscaping',
   description: 'Landscaping projects by Eco Plants Group across Bengaluru.',
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FAQS, PLANTS, SERVICES, STATS, waLink } from '@/lib/constants'
+import { FAQS, PLANTS, SERVICES, STATS, TESTIMONIALS, waLink } from '@/lib/constants'
 import { AirIcon, ArrowIcon, SERVICE_ICONS, WhatsAppIcon } from './Icons'
 import { PlantArt } from './PlantArt'
 import { Reveal } from './Reveal'
@@ -168,6 +168,41 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
         <h1 className="mt-3 max-w-3xl text-4xl leading-tight md:text-6xl">{title}</h1>
         <p className="mt-5 max-w-2xl text-lg text-cream/75">{text}</p>
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      </Container>
+    </section>
+  )
+}
+
+export function Testimonials() {
+  return (
+    <section className="py-16 md:py-24">
+      <Container>
+        <SectionHeading eyebrow="What clients say" title="Loved by homeowners across Bengaluru" center />
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {TESTIMONIALS.map((t, i) => (
+            <Reveal key={t.name} delay={i * 80} className="h-full">
+              <figure className="flex h-full flex-col rounded-3xl border border-forest/10 bg-white p-6 md:p-8">
+                <div className="flex gap-0.5 text-[#e9b949]" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <svg key={s} viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden>
+                      <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" />
+                    </svg>
+                  ))}
+                </div>
+                <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-ink/85">“{t.quote}”</blockquote>
+                <figcaption className="mt-6 flex items-center gap-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-leaf-soft font-display text-lg text-leaf-dark">
+                    {t.name[0]}
+                  </span>
+                  <span>
+                    <span className="block font-semibold text-forest">{t.name}</span>
+                    <span className="block text-sm text-bark">{t.role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
       </Container>
     </section>
   )

@@ -8,17 +8,23 @@ import {
   SectionHeading,
   ServiceGrid,
   StatsStrip,
+  Testimonials,
 } from '@/components/Blocks'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { Estimator } from '@/components/Estimator'
 import { ArrowIcon, CheckIcon, LeafIcon, TruckIcon } from '@/components/Icons'
 import { Reveal } from '@/components/Reveal'
 import { SplitHero } from '@/components/SplitHero'
+import type { Metadata } from 'next'
 import { BUYERS, PLANTS, PROCESS, SITE } from '@/lib/constants'
+import { faqSchema, JsonLd } from '@/lib/seo'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqSchema} />
       <SplitHero />
       <StatsStrip />
 
@@ -121,6 +127,8 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
+
+      <Testimonials />
 
       {/* FAQ + form */}
       <section id="enquire" className="py-16 md:py-24">

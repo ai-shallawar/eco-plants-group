@@ -5,6 +5,7 @@ import { Reveal } from '@/components/Reveal'
 import { SITE } from '@/lib/constants'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Us — Areca Palm Growers & Landscapers Since 2007',
   description: 'Eco Plants Group: Areca Palm farm and landscaping company in Kaggalipura, Bengaluru, since 2007.',
 }

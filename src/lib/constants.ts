@@ -10,8 +10,9 @@ export const SITE = {
   phone: '+91 86600 39954',
   phoneRaw: '+918660039954',
   whatsappNumber: '918660039954',
-  email: 'contact@ecoplantsgroup.com',
-  url: 'https://ecoplantsgroup.com',
+  email: 'info@ecoplantsgroup.in',
+  altEmail: 'ecoplantsgroup@gmail.com',
+  url: 'https://ecoplantsgroup.in',
 } as const
 
 export const STATS = [
@@ -29,6 +30,7 @@ export const NAVIGATION = [
   { name: 'Landscaping', href: '/landscaping' },
   { name: 'Bulk Plants', href: '/plants' },
   { name: 'Projects', href: '/projects' },
+  { name: 'Guides', href: '/blog' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ] as const
@@ -204,5 +206,34 @@ export const FAQS = [
   {
     q: 'Do you maintain the garden afterwards?',
     a: 'Yes, we offer weekly or monthly maintenance plans for homes, offices and hotels.',
+  },
+] as const
+
+// ── Client reviews (real, provided by the business) ─────────
+
+export const TESTIMONIALS = [
+  {
+    quote:
+      'The experts here truly know their plants! They helped me design a beautiful garden with the perfect plants for my space. Their knowledge and advice made all the difference. My garden has become my favorite place to unwind!',
+    name: 'Nischitha R',
+    role: 'Fashion Designer',
+  },
+  {
+    quote:
+      'I’m amazed at how quickly they transformed my garden! The team was professional, skilled, and left everything spotless. They worked efficiently without any disruption to our daily routine. I can’t wait to work with them again for future projects!',
+    name: 'Rajesh K',
+    role: 'Manager',
+  },
+  {
+    quote:
+      'Fast, clean, and efficient! My lawn has never looked better, and they took care of everything from start to finish. The team exceeded my expectations in every way. I’m definitely recommending them to all my neighbors!',
+    name: 'Bindu M',
+    role: 'Software Engineer',
+  },
+  {
+    quote:
+      'Exceptional work and attention to detail! They not only planted everything beautifully but also provided great tips on long-term garden care. Their follow-up service was fantastic, checking in to make sure everything was thriving. I couldn’t have asked for a better experience!',
+    name: 'Sowmya',
+    role: 'Freelancer',
   },
 ] as const

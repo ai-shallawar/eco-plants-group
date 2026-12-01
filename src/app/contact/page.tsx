@@ -5,6 +5,7 @@ import { PhoneIcon, WhatsAppIcon } from '@/components/Icons'
 import { SITE, waLink } from '@/lib/constants'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact — Free Site Visit & Bulk Plant Quotes',
   description: 'Call or WhatsApp Eco Plants Group for landscaping quotes and bulk plant prices in Bengaluru.',
 }
@@ -44,6 +45,9 @@ export default function ContactPage() {
               <p className="text-bark">{SITE.location}</p>
               <a href={`mailto:${SITE.email}`} className="mt-2 block text-leaf-dark">
                 {SITE.email}
+              </a>
+              <a href={`mailto:${SITE.altEmail}`} className="block text-leaf-dark">
+                {SITE.altEmail}
               </a>
             </div>
           </div>
