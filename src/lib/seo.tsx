@@ -19,10 +19,6 @@ export const businessSchema = {
   telephone: SITE.phoneRaw,
   hasMap: SITE.google.maps,
   sameAs: [SITE.google.profile],
-  openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '21:00' },
-  ],
   email: [SITE.email, SITE.altEmail],
   priceRange: '₹₹',
   areaServed: [{ '@type': 'City', name: 'Bengaluru' }, { '@type': 'State', name: 'Karnataka' }],

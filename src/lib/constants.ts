@@ -24,11 +24,8 @@ export const SITE = {
     maps: 'https://www.google.com/maps/search/?api=1&query=Eco+Plants+Group+Kaggalipura',
     rating: 4.5,
   },
-  hours: [
-    { days: 'Mon – Fri', time: '9 AM – 5 PM' },
-    { days: 'Saturday', time: '9 AM – 9 PM' },
-    { days: 'Sunday', time: 'Closed' },
-  ],
+  /** Farm and office visits are by appointment only, booked on WhatsApp. */
+  visits: 'Visits by appointment only',
 } as const
 
 export const STATS = [

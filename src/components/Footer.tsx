@@ -69,7 +69,7 @@ export function Footer() {
                 {SITE.address.street}, {SITE.address.city} {SITE.address.pincode}
               </a>
             </li>
-            <li>Mon–Fri 9–5 · Sat 9–9 · Sun closed</li>
+            <li>{SITE.visits} · book on WhatsApp</li>
             <li>
               <a href={SITE.google.profile} target="_blank" rel="noopener" className="hover:text-cream">
                 ★ {SITE.google.rating} Google rating

@@ -45,15 +45,17 @@ export default function ContactPage() {
               <p className="text-bark">
                 {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.pincode}
               </p>
-              <dl className="mt-4 grid grid-cols-2 gap-y-1 text-sm">
-                {SITE.hours.map((h) => (
-                  <div key={h.days} className="contents">
-                    <dt className="text-bark">{h.days}</dt>
-                    <dd className="font-medium">{h.time}</dd>
-                  </div>
-                ))}
-              </dl>
+              <p className="mt-4 text-sm font-semibold">{SITE.visits}.</p>
+              <p className="text-sm text-bark">Please book on WhatsApp before you come, so our team is ready for you.</p>
               <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={waLink('Hi Eco Plants Group, I would like to book a visit to your farm.')}
+                  target="_blank"
+                  rel="noopener"
+                  className="rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white"
+                >
+                  Book a visit
+                </a>
                 <a href={SITE.google.maps} target="_blank" rel="noopener" className="rounded-full bg-forest px-4 py-2 text-sm font-semibold text-cream">
                   Get directions
                 </a>
