@@ -1,6 +1,14 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Billing pages and customer quote links must never appear in search results.
+  async headers() {
+    const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }]
+    return [
+      { source: '/billing', headers: noindex },
+      { source: '/q/:id', headers: noindex },
+    ]
+  },
   async redirects() {
     return [
       { source: '/services', destination: '/landscaping', permanent: true },

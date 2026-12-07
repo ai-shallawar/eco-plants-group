@@ -1,11 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Container } from '@/components/Blocks'
+import SiteLayout from './(site)/layout'
 import { ArrowIcon, WhatsAppIcon } from '@/components/Icons'
 import { waLink } from '@/lib/constants'
 
 export default function NotFound() {
   return (
+    <SiteLayout>
     <section className="py-20 md:py-32">
       <Container className="flex flex-col items-center text-center">
         <Image src="/brand/logo-butterfly.png" alt="" width={96} height={91} className="flutter h-20 w-auto" />
@@ -32,5 +34,6 @@ export default function NotFound() {
         </div>
       </Container>
     </section>
+    </SiteLayout>
   )
 }

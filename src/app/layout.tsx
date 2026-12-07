@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { Inter, Playfair_Display } from 'next/font/google'
-import { Navbar } from '@/components/Navbar'
-import { Footer } from '@/components/Footer'
-import { MobileActionBar } from '@/components/MobileActionBar'
 import { SITE } from '@/lib/constants'
-import { businessSchema, JsonLd, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
 const playfair = Playfair_Display({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-playfair', display: 'swap' })
@@ -46,12 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen">
-        <JsonLd data={businessSchema} />
-        <JsonLd data={websiteSchema} />
-        <Navbar />
-        <main className="pb-16 md:pb-0">{children}</main>
-        <Footer />
-        <MobileActionBar />
+        {children}
         <Analytics />
       </body>
     </html>
