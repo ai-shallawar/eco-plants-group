@@ -30,6 +30,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/landscaping#care" className="hover:text-cream">
+                Garden Care &amp; Gardeners
+              </Link>
+            </li>
           </ul>
         </div>
 

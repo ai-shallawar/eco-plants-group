@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Container, CtaBand, Eyebrow, PageHero, SectionHeading, ServiceGrid, Testimonials } from '@/components/Blocks'
+import { CareGrid, Container, CtaBand, Eyebrow, PageHero, SectionHeading, ServiceGrid, Testimonials } from '@/components/Blocks'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { Estimator } from '@/components/Estimator'
 import { WhatsAppIcon } from '@/components/Icons'
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/landscaping' },
   title: 'Landscaping Company in Bengaluru — Villas, Hotels, Offices & Vertical Gardens',
   description:
-    'Indoor, outdoor and vertical garden landscaping in Bengaluru, priced per sq ft. Free site visit. Plants from our own farm.',
+    'Indoor, outdoor and vertical garden landscaping in Bengaluru, plus garden maintenance, cleaning, lawn care, re-potting and gardeners on hire. Free site visit.',
 }
 
 export default function LandscapingPage() {
@@ -50,6 +50,19 @@ export default function LandscapingPage() {
           <SectionHeading eyebrow="Services" title="What we build" />
           <div className="mt-10">
             <ServiceGrid />
+          </div>
+        </Container>
+      </section>
+
+      <section id="care" className="scroll-mt-24 bg-sand/40 py-16 md:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Garden care & on-call work"
+            title="Cleaning, re-potting, gardeners and more"
+            text="Already have a garden? We take one-time jobs and regular care. Send a few photos on WhatsApp and we'll quote quickly."
+          />
+          <div className="mt-10">
+            <CareGrid />
           </div>
         </Container>
       </section>

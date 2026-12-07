@@ -1,4 +1,4 @@
-import { FAQS, PLANTS, SERVICES, SITE, TESTIMONIALS } from './constants'
+import { CARE_SERVICES, FAQS, PLANTS, SERVICES, SITE, TESTIMONIALS } from './constants'
 
 export const abs = (path = '/') => new URL(path, SITE.url).toString()
 
@@ -37,6 +37,10 @@ export const businessSchema = {
       ...SERVICES.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: s.title, description: s.description },
+      })),
+      ...CARE_SERVICES.map((c) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: c.title, description: c.text },
       })),
       ...PLANTS.map((p) => ({
         '@type': 'Offer',

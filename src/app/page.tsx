@@ -45,6 +45,18 @@ export default function Home() {
           <div className="mt-10">
             <ServiceGrid />
           </div>
+          <Link
+            href="/landscaping#care"
+            className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-forest/10 bg-sand/50 px-5 py-4 text-forest transition hover:border-leaf"
+          >
+            <span>
+              <span className="font-semibold">Already have a garden?</span> Cleaning, lawn mowing, re-potting, pruning
+              and gardeners on hire.
+            </span>
+            <span className="inline-flex items-center gap-2 font-semibold">
+              Garden care <ArrowIcon />
+            </span>
+          </Link>
 
           <div className="mt-16 grid items-start gap-10 lg:grid-cols-2">
             <Reveal>

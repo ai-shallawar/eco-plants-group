@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { FAQS, PLANTS, SERVICES, STATS, SITE, TESTIMONIALS, waLink } from '@/lib/constants'
+import { CARE_SERVICES, FAQS, PLANTS, SERVICES, STATS, SITE, TESTIMONIALS, waLink } from '@/lib/constants'
 import { AirIcon, ArrowIcon, SERVICE_ICONS, WhatsAppIcon } from './Icons'
 import { PLANT_PHOTOS } from '@/lib/media'
 import { CountUp } from './CountUp'
@@ -75,6 +75,30 @@ export function ServiceGrid() {
           </Reveal>
         )
       })}
+    </div>
+  )
+}
+
+/** Garden care and on-call jobs, each with its own WhatsApp shortcut. */
+export function CareGrid() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {CARE_SERVICES.map((c, i) => (
+        <Reveal key={c.id} delay={(i % 3) * 60}>
+          <a
+            href={waLink(`Hi Eco Plants Group, I need ${c.title.toLowerCase()}. Location: `)}
+            target="_blank"
+            rel="noopener"
+            className="group flex h-full flex-col rounded-2xl border border-forest/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-leaf hover:shadow-md"
+          >
+            <h3 className="font-display text-lg text-forest">{c.title}</h3>
+            <p className="mt-1.5 flex-1 text-[15px] leading-relaxed text-bark">{c.text}</p>
+            <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-dark group-hover:gap-2.5">
+              <WhatsAppIcon className="h-4 w-4" /> Ask for a quote
+            </span>
+          </a>
+        </Reveal>
+      ))}
     </div>
   )
 }

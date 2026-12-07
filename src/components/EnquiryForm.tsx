@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { PLANTS, SERVICES, waLink } from '@/lib/constants'
+import { CARE_SERVICES, PLANTS, SERVICES, waLink } from '@/lib/constants'
 import { CheckIcon, WhatsAppIcon } from './Icons'
 
 type Kind = 'landscaping' | 'plants'
@@ -84,6 +84,11 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
                 {SERVICES.map((s) => (
                   <option key={s.id}>{s.title}</option>
                 ))}
+                <optgroup label="Garden care">
+                  {CARE_SERVICES.map((c) => (
+                    <option key={c.id}>{c.title}</option>
+                  ))}
+                </optgroup>
               </select>
             </label>
             <label className="text-sm font-medium text-forest">

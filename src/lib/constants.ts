@@ -116,6 +116,58 @@ export const SERVICES: {
   },
 ]
 
+/**
+ * Garden care and on-call work — one-time jobs or regular visits.
+ * No fixed rates: quoted after photos or a visit, because every garden differs.
+ */
+export const CARE_SERVICES = [
+  {
+    id: 'maintenance',
+    title: 'Garden maintenance',
+    text: 'Weekly, fortnightly or monthly visits: watering checks, weeding, trimming, feeding and replacing weak plants.',
+  },
+  {
+    id: 'cleaning',
+    title: 'Garden cleaning',
+    text: 'One-time clean-up of overgrown or neglected gardens: weeds, dry leaves, debris and waste removed.',
+  },
+  {
+    id: 'lawn',
+    title: 'Lawn mowing & lawn care',
+    text: 'Mowing, edging, top-dressing, patch repair and new lawn laying.',
+  },
+  {
+    id: 'pruning',
+    title: 'Hedge trimming & pruning',
+    text: 'Shaping hedges, shrubs, creepers and small trees, with the cuttings cleared away.',
+  },
+  {
+    id: 'repotting',
+    title: 'Re-potting & plant care',
+    text: 'Moving plants to bigger pots with fresh soil mix, root trimming, and reviving tired plants.',
+  },
+  {
+    id: 'feeding',
+    title: 'Manure, fertiliser & pest care',
+    text: 'Organic manure, fertiliser and plant-safe treatment for pests and leaf disease.',
+  },
+  {
+    id: 'gardener',
+    title: 'Gardener & labour on hire',
+    text: 'Trained gardeners and helpers by the day or month, for homes, apartments, offices and sites.',
+  },
+  {
+    id: 'irrigation',
+    title: 'Drip irrigation & sprinklers',
+    text: 'New drip lines, timers and sprinklers, plus repair of leaking or blocked systems.',
+  },
+  {
+    id: 'supply',
+    title: 'Soil, compost, pots & pebbles',
+    text: 'Red soil, potting mix, compost, pots, planters and decorative pebbles, delivered.',
+  },
+] as const
+
 export const PROCESS = [
   { title: 'Free site visit', text: 'We see the space and listen to what you want.' },
   { title: 'Design & quote', text: 'A clear design and a per-sq-ft quote. No surprises.' },
@@ -243,6 +295,14 @@ export const FAQS = [
   {
     q: 'Do you maintain the garden afterwards?',
     a: 'Yes, we offer weekly or monthly maintenance plans for homes, offices and hotels.',
+  },
+  {
+    q: 'Do you take small one-time jobs like garden cleaning or re-potting?',
+    a: 'Yes. We do one-time garden cleaning, lawn mowing, hedge trimming, re-potting and plant care. Send a few photos on WhatsApp and we will quote quickly.',
+  },
+  {
+    q: 'Can I hire a gardener or labour?',
+    a: 'Yes. We provide trained gardeners and helpers by the day or month for homes, apartments, offices and sites.',
   },
 ] as const
 
