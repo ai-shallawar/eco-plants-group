@@ -2,8 +2,20 @@ import 'server-only'
 import { randomBytes } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
-import { addDays, daySlots, formatSlot, isSlotOpen, slotToUtc, type DateKey, type Taken, type TimeKey } from '@/components/booking/slots'
-import { BOOKING, BOOKING_PURPOSES, purposeLabel, type Booking } from './booking-config'
+import {
+  addDays,
+  daySlots,
+  formatSlot,
+  isRunOpen,
+  runEnd,
+  slotRun,
+  slotToUtc,
+  timeToMinutes,
+  type DateKey,
+  type Taken,
+  type TimeKey,
+} from '@/components/booking/slots'
+import { BOOKING, BOOKING_PURPOSES, BOOKING_STEPS, FREE_VISIT_KM, purposeLabel, purposeOf, type Booking } from './booking-config'
 import { SITE, waLink } from './constants'
 import { esc, oneLine, OWNER_EMAIL, sendMail } from './mailer'
 import { callScript, sheetConfigured } from './sheet-script'
@@ -29,17 +41,20 @@ export interface ScheduledBooking {
   id: string
   date: DateKey
   time: TimeKey
+  /** End 'HH:MM'. Missing = one slot. */
+  end?: TimeKey
   purpose: string
   name: string
   phone: string
   status: string
 }
 
-/** Blocked time. `time` null = the whole day. Rows added by hand in the sheet may have no id. */
+/** Blocked time. `time` null = the whole day; `end` set = a range (e.g. typed "2 pm - 5 pm" in the sheet). Rows added by hand may have no id. */
 export interface Block {
   id: string
   date: DateKey
   time: TimeKey | null
+  end?: TimeKey | null
   note: string
 }
 
@@ -75,15 +90,22 @@ export async function getSchedule(from: DateKey, to: DateKey): Promise<Schedule>
   return {
     bookings: dev.bookings
       .filter((b) => b.status !== 'Cancelled' && b.date >= from && b.date <= to)
-      .map(({ id, date, time, purpose, name, phone, status }) => ({ id, date, time, purpose: purposeLabel(purpose), name, phone, status })),
+      .map(({ id, date, time, end, purpose, name, phone, status }) => ({ id, date, time, end, purpose: purposeLabel(purpose), name, phone, status })),
     blocks: dev.blocks.filter((b) => b.date >= from && b.date <= to),
   }
 }
 
-/** Is this slot taken – booked up to capacity, or blocked (the slot or the whole day)? */
+/** Does a booking or block (start, optional end; no start = whole day) cover the slot starting at `time`? */
+export function covers(item: { time: TimeKey | null; end?: TimeKey | null }, time: TimeKey) {
+  if (item.time === null) return true
+  const t = timeToMinutes(time)
+  const start = timeToMinutes(item.time)
+  return t >= start && t < timeToMinutes(item.end || runEnd(BOOKING, item.time))
+}
+
+/** Is this slot taken – booked up to capacity, or blocked (the slot, a range or the whole day)? */
 export const isTaken = (s: Schedule, date: DateKey, time: TimeKey) =>
-  s.blocks.some((b) => b.date === date && (b.time === null || b.time === time)) ||
-  s.bookings.filter((b) => b.date === date && b.time === time).length >= BOOKING.capacity
+  s.blocks.some((b) => b.date === date && covers(b, time)) || s.bookings.filter((b) => b.date === date && covers(b, time)).length >= BOOKING.capacity
 
 /** Which slots are taken, for the public calendar. Dates and times only – no personal details. */
 export async function getTaken(from: DateKey, to: DateKey): Promise<Taken> {
@@ -93,38 +115,48 @@ export async function getTaken(from: DateKey, to: DateKey): Promise<Taken> {
   return taken
 }
 
-export type BookingInput = Omit<Booking, 'id' | 'createdAt'>
+export type BookingInput = Omit<Booking, 'id' | 'createdAt' | 'end'>
 
 /** Check and clean what the form sent. Returns the cleaned booking or an error message. */
 export function validateBooking(raw: Record<string, unknown>): BookingInput | string {
-  const s = (k: string, max: number) => String(raw[k] ?? '').trim().slice(0, max)
+  const s = (k: string, max: number) =>
+    String(raw[k] ?? '')
+      .trim()
+      .slice(0, max)
   const b: BookingInput = {
     date: s('date', 10),
     time: s('time', 5),
-    purpose: s('purpose', 20) as BookingInput['purpose'],
+    purpose: (s('purpose', 20) || BOOKING_PURPOSES[0].value) as BookingInput['purpose'],
     name: s('name', 80),
     phone: s('phone', 20),
     email: s('email', 120).toLowerCase(),
     address: s('address', 300),
     note: s('note', 1000),
   }
-  const purpose = BOOKING_PURPOSES.find((p) => p.value === b.purpose)
+  const purpose = purposeOf(b.purpose)
+  if (!purpose) return 'Please choose what to book.'
   if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date) || !/^\d{2}:\d{2}$/.test(b.time)) return 'Please pick a date and time.'
-  if (!isSlotOpen(BOOKING, b.date, b.time)) return 'That time is no longer available. Please pick another.'
-  if (!purpose) return 'Please choose what the visit is for.'
+  if (!isRunOpen(BOOKING, b.date, b.time, purpose.slots)) return 'That time is no longer available. Please pick another.'
   if (b.name.length < 2) return 'Please enter your name.'
   if (b.phone.replace(/\D/g, '').length < 10) return 'Please enter a valid phone number.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)) return 'Please enter a valid email address.'
-  if (purpose.needsAddress && b.address.length < 5) return 'Please enter the address for the visit.'
+  if (purpose.needsAddress && b.address.length < 10) return 'Please enter the full site address.'
   return b
 }
 
 /** Save the booking. Throws SlotTakenError if the slot is full or blocked (the script re-checks under a lock). */
 export async function createBooking(input: BookingInput): Promise<Booking> {
-  const booking: Booking = { ...input, id: randomId('BK-'), createdAt: new Date().toISOString() }
+  const span = purposeOf(input.purpose)?.slots ?? 1
+  const booking: Booking = { ...input, end: runEnd(BOOKING, input.time, span), id: randomId('BK-'), createdAt: new Date().toISOString() }
   if (sheetConfigured()) {
     try {
-      await callScript({ action: 'book', booking, capacity: BOOKING.capacity })
+      // The sheet's Visit column shows the readable label, e.g. "Phone consultation".
+      await callScript({
+        action: 'book',
+        booking: { ...booking, purpose: purposeLabel(booking.purpose) },
+        capacity: BOOKING.capacity,
+        slotMinutes: BOOKING.slotMinutes,
+      })
     } catch (e) {
       if ((e as { code?: string }).code === 'TAKEN') throw new SlotTakenError()
       throw e
@@ -132,7 +164,8 @@ export async function createBooking(input: BookingInput): Promise<Booking> {
     return booking
   }
   devOnly()
-  if (isTaken(await getSchedule(booking.date, booking.date), booking.date, booking.time)) throw new SlotTakenError()
+  const day = await getSchedule(booking.date, booking.date)
+  if (slotRun(BOOKING, booking.time, span).some((t) => isTaken(day, booking.date, t))) throw new SlotTakenError()
   const dev = await readDev()
   dev.bookings.push({ ...booking, status: 'Booked' })
   await writeDev(dev)
@@ -165,22 +198,24 @@ export async function unblockTime(id: string) {
 
 /* ---------- Emails ---------- */
 
-const when = (b: Booking) => formatSlot(BOOKING, b.date, b.time)
-const isAtFarm = (b: Booking) => b.purpose === 'farm'
-const farmAddress = `${SITE.address.street}, ${SITE.address.city} ${SITE.address.pincode}`
+const when = (b: Booking) => formatSlot(BOOKING, b.date, b.time, purposeOf(b.purpose)?.slots)
+const isVisit = (b: Booking) => b.purpose === 'site'
+const where = (b: Booking) => (isVisit(b) ? b.address : `We'll call you on ${b.phone}`)
 
-function where(b: Booking) {
-  if (isAtFarm(b)) return farmAddress
-  if (b.purpose === 'call') return `We'll call you on ${b.phone}`
-  return b.address
-}
-
-/** Calendar invite (.ics) so the visit lands in both calendars. */
+/** Calendar invite (.ics) so the booking lands in both calendars. */
 function icsFor(b: Booking) {
   const start = slotToUtc(BOOKING.timeZone, b.date, b.time)
-  const end = new Date(start.getTime() + BOOKING.slotMinutes * 60_000)
-  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
-  const text = (v: string) => v.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => `\\${c}`).replace(/\r?\n/g, '\\n')
+  const end = slotToUtc(BOOKING.timeZone, b.date, b.end)
+  const fmt = (d: Date) =>
+    d
+      .toISOString()
+      .replace(/[-:]/g, '')
+      .replace(/\.\d{3}/, '')
+  const text = (v: string) =>
+    v
+      .replace(/\\/g, '\\\\')
+      .replace(/[,;]/g, (c) => `\\${c}`)
+      .replace(/\r?\n/g, '\\n')
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -212,13 +247,13 @@ function ownerMail(b: Booking) {
   const html = shell(
     `📅 New booking – ${esc(when(b))}`,
     `<table style="border-collapse:collapse;font-size:14px">
-      ${row('Visit', esc(purposeLabel(b.purpose)))}
+      ${row('Booking', esc(purposeLabel(b.purpose)))}
       ${row('When', `<strong>${esc(when(b))}</strong>`)}
       ${row('Name', esc(b.name))}
       ${row('Phone', `${esc(b.phone)} · <a href="${esc(wa)}">WhatsApp</a>`)}
       ${row('Email', `<a href="mailto:${esc(b.email)}">${esc(b.email)}</a>`)}
-      ${row('Address', esc(b.address))}
-      ${row('Note', esc(b.note))}
+      ${row(isVisit(b) ? 'Site address' : 'Site location', esc(b.address))}
+      ${row('Needs', esc(b.note))}
       ${row('Booking ID', esc(b.id))}
     </table>
     <p style="font-size:13px;color:#555">Saved in the Bookings tab of your billing sheet. To free the slot, set its Status to "Cancelled".</p>`,
@@ -228,20 +263,26 @@ function ownerMail(b: Booking) {
 
 function customerMail(b: Booking) {
   const change = waLink(`Hi ${SITE.name}, I'd like to change my booking ${b.id} (${when(b)}).`)
-  const bring = isAtFarm(b)
-    ? `<p style="font-size:14px">📍 <a href="${SITE.google.maps}">Get directions to our farm</a></p>`
-    : ''
+  const step = purposeOf(b.purpose)?.step ?? 0
+  const next = BOOKING_STEPS.slice(step + 1)
+    .map((st) => `<li style="margin-bottom:4px"><strong>${esc(st.title)}</strong> – ${esc(st.text)}</li>`)
+    .join('')
   const html = shell(
-    `Your visit is booked 🌿`,
+    `Your ${purposeLabel(b.purpose).toLowerCase()} is booked 🌿`,
     `<p style="font-size:14px">Namaskara ${esc(b.name)}, thank you for booking with us.</p>
     <table style="border-collapse:collapse;font-size:14px">
-      ${row('Visit', esc(purposeLabel(b.purpose)))}
+      ${row('Booking', esc(purposeLabel(b.purpose)))}
       ${row('When', `<strong>${esc(when(b))}</strong>`)}
-      ${row('Where', esc(where(b)))}
+      ${row(isVisit(b) ? 'Where' : 'How', esc(where(b)))}
       ${row('Booking ID', esc(b.id))}
     </table>
-    ${bring}
-    <p style="font-size:14px">Our team will WhatsApp you before the visit. The calendar invite is attached.</p>
+    <p style="font-size:14px">${
+      isVisit(b)
+        ? `Our team will visit to measure and check the site. Site visits are free within ${FREE_VISIT_KM} km of our farm; visits beyond ${FREE_VISIT_KM} km are chargeable.`
+        : 'Our team will call you at this time.'
+    } The calendar invite is attached.</p>
+    <p style="font-size:14px;margin-bottom:4px"><strong>After the ${isVisit(b) ? 'visit' : 'call'}:</strong></p>
+    <ol start="${step + 2}" style="font-size:14px;padding-left:20px;margin-top:0">${next}</ol>
     <p style="font-size:14px">Need to change or cancel? <a href="${esc(change)}">WhatsApp us</a> or call ${SITE.phone}.</p>`,
   )
   return { to: b.email, replyTo: OWNER_EMAIL.split(',')[0].trim(), subject: `Booking confirmed – ${when(b)} | ${SITE.name}`, html }
@@ -251,10 +292,7 @@ function customerMail(b: Booking) {
 export async function sendBookingEmails(b: Booking) {
   const ics = icsFor(b)
   const invite = { filename: 'booking.ics', content: ics, contentType: 'text/calendar; charset=utf-8; method=PUBLISH' }
-  const results = await Promise.allSettled([
-    sendMail({ ...ownerMail(b), attachments: [invite] }),
-    sendMail({ ...customerMail(b), attachments: [invite] }),
-  ])
+  const results = await Promise.allSettled([sendMail({ ...ownerMail(b), attachments: [invite] }), sendMail({ ...customerMail(b), attachments: [invite] })])
   results.forEach((r, i) => r.status === 'rejected' && console.error(`Booking email ${i ? 'customer' : 'owner'} failed:`, r.reason))
   return { owner: results[0].status === 'fulfilled', customer: results[1].status === 'fulfilled' }
 }

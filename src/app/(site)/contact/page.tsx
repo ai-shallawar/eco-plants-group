@@ -47,10 +47,10 @@ export default function ContactPage() {
                 {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.pincode}
               </p>
               <p className="mt-4 text-sm font-semibold">{SITE.visits}.</p>
-              <p className="text-sm text-bark">Please book a time before you come, so our team is ready for you.</p>
+              <p className="text-sm text-bark">Please call or WhatsApp us before you come, so our team is ready for you.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href="/book" className="rounded-full bg-leaf-dark px-4 py-2 text-sm font-semibold text-white">
-                  Book a visit
+                  Book a consultation
                 </Link>
                 <a href={SITE.google.maps} target="_blank" rel="noopener" className="rounded-full bg-forest px-4 py-2 text-sm font-semibold text-cream">
                   Get directions

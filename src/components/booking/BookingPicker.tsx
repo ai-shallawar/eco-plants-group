@@ -17,6 +17,8 @@ export interface BookingPickerProps {
   taken?: Taken
   loading?: boolean
   onMonthChange?: (year: number, month: number) => void
+  /** Back-to-back slots one booking needs (default 1). With 2, only start times with 2 free slots in a row are offered. */
+  span?: number
   className?: string
 }
 
@@ -24,9 +26,9 @@ export interface BookingPickerProps {
  * Calendar + time slots. Pick a date, then a time.
  * Generic: all rules come from `config` and `taken`; it doesn't fetch or submit anything itself.
  */
-export function BookingPicker({ config, value, onChange, taken = {}, loading, onMonthChange, className = '' }: BookingPickerProps) {
+export function BookingPicker({ config, value, onChange, taken = {}, loading, onMonthChange, span = 1, className = '' }: BookingPickerProps) {
   const today = nowIn(config.timeZone).date
-  const slots = value.date ? slotsFor(config, value.date, taken) : []
+  const slots = value.date ? slotsFor(config, value.date, taken, undefined, span) : []
 
   return (
     // Lays out by its own width (container query), so it fits a page, a sidebar or a modal.
@@ -39,7 +41,7 @@ export function BookingPicker({ config, value, onChange, taken = {}, loading, on
           max={lastDate(config)}
           locale={config.locale}
           weekStartsOn={config.weekStartsOn}
-          isDisabled={(d) => isDayClosed(config, d) || !hasOpenSlot(config, d, taken)}
+          isDisabled={(d) => isDayClosed(config, d) || !hasOpenSlot(config, d, taken, undefined, span)}
           onChange={(date) => onChange({ date, time: date === value.date ? value.time : null })}
           onMonthChange={onMonthChange}
         />

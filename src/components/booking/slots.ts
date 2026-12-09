@@ -108,6 +108,20 @@ export function isSlotOpen(c: BookingConfig, date: DateKey, time: TimeKey, now =
   return date > n.date || timeToMinutes(time) >= n.minutes + c.leadMinutes
 }
 
+/** Minutes → 'HH:MM'. */
+export const minutesToTime = (m: number): TimeKey => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`
+
+/** The `span` back-to-back slot starts beginning at `time`, e.g. ('10:00', 2) → ['10:00', '11:00']. */
+export const slotRun = (c: Pick<BookingConfig, 'slotMinutes'>, time: TimeKey, span = 1): TimeKey[] =>
+  Array.from({ length: span }, (_, i) => minutesToTime(timeToMinutes(time) + i * c.slotMinutes))
+
+/** End time of a booking of `span` slots starting at `time`. */
+export const runEnd = (c: Pick<BookingConfig, 'slotMinutes'>, time: TimeKey, span = 1): TimeKey => minutesToTime(timeToMinutes(time) + span * c.slotMinutes)
+
+/** Can a booking of `span` slots start here – every slot open and inside opening hours? (Ignores bookings.) */
+export const isRunOpen = (c: BookingConfig, date: DateKey, time: TimeKey, span = 1, now = new Date()) =>
+  slotRun(c, time, span).every((t) => isSlotOpen(c, date, t, now))
+
 export interface SlotState {
   time: TimeKey
   label: string
@@ -115,19 +129,23 @@ export interface SlotState {
   status: 'open' | 'full' | 'past'
 }
 
-/** The day's slots with labels and state, ready for the slot buttons. */
-export function slotsFor(c: BookingConfig, date: DateKey, taken: Taken = {}, now = new Date()): SlotState[] {
+/**
+ * The day's start times with labels and state, ready for the slot buttons.
+ * `span` = how many back-to-back slots one booking needs (e.g. 2 for a 2-hour visit):
+ * a start time is open only if all of them are free and the run ends within opening hours.
+ */
+export function slotsFor(c: BookingConfig, date: DateKey, taken: Taken = {}, now = new Date(), span = 1): SlotState[] {
   const full = taken[date] ?? []
   return daySlots(c).map((time) => ({
     time,
     label: formatTime(c, time),
-    status: !isSlotOpen(c, date, time, now) ? 'past' : full.includes(time) ? 'full' : 'open',
+    status: !isRunOpen(c, date, time, span, now) ? 'past' : slotRun(c, time, span).some((t) => full.includes(t)) ? 'full' : 'open',
   }))
 }
 
-/** Does the day have at least one open slot? */
-export const hasOpenSlot = (c: BookingConfig, date: DateKey, taken: Taken = {}, now = new Date()) =>
-  !isDayClosed(c, date, now) && slotsFor(c, date, taken, now).some((s) => s.status === 'open')
+/** Does the day have at least one open start time (for a booking of `span` slots)? */
+export const hasOpenSlot = (c: BookingConfig, date: DateKey, taken: Taken = {}, now = new Date(), span = 1) =>
+  !isDayClosed(c, date, now) && slotsFor(c, date, taken, now, span).some((s) => s.status === 'open')
 
 /** '14:00' → '2:00 pm' (or '14:00' with hour12: false). Same output on server and browser. */
 export function formatTime(c: Pick<BookingConfig, 'hour12'>, time: TimeKey) {
@@ -136,15 +154,18 @@ export function formatTime(c: Pick<BookingConfig, 'hour12'>, time: TimeKey) {
   return `${((h + 11) % 12) + 1}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`
 }
 
-export function formatDate(c: Pick<BookingConfig, 'locale'>, key: DateKey, opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) {
+export function formatDate(
+  c: Pick<BookingConfig, 'locale'>,
+  key: DateKey,
+  opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' },
+) {
   const { y, m, d } = parseDateKey(key)
   return new Intl.DateTimeFormat(c.locale, { ...opts, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)))
 }
 
-/** "Mon 15 Dec, 10:00 am – 11:00 am" style label for a booked slot. */
-export function formatSlot(c: Pick<BookingConfig, 'locale' | 'slotMinutes' | 'hour12'>, date: DateKey, time: TimeKey) {
-  const end = timeToMinutes(time) + c.slotMinutes
-  return `${formatDate(c, date)}, ${formatTime(c, time)} – ${formatTime(c, `${pad(Math.floor(end / 60))}:${pad(end % 60)}`)}`
+/** "Monday, 15 December 2026, 10:00 am – 11:00 am" style label for a booking of `span` slots. */
+export function formatSlot(c: Pick<BookingConfig, 'locale' | 'slotMinutes' | 'hour12'>, date: DateKey, time: TimeKey, span = 1) {
+  return `${formatDate(c, date)}, ${formatTime(c, time)} – ${formatTime(c, runEnd(c, time, span))}`
 }
 
 /** The exact moment (UTC) a slot starts, for calendar invites. */

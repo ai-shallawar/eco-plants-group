@@ -77,7 +77,7 @@ export function Footer() {
             <li>
               {SITE.visits} ·{' '}
               <Link href="/book" className="underline hover:text-cream">
-                book online
+                book a consultation
               </Link>
             </li>
             <li>

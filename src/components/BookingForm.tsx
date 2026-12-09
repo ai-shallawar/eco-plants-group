@@ -2,22 +2,20 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { BookingPicker, formatSlot, formatTime, nowIn, parseDateKey, toDateKey, type BookingValue, type Taken } from '@/components/booking'
-import { BOOKING, BOOKING_PURPOSES, purposeLabel, type BookingPurpose } from '@/lib/booking-config'
+import { BOOKING, BOOKING_STEPS, FREE_VISIT_KM, purposeOf, type BookingPurpose } from '@/lib/booking-config'
 import { SITE, waLink } from '@/lib/constants'
 import { CheckIcon, WhatsAppIcon } from './Icons'
 
-const field =
-  'mt-1 w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-ink outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/30'
+const field = 'mt-1 w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-ink outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/30'
 
-type Done = { id: string; date: string; time: string; purpose: string; emailed: { customer: boolean } }
+type Done = { id: string; date: string; time: string; purpose: BookingPurpose; emailed: { customer: boolean } }
 
-/** Eco Plants booking form: the reusable picker + contact details + submit. */
-export function BookingForm() {
+/** Eco Plants booking form: the reusable picker + contact details + submit. `purpose` is shared with the steps strip (BookingSection). */
+export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurpose; onPurposeChange: (p: BookingPurpose) => void }) {
   const [mounted, setMounted] = useState(false)
   const [slot, setSlot] = useState<BookingValue>({ date: null, time: null })
   const [taken, setTaken] = useState<Taken>({})
   const [loading, setLoading] = useState(false)
-  const [purpose, setPurpose] = useState<BookingPurpose>('farm')
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const [error, setError] = useState('')
   const [done, setDone] = useState<Done | null>(null)
@@ -40,8 +38,6 @@ export function BookingForm() {
     const { y, m } = parseDateKey(nowIn(BOOKING.timeZone).date)
     loadMonth(y, m)
   }, [loadMonth])
-
-  const needsAddress = BOOKING_PURPOSES.find((p) => p.value === purpose)?.needsAddress
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -76,19 +72,33 @@ export function BookingForm() {
     }
   }
 
+  const p = purposeOf(purpose)!
+  const isVisit = purpose === 'site'
+
   if (done) {
+    const dp = purposeOf(done.purpose)!
     return (
       <div className="rounded-3xl bg-white p-8 text-center shadow-sm" role="status">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-leaf-soft text-leaf-dark">
           <CheckIcon className="h-7 w-7" />
         </div>
-        <h2 className="mt-4 text-2xl text-forest">You&apos;re booked!</h2>
-        <p className="mt-2 font-semibold text-forest">{formatSlot(BOOKING, done.date, done.time)}</p>
-        <p className="text-bark">{purposeLabel(done.purpose)}</p>
+        <h2 className="mt-4 text-2xl text-forest">Your {dp.label.toLowerCase()} is booked!</h2>
+        <p className="mt-2 font-semibold text-forest">{formatSlot(BOOKING, done.date, done.time, dp.slots)}</p>
         <p className="mt-4 text-sm text-bark">
+          {done.purpose === 'site' ? 'Our team will come to your site at this time.' : 'Our team will call you at this time.'}{' '}
           {done.emailed?.customer ? 'A confirmation with a calendar invite is on its way to your email. ' : ''}
-          Our team will WhatsApp you before the visit. Booking ID: <b>{done.id}</b>
+          Booking ID: <b>{done.id}</b>
         </p>
+        <div className="mx-auto mt-6 max-w-md rounded-2xl bg-cream p-5 text-left">
+          <p className="text-sm font-semibold text-forest">After the {done.purpose === 'site' ? 'visit' : 'call'}</p>
+          <ol start={dp.step + 2} className="mt-2 list-decimal space-y-1 pl-5 text-sm text-bark">
+            {BOOKING_STEPS.slice(dp.step + 1).map((s) => (
+              <li key={s.title}>
+                <b className="text-forest">{s.title}</b> – {s.text}
+              </li>
+            ))}
+          </ol>
+        </div>
         <a
           href={waLink(`Hi ${SITE.name}, I'd like to change my booking ${done.id}.`)}
           target="_blank"
@@ -104,29 +114,53 @@ export function BookingForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8" noValidate>
       <fieldset>
-        <legend className="font-display text-xl text-forest">1. What is the visit for?</legend>
+        <legend className="font-display text-xl text-forest">1. Have you already spoken to our team?</legend>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {BOOKING_PURPOSES.map((p) => (
+          {(
+            [
+              ['consult', 'No, I’m new', 'Book a phone consultation'],
+              ['site', 'Yes, I’ve already called', 'Book your site visit'],
+            ] as const
+          ).map(([value, title, sub]) => (
             <label
-              key={p.value}
-              className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition ${
-                purpose === p.value ? 'border-forest bg-leaf-soft text-forest' : 'border-forest/15 text-ink hover:border-leaf'
+              key={value}
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition ${
+                purpose === value ? 'border-forest bg-leaf-soft' : 'border-forest/15 hover:border-leaf'
               }`}
             >
-              <input type="radio" name="purpose_choice" value={p.value} checked={purpose === p.value} onChange={() => setPurpose(p.value)} className="accent-forest" />
-              {p.label}
+              <input
+                type="radio"
+                name="purpose_choice"
+                value={value}
+                checked={purpose === value}
+                onChange={() => {
+                  onPurposeChange(value)
+                  setSlot({ date: slot.date, time: null })
+                }}
+                className="mt-1 accent-forest"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-forest">{title}</span>
+                <span className="block text-sm text-bark">{sub}</span>
+              </span>
             </label>
           ))}
         </div>
+        {isVisit && (
+          <p className="mt-3 rounded-xl bg-cream px-4 py-3 text-sm text-bark">
+            Site visits are <b className="text-forest">free within {FREE_VISIT_KM} km</b> of our farm. Visits beyond {FREE_VISIT_KM} km are chargeable.
+          </p>
+        )}
       </fieldset>
 
       <fieldset>
-        <legend className="font-display text-xl text-forest">2. Pick a date &amp; time</legend>
+        <legend className="font-display text-xl text-forest">2. Pick a time for your {isVisit ? 'site visit' : 'call'}</legend>
         <p className="mb-4 text-sm text-bark">
-          {formatTime(BOOKING, `${String(BOOKING.startHour).padStart(2, '0')}:00`)} – {formatTime(BOOKING, `${BOOKING.endHour}:00`)}, {BOOKING.slotMinutes}-minute slots.
+          {formatTime(BOOKING, `${String(BOOKING.startHour).padStart(2, '0')}:00`)} – {formatTime(BOOKING, `${BOOKING.endHour}:00`)}, Monday to Saturday.{' '}
+          {isVisit ? 'Our team will come to your site at the time you pick.' : 'We’ll call you at the time you pick.'}
         </p>
         {mounted ? (
-          <BookingPicker config={BOOKING} value={slot} onChange={setSlot} taken={taken} loading={loading} onMonthChange={loadMonth} />
+          <BookingPicker config={BOOKING} span={p.slots} value={slot} onChange={setSlot} taken={taken} loading={loading} onMonthChange={loadMonth} />
         ) : (
           <div className="h-80 animate-pulse rounded-2xl bg-sand/60" aria-hidden />
         )}
@@ -148,15 +182,20 @@ export function BookingForm() {
           Email* <span className="font-normal text-bark">(for your confirmation)</span>
           <input name="email" required type="email" autoComplete="email" className={field} />
         </label>
-        {needsAddress && (
+        {isVisit ? (
           <label className="block text-sm font-medium text-forest">
-            Address for the visit*
-            <textarea name="address" required rows={2} autoComplete="street-address" className={field} />
+            Full site address*
+            <textarea name="address" required rows={2} autoComplete="street-address" className={field} placeholder="House / building, street, area, landmark" />
+          </label>
+        ) : (
+          <label className="block text-sm font-medium text-forest">
+            Site location / area <span className="font-normal text-bark">(optional)</span>
+            <input name="address" autoComplete="address-level2" className={field} placeholder="E.g. Whitefield, Bengaluru" />
           </label>
         )}
         <label className="block text-sm font-medium text-forest">
-          Anything we should know? <span className="font-normal text-bark">(optional)</span>
-          <textarea name="note" rows={3} className={field} placeholder="E.g. balcony garden, 20 pots to repot, plants you're looking for…" />
+          What do you need? <span className="font-normal text-bark">(optional)</span>
+          <textarea name="note" rows={3} className={field} placeholder="E.g. terrace garden about 800 sq ft, office plants, lawn, garden maintenance…" />
         </label>
         {/* Spam trap – hidden from people */}
         <input name="company_site" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -164,7 +203,7 @@ export function BookingForm() {
 
       {slot.date && slot.time && (
         <p className="rounded-xl bg-leaf-soft px-4 py-3 text-sm text-forest">
-          <b>{purposeLabel(purpose)}</b> on <b>{formatSlot(BOOKING, slot.date, slot.time)}</b>
+          {p.label} on <b>{formatSlot(BOOKING, slot.date, slot.time, p.slots)}</b>
         </p>
       )}
       {status === 'error' && error && (
@@ -177,7 +216,7 @@ export function BookingForm() {
         disabled={status === 'sending'}
         className="w-full rounded-full bg-forest px-6 py-4 font-semibold text-cream transition hover:bg-forest-deep disabled:opacity-60"
       >
-        {status === 'sending' ? 'Booking…' : 'Confirm booking'}
+        {status === 'sending' ? 'Booking…' : `Book ${p.label.toLowerCase()}`}
       </button>
     </form>
   )
