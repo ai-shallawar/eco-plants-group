@@ -1,24 +1,5 @@
 import { NextRequest } from 'next/server'
-import nodemailer from 'nodemailer'
-
-const TO_EMAIL = process.env.TO_EMAIL || 'info@ecoplantsgroup.in, ecoplantsgroup@gmail.com'
-const SMTP_USER = process.env.SMTP_USER || ''
-const SMTP_PASS = process.env.SMTP_PASS || ''
-const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com'
-const SMTP_PORT = parseInt(process.env.SMTP_PORT || '587')
-const FROM_NAME = process.env.FROM_NAME || 'Eco Plants Group'
-
-const transporter = nodemailer.createTransport({
-  host: SMTP_HOST,
-  port: SMTP_PORT,
-  secure: SMTP_PORT === 465,
-  auth: { user: SMTP_USER, pass: SMTP_PASS },
-})
-
-const esc = (v: unknown) =>
-  String(v ?? '')
-    .slice(0, 2000)
-    .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+import { esc, OWNER_EMAIL, sendMail } from '@/lib/mailer'
 
 export async function POST(request: NextRequest) {
   try {
@@ -57,7 +38,7 @@ export async function POST(request: NextRequest) {
       <p style="color:#888;font-size:12px">Sent from ecoplantsgroup.in · ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>
     </div>`
 
-    await transporter.sendMail({ from: `"${FROM_NAME}" <${SMTP_USER}>`, to: TO_EMAIL, subject, html })
+    await sendMail({ to: OWNER_EMAIL, subject, html })
     return Response.json({ success: true })
   } catch (err) {
     console.error('Contact form error:', err)

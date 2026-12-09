@@ -2,18 +2,14 @@ import 'server-only'
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { callScript, sheetConfigured } from './sheet-script'
 import { computeTotals, DOC_LABELS, totalSummary, validTill, type BillDoc } from './billing'
 
 /*
- * Storage: the owner's billing Google Sheet, through a small Apps Script web app
- * (see eco-plants-business/billing-apps-script.gs). Env:
- *   BILLING_SCRIPT_URL     – the deployed web app URL
- *   BILLING_SCRIPT_SECRET  – shared secret, same value as the script's SECRET property
- * In local development without these, documents are kept in .billing-dev.json.
+ * Storage: the owner's billing Google Sheet (see sheet-script.ts).
+ * In local development without the script URL, documents are kept in .billing-dev.json.
  */
 
-const SCRIPT_URL = process.env.BILLING_SCRIPT_URL
-const SCRIPT_SECRET = process.env.BILLING_SCRIPT_SECRET ?? ''
 const DEV_FILE = path.join(process.cwd(), '.billing-dev.json')
 const isProd = process.env.NODE_ENV === 'production'
 
@@ -46,19 +42,6 @@ function summary(doc: BillDoc) {
   }
 }
 
-async function callScript(body: Record<string, unknown>) {
-  const res = await fetch(SCRIPT_URL!, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ ...body, secret: SCRIPT_SECRET }),
-    redirect: 'follow',
-    cache: 'no-store',
-  })
-  const data = await res.json().catch(() => null)
-  if (!data?.ok) throw new Error(data?.error ?? `Sheet error (${res.status})`)
-  return data
-}
-
 async function readDev(): Promise<BillDoc[]> {
   try {
     return JSON.parse(await fs.readFile(DEV_FILE, 'utf8'))
@@ -73,8 +56,8 @@ export async function saveDoc(doc: BillDoc, link: (id: string) => string): Promi
   const year = doc.date.slice(0, 4)
   const prefix = `${DOC_LABELS[doc.type].prefix}-${year}-`
 
-  if (SCRIPT_URL) {
-    const data = await callScript({
+  if (sheetConfigured()) {
+    const data = await callScript<{ number: string }>({
       action: 'create',
       id,
       prefix,
@@ -95,9 +78,9 @@ export async function saveDoc(doc: BillDoc, link: (id: string) => string): Promi
 
 export async function getDoc(id: string): Promise<BillDoc | null> {
   if (!isValidId(id)) return null
-  if (SCRIPT_URL) {
+  if (sheetConfigured()) {
     try {
-      const data = await callScript({ action: 'get', id })
+      const data = await callScript<{ doc: BillDoc }>({ action: 'get', id })
       return data.doc ?? null
     } catch {
       return null

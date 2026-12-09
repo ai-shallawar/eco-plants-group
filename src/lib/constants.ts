@@ -24,7 +24,7 @@ export const SITE = {
     maps: 'https://www.google.com/maps/search/?api=1&query=Eco+Plants+Group+Kaggalipura',
     rating: 4.5,
   },
-  /** Farm and office visits are by appointment only, booked on WhatsApp. */
+  /** Farm and office visits are by appointment only, booked online at /book or on WhatsApp. */
   visits: 'Visits by appointment only',
 } as const
 
@@ -46,6 +46,7 @@ export const NAVIGATION = [
   { name: 'Guides', href: '/blog' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
+  { name: 'Book a visit', href: '/book' },
 ] as const
 
 // ── Landscaping ─────────────────────────────────────────────

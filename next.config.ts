@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }]
     return [
       { source: '/billing', headers: noindex },
+      { source: '/billing/:path*', headers: noindex },
       { source: '/q/:id', headers: noindex },
     ]
   },

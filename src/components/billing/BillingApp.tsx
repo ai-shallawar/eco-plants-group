@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import {
   blankDoc,
@@ -97,6 +98,10 @@ export function BillingApp({ email }: { email: string }) {
       <h1 className="text-2xl text-forest md:text-3xl">Eco Plants Billing</h1>
       <p className="text-xs text-bark">
         {email} ·{' '}
+        <Link href="/billing/bookings" className="font-semibold underline">
+          Bookings
+        </Link>{' '}
+        ·{' '}
         <button type="button" onClick={signOut} className="underline">
           Sign out
         </button>

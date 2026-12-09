@@ -74,7 +74,12 @@ export function Footer() {
                 {SITE.address.street}, {SITE.address.city} {SITE.address.pincode}
               </a>
             </li>
-            <li>{SITE.visits} · book on WhatsApp</li>
+            <li>
+              {SITE.visits} ·{' '}
+              <Link href="/book" className="underline hover:text-cream">
+                book online
+              </Link>
+            </li>
             <li>
               <a href={SITE.google.profile} target="_blank" rel="noopener" className="hover:text-cream">
                 ★ {SITE.google.rating} Google rating

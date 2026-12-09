@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { Container, PageHero } from '@/components/Blocks'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { PhoneIcon, WhatsAppIcon } from '@/components/Icons'
@@ -46,16 +47,11 @@ export default function ContactPage() {
                 {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.pincode}
               </p>
               <p className="mt-4 text-sm font-semibold">{SITE.visits}.</p>
-              <p className="text-sm text-bark">Please book on WhatsApp before you come, so our team is ready for you.</p>
+              <p className="text-sm text-bark">Please book a time before you come, so our team is ready for you.</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <a
-                  href={waLink('Hi Eco Plants Group, I would like to book a visit to your farm.')}
-                  target="_blank"
-                  rel="noopener"
-                  className="rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white"
-                >
+                <Link href="/book" className="rounded-full bg-leaf-dark px-4 py-2 text-sm font-semibold text-white">
                   Book a visit
-                </a>
+                </Link>
                 <a href={SITE.google.maps} target="_blank" rel="noopener" className="rounded-full bg-forest px-4 py-2 text-sm font-semibold text-cream">
                   Get directions
                 </a>
