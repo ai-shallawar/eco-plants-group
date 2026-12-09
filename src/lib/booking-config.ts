@@ -8,7 +8,7 @@ export const BOOKING: BookingConfig = {
   slotMinutes: 60,
   daysAhead: 60,
   leadMinutes: 120, // no bookings for slots starting within 2 hours
-  closedWeekdays: [0], // Sunday is the weekly off
+  closedWeekdays: [], // open every day (e.g. [0] would close Sundays)
   closedDates: [], // holidays and leave are blocked from the admin page (/billing/bookings)
   capacity: 1,
   locale: 'en-IN',

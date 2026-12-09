@@ -83,7 +83,7 @@ export function BookingsAdmin({ email }: { email: string }) {
       <div className="mt-5 rounded-2xl bg-white p-4 text-sm text-forest shadow-sm">
         <p>
           <b>Tap a free time to block it</b> (e.g. a WhatsApp or phone customer, site work). Tap a blocked time to free it again. Customers see blocked times as
-          booked. Sunday is the weekly off.
+          booked.
         </p>
         <label className="mt-3 block font-medium">
           Note for new blocks <span className="font-normal text-bark">(optional)</span>

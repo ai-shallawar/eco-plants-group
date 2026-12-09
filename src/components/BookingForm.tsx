@@ -156,7 +156,7 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
       <fieldset>
         <legend className="font-display text-xl text-forest">2. Pick a time for your {isVisit ? 'site visit' : 'call'}</legend>
         <p className="mb-4 text-sm text-bark">
-          {formatTime(BOOKING, `${String(BOOKING.startHour).padStart(2, '0')}:00`)} – {formatTime(BOOKING, `${BOOKING.endHour}:00`)}, Monday to Saturday.{' '}
+          {formatTime(BOOKING, `${String(BOOKING.startHour).padStart(2, '0')}:00`)} – {formatTime(BOOKING, `${BOOKING.endHour}:00`)}, every day.{' '}
           {isVisit ? 'Our team will come to your site at the time you pick.' : 'We’ll call you at the time you pick.'}
         </p>
         {mounted ? (
