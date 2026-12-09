@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/landscaping' },
   title: 'Landscaping Company in Bengaluru — Villas, Hotels, Offices & Vertical Gardens',
   description:
-    'Indoor, outdoor and vertical garden landscaping in Bengaluru, plus garden maintenance, cleaning, lawn care, re-potting and gardeners on hire. Free site visit.',
+    'Indoor, outdoor and vertical garden landscaping in Bengaluru, plus garden maintenance, cleaning, lawn care, re-potting and gardeners on hire. Free site visit within 5 km.',
 }
 
 export default function LandscapingPage() {
@@ -33,12 +33,12 @@ export default function LandscapingPage() {
         }
       >
         <a
-          href={waLink('Hi Eco Plants Group, I would like a free site visit for landscaping.')}
+          href={waLink('Hi Eco Plants Group, I would like a site visit for landscaping.')}
           target="_blank"
           rel="noopener"
           className="inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 font-semibold text-forest-deep"
         >
-          <WhatsAppIcon /> Book free site visit
+          <WhatsAppIcon /> Book a site visit
         </a>
         <a href="#estimate" className="rounded-full border border-cream/30 px-6 py-3.5 font-semibold">
           Estimate cost
@@ -127,9 +127,9 @@ export default function LandscapingPage() {
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
             <Eyebrow>Get started</Eyebrow>
-            <h2 className="mt-3 text-3xl text-forest md:text-5xl">Free site visit &amp; quote</h2>
+            <h2 className="mt-3 text-3xl text-forest md:text-5xl">Site visit &amp; quote</h2>
             <p className="mt-4 text-lg text-bark">
-              Share a few details and we&apos;ll call you back to fix a convenient time.
+              Share a few details and we&apos;ll call you back to fix a convenient time. Site visits are free within 5 km of our farm.
             </p>
           </div>
           <EnquiryForm defaultKind="landscaping" />

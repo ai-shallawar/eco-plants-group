@@ -170,7 +170,7 @@ export const CARE_SERVICES = [
 ] as const
 
 export const PROCESS = [
-  { title: 'Free site visit', text: 'We see the space and listen to what you want.' },
+  { title: 'Site visit', text: 'We see the space and listen to what you want. Free within 5 km of our farm.' },
   { title: 'Design & quote', text: 'A clear design and a per-sq-ft quote. No surprises.' },
   { title: 'We build it', text: 'Our own team plants with stock from our own farm.' },
   { title: 'Care after', text: 'Maintenance plans so it stays green for years.' },
@@ -287,7 +287,7 @@ export const FAQS = [
   },
   {
     q: 'How is landscaping priced?',
-    a: 'Per square foot, depending on the type of garden, plants and materials. The site visit and quote are free.',
+    a: 'Per square foot, depending on the type of garden, plants and materials. The quote is free, and so is the site visit within 5 km of our farm; visits beyond 5 km are chargeable.',
   },
   {
     q: 'Which areas do you serve?',

@@ -188,7 +188,7 @@ export function CtaBand() {
             <Link href="/landscaping" className="group border-b border-cream/10 p-8 md:border-b-0 md:border-r md:p-12">
               <p className="text-sm font-semibold uppercase tracking-wider text-leaf">Landscaping</p>
               <p className="mt-3 font-display text-3xl text-cream md:text-4xl">Planning a garden?</p>
-              <p className="mt-3 text-cream/70">Free site visit and a clear per-sq-ft quote.</p>
+              <p className="mt-3 text-cream/70">Site visit (free within 5 km) and a clear per-sq-ft quote.</p>
               <span className="mt-6 inline-flex items-center gap-2 font-semibold text-leaf group-hover:gap-3">
                 Get free estimate <ArrowIcon />
               </span>

@@ -178,7 +178,7 @@ export const POSTS: Post[] = [
       {
         type: 'cta',
         kind: 'landscaping',
-        text: 'Planning a green wall? Get a free site visit and an exact per-sq-ft quote.',
+        text: 'Planning a green wall? Book a site visit (free within 5 km) and get an exact per-sq-ft quote.',
       },
     ],
   },
@@ -229,7 +229,7 @@ export const POSTS: Post[] = [
       {
         type: 'cta',
         kind: 'landscaping',
-        text: 'Use our estimator for a quick range, then book a free site visit for an exact quote.',
+        text: 'Use our estimator for a quick range, then book a site visit (free within 5 km) for an exact quote.',
       },
     ],
   },

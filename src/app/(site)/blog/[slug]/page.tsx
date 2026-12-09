@@ -83,13 +83,13 @@ function Render({ block }: { block: Block }) {
               href={waLink(
                 block.kind === 'plants'
                   ? 'Hi Eco Plants Hub, I read your guide and need plants in bulk. Plant: __ , Qty: __'
-                  : 'Hi Eco Plants Group, I read your guide and would like a free site visit.',
+                  : 'Hi Eco Plants Group, I read your guide and would like a site visit.',
               )}
               target="_blank"
               rel="noopener"
               className="inline-flex items-center gap-2 rounded-full bg-leaf px-5 py-3 font-semibold text-forest-deep"
             >
-              <WhatsAppIcon /> {block.kind === 'plants' ? 'Get bulk price' : 'Book free site visit'}
+              <WhatsAppIcon /> {block.kind === 'plants' ? 'Get bulk price' : 'Book a site visit'}
             </a>
             <Link
               href={block.kind === 'plants' ? '/plants' : '/landscaping'}

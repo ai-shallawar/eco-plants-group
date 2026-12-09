@@ -55,19 +55,19 @@ export function Estimator() {
           {inr(low)} – {inr(high)}
         </p>
         <p className="mt-1 text-xs text-cream/50">
-          ₹{service.rate.min}–{service.rate.max} per sq ft. Final quote after a free site visit.
+          ₹{service.rate.min}–{service.rate.max} per sq ft. Final quote after a site visit (free within 5 km).
         </p>
       </div>
 
       <a
         href={waLink(
-          `Hi Eco Plants Group, I'd like a quote for ${service.title} — about ${area} sq ft. Please arrange a free site visit.`,
+          `Hi Eco Plants Group, I'd like a quote for ${service.title} — about ${area} sq ft. Please arrange a site visit.`,
         )}
         target="_blank"
         rel="noopener"
         className="mt-6 flex items-center justify-center gap-2 rounded-full bg-leaf px-6 py-3.5 font-semibold text-forest-deep hover:bg-[#8bc853]"
       >
-        <WhatsAppIcon /> Book free site visit
+        <WhatsAppIcon /> Book a site visit
       </a>
     </div>
   )

@@ -7,7 +7,7 @@ import { SITE, waLink } from '@/lib/constants'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
-  title: 'Contact — Free Site Visit & Bulk Plant Quotes',
+  title: 'Contact — Site Visits & Bulk Plant Quotes',
   description: 'Call or WhatsApp Eco Plants Group for landscaping quotes and bulk plant prices in Bengaluru.',
 }
 

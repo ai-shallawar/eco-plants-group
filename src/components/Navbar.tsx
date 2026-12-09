@@ -3,9 +3,85 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NAVIGATION, SITE, waLink } from '@/lib/constants'
 import { PhoneIcon, WhatsAppIcon } from './Icons'
+
+/** Desktop: these go under "More"; the booking link becomes a button. Mobile menu and footer list everything. */
+const MORE = ['/blog', '/about', '/contact']
+const BOOK = '/book'
+const main = NAVIGATION.filter((n) => !MORE.includes(n.href) && n.href !== BOOK)
+const more = NAVIGATION.filter((n) => MORE.includes(n.href))
+
+/** "More ▾" menu: opens on click (and hover with a mouse), closes on Escape, outside click or choosing a link. */
+function MoreMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  const active = more.some((n) => pathname.startsWith(n.href))
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      ref.current?.querySelector('button')?.focus()
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <div
+      ref={ref}
+      className="relative"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(false)}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="nav-more"
+        onClick={() => setOpen(!open)}
+        className={`flex items-center gap-1 whitespace-nowrap text-[15px] font-medium transition-colors hover:text-leaf-dark ${active ? 'text-leaf-dark' : 'text-forest'}`}
+      >
+        More
+        <svg
+          viewBox="0 0 20 20"
+          className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden
+        >
+          <path d="m5 8 5 5 5-5" />
+        </svg>
+      </button>
+      {/* pt-3 bridges the gap so the menu stays open while the mouse moves down to it */}
+      <div id="nav-more" hidden={!open} className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
+        <ul className="min-w-44 rounded-2xl border border-forest/10 bg-cream p-2 shadow-lg">
+          {more.map((n) => (
+            <li key={n.href}>
+              <Link
+                href={n.href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === n.href ? 'page' : undefined}
+                className={`block rounded-xl px-4 py-2.5 text-[15px] font-medium hover:bg-leaf-soft ${pathname.startsWith(n.href) ? 'text-leaf-dark' : 'text-forest'}`}
+              >
+                {n.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
 
 export function Navbar() {
   const pathname = usePathname()
@@ -15,18 +91,11 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-6">
         <Link href="/" className="flex shrink-0 items-center" onClick={() => setOpen(false)}>
-          <Image
-            src="/brand/logo-full.png"
-            alt={SITE.name}
-            width={1344}
-            height={224}
-            priority
-            className="h-9 w-auto md:h-11"
-          />
+          <Image src="/brand/logo-full.png" alt={SITE.name} width={1344} height={224} priority className="h-9 w-auto md:h-11" />
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex">
-          {NAVIGATION.map((item) => (
+          {main.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -37,6 +106,7 @@ export function Navbar() {
               {item.name}
             </Link>
           ))}
+          <MoreMenu pathname={pathname} />
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
@@ -46,6 +116,14 @@ export function Navbar() {
           >
             <PhoneIcon className="h-4 w-4" /> {SITE.phone}
           </a>
+          <Link
+            href={BOOK}
+            className={`whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${
+              pathname === BOOK ? 'border-leaf-dark bg-leaf-soft text-forest' : 'border-forest/25 text-forest hover:border-forest hover:bg-forest/5'
+            }`}
+          >
+            Book a consultation
+          </Link>
           <a
             href={waLink('Hi Eco Plants Group, I have an enquiry.')}
             target="_blank"
