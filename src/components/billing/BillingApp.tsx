@@ -11,6 +11,7 @@ import {
   HOME_FARM_OPTIONS,
   PRESETS,
   rupees,
+  TERMS,
   whatsappMessage,
   type BillDoc,
   type DocType,
@@ -337,7 +338,7 @@ export function BillingApp({ email }: { email: string }) {
           </label>
           <label className="mt-6 flex items-center gap-2 text-sm font-medium text-forest">
             <input type="checkbox" checked={doc.gst} onChange={(e) => set({ gst: e.target.checked })} className="h-5 w-5 accent-[#2f6b2f]" />
-            Add GST (CGST 9% + SGST 9%)
+            Add 18% GST (CGST 9% + SGST 9%)
           </label>
         </div>
 
@@ -427,7 +428,7 @@ export function BillingApp({ email }: { email: string }) {
           </label>
           <label className="flex items-center gap-2 text-sm font-medium text-forest">
             <input type="checkbox" checked={doc.terms} onChange={(e) => set({ terms: e.target.checked })} className="h-5 w-5 accent-[#2f6b2f]" />
-            Include the 16 terms &amp; conditions
+            {`Include the ${TERMS.length} terms & conditions`}
           </label>
         </div>
       </details>

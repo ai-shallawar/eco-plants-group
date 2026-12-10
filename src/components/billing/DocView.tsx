@@ -6,6 +6,7 @@ import {
   prettyDate,
   qtyUnit,
   rupees,
+  GST_NOTE,
   TERMS,
   validTill,
   type BillDoc,
@@ -163,6 +164,11 @@ export function DocView({ doc, id = 'bill-doc' }: { doc: BillDoc; id?: string })
             </div>
           )
         )}
+
+        {!doc.gst && !isInvoice && (
+          <p className="-mt-2 mb-3 text-right text-[12px] text-[#555]">Plus 18% GST (9% CGST + 9% SGST), applicable on all our services.</p>
+        )}
+        {doc.gst && !doc.terms && <p className="-mt-2 mb-3 text-right text-[12px] text-[#555]">{GST_NOTE}</p>}
 
         {doc.notIncluded.length > 0 && <List title="Not included" items={doc.notIncluded} />}
         {doc.nextSteps.length > 0 && <List title="Next steps" items={doc.nextSteps} ordered />}

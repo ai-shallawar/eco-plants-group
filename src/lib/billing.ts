@@ -29,7 +29,7 @@ export type BillDoc = {
   lines: Line[]
   discount: { kind: 'pct' | 'amt'; value: number }
   options: PriceOption[]
-  /** Add CGST + SGST on top. Otherwise the note says GST is extra if needed. */
+  /** Add CGST + SGST on top (on by default). If off, the document says 18% GST is extra. */
   gst: boolean
   notIncluded: string[]
   nextSteps: string[]
@@ -56,6 +56,9 @@ export const BILLING_BUSINESS = {
 export const CGST_RATE = 0.09
 export const SGST_RATE = 0.09
 
+/** Shown on every document: GST applies to all services (as a GST-registered business). */
+export const GST_NOTE = '18% GST (9% CGST + 9% SGST) is applicable on all our services, as per government rules.'
+
 export const DOC_LABELS: Record<DocType, { title: string; short: string; prefix: string; days: number }> = {
   estimate: { title: 'Rough Estimate', short: 'estimate', prefix: 'EST', days: 7 },
   quotation: { title: 'Quotation', short: 'quotation', prefix: 'QT', days: 14 },
@@ -77,6 +80,7 @@ export const TERMS: string[] = [
   'Logistics: Transportation charges may vary depending on the final site distance and accessibility.',
   'Maintenance & handover: Maintenance is not included unless mentioned separately. Eco Plants Group is not responsible for plant damage due to improper care, lack of watering, extreme weather, pets, pests or third-party interference after handover.',
   '30-day service scope: Where "Service for 30 days" is included, it covers a maximum of two scheduled site visits (bi-weekly or once a month), limited to basic plant health checks and standard fertiliser or pesticide application. It excludes plant replacements, extra materials, soil top-ups and new installations. Dead, damaged or stolen plants are not replaced free and are billed separately if replacement is requested.',
+  `Taxes: ${GST_NOTE} GST is charged on the service whether or not a GST invoice is required.`,
   'Cancellations: Cancellation after confirmation attracts a charge of 50% of the approved project value to cover procured materials and labour scheduling.',
   'Force majeure: Natural calamities, government restrictions, strikes or severe weather may affect timelines; Eco Plants Group is not liable for such delays.',
 ]
@@ -144,12 +148,12 @@ export function blankDoc(type: DocType): BillDoc {
     lines: [],
     discount: { kind: 'pct', value: 0 },
     options: [],
-    gst: type === 'invoice',
+    gst: true,
     notIncluded: type === 'invoice' ? [] : [...DEFAULT_NOT_INCLUDED],
     nextSteps: type === 'estimate' ? [...DEFAULT_NEXT_STEPS] : [],
     note:
       type === 'estimate'
-        ? 'This is a rough estimate based on the details shared. GST extra if a GST invoice is required.'
+        ? 'This is a rough estimate based on the details shared, for your reference only. The final price is confirmed after the site visit.'
         : '',
     terms: type === 'quotation',
     amountReceived: 0,
@@ -228,7 +232,7 @@ export function whatsappMessage(doc: BillDoc, link: string) {
     lines.push(`Please find attached your invoice ${doc.number} from Eco Plants Group.`)
     const r = t.rows[0]
     const balance = r.total - (Number(doc.amountReceived) || 0)
-    lines.push('', `Total: ${rupees(r.total)}`)
+    lines.push('', `Total: ${rupees(r.total)}${doc.gst ? ' (including 18% GST)' : ''}`)
     if (doc.amountReceived) lines.push(`Received: ${rupees(doc.amountReceived)}`, `Balance due: ${rupees(balance)}`)
     lines.push('', 'Thank you for choosing Eco Plants Group. 🌿')
     return lines.join('\n')
@@ -239,6 +243,7 @@ export function whatsappMessage(doc: BillDoc, link: string) {
   } else {
     lines.push(`Total: ${rupees(t.rows[0].total)}`)
   }
+  lines.push(doc.gst ? '(including 18% GST)' : '(plus 18% GST)')
   lines.push(
     '',
     `You can view it and download the PDF from the link (valid till ${prettyDate(validTill(doc))}).`,
