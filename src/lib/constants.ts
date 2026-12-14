@@ -119,7 +119,7 @@ export const SERVICES: {
 
 /**
  * Garden care and on-call work — one-time jobs or regular visits.
- * No fixed rates: quoted after photos or a visit, because every garden differs.
+ * Garden maintenance and re-potting have set prices on the booking page (lib/prices.ts); the rest are quoted after photos or a visit.
  */
 export const CARE_SERVICES = [
   {

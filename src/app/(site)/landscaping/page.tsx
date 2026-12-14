@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { CareGrid, Container, CtaBand, Eyebrow, PageHero, SectionHeading, ServiceGrid, Testimonials } from '@/components/Blocks'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { Estimator } from '@/components/Estimator'
-import { WhatsAppIcon } from '@/components/Icons'
+import Link from 'next/link'
+import { PhoneIcon, WhatsAppIcon } from '@/components/Icons'
 import { AutoVideo } from '@/components/AutoVideo'
 import { WorkReels } from '@/components/Media'
 import { Reveal } from '@/components/Reveal'
@@ -32,15 +33,19 @@ export default function LandscapingPage() {
           />
         }
       >
+        {/* Two ways to start: a site visit fixed on WhatsApp, or a free phone consultation booked on /book */}
         <a
           href={waLink('Hi Eco Plants Group, I would like a site visit for landscaping.')}
           target="_blank"
           rel="noopener"
           className="inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 font-semibold text-forest-deep"
         >
-          <WhatsAppIcon /> Book a site visit
+          <WhatsAppIcon /> Book site visit on WhatsApp
         </a>
-        <a href="#estimate" className="rounded-full border border-cream/30 px-6 py-3.5 font-semibold">
+        <Link href="/book?service=landscaping" className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-6 py-3.5 font-semibold">
+          <PhoneIcon /> Book free phone consultation
+        </Link>
+        <a href="#estimate" className="self-center px-2 py-3.5 font-semibold text-cream/80 underline underline-offset-4 hover:text-cream">
           Estimate cost
         </a>
       </PageHero>
@@ -130,6 +135,21 @@ export default function LandscapingPage() {
             <h2 className="mt-3 text-3xl text-forest md:text-5xl">Site visit &amp; quote</h2>
             <p className="mt-4 text-lg text-bark">
               Share a few details and we&apos;ll call you back to fix a convenient time. Site visits are free within 5 km of our farm.
+            </p>
+            <p className="mt-4 text-bark">
+              Prefer to pick a time?{' '}
+              <Link href="/book?service=landscaping" className="font-semibold text-forest underline underline-offset-4 hover:text-leaf-dark">
+                Book a free phone consultation →
+              </Link>{' '}
+              · or{' '}
+              <a
+                href={waLink('Hi Eco Plants Group, I would like a site visit for landscaping.')}
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-forest underline underline-offset-4 hover:text-leaf-dark"
+              >
+                Book site visit on WhatsApp
+              </a>
             </p>
           </div>
           <EnquiryForm defaultKind="landscaping" />

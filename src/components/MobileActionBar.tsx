@@ -17,11 +17,12 @@ export function MobileActionBar() {
       >
         <WhatsAppIcon /> WhatsApp
       </a>
-      <Link href="/contact" className="flex flex-col items-center gap-0.5 py-2.5 text-xs font-medium text-forest">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path d="M7 3h10l3 3v15H4V3h3M8 11h8M8 15h8M8 7h4" />
+      <Link href="/book" className="flex flex-col items-center gap-0.5 py-2.5 text-xs font-medium text-forest">
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
         </svg>
-        Free quote
+        Book
       </Link>
     </div>
   )

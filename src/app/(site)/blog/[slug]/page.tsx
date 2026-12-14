@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Container, Eyebrow } from '@/components/Blocks'
-import { ArrowIcon, WhatsAppIcon } from '@/components/Icons'
+import { ArrowIcon, PhoneIcon, WhatsAppIcon } from '@/components/Icons'
 import { getPost, POSTS, type Block } from '@/lib/blog'
 import { SITE, waLink } from '@/lib/constants'
 import { abs, breadcrumbSchema, JsonLd } from '@/lib/seo'
@@ -92,12 +92,18 @@ function Render({ block }: { block: Block }) {
               <WhatsAppIcon /> {block.kind === 'plants' ? 'Get bulk price' : 'Book a site visit'}
             </a>
             <Link
-              href={block.kind === 'plants' ? '/plants' : '/landscaping'}
+              href={`/book?service=${block.kind === 'plants' ? 'plants' : 'landscaping'}`}
               className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-5 py-3 font-semibold"
             >
-              {block.kind === 'plants' ? 'See our plants' : 'See landscaping'} <ArrowIcon />
+              <PhoneIcon /> Book a free call
             </Link>
           </div>
+          <Link
+            href={block.kind === 'plants' ? '/plants' : '/landscaping'}
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-cream/80 underline-offset-4 hover:text-cream hover:underline"
+          >
+            {block.kind === 'plants' ? 'See our plants' : 'See landscaping'} <ArrowIcon className="h-4 w-4" />
+          </Link>
         </div>
       )
   }

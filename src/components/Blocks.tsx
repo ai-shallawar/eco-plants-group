@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { HashLink } from './HashLink'
 import { CARE_SERVICES, FAQS, PLANTS, SERVICES, STATS, SITE, TESTIMONIALS, waLink } from '@/lib/constants'
-import { AirIcon, ArrowIcon, SERVICE_ICONS, WhatsAppIcon } from './Icons'
+import { AirIcon, ArrowIcon, PhoneIcon, SERVICE_ICONS, WhatsAppIcon } from './Icons'
 import { PLANT_PHOTOS } from '@/lib/media'
 import { CountUp } from './CountUp'
 import { Reveal } from './Reveal'
@@ -80,25 +81,42 @@ export function ServiceGrid() {
 }
 
 /** Garden care and on-call jobs, each with its own WhatsApp shortcut. */
+/** Garden care cards that have set prices on the booking page (CARE_SERVICES id → BOOKING_SERVICES value). */
+const BOOKABLE_CARE: Record<string, string> = { maintenance: 'maintenance', repotting: 'repot' }
+
 export function CareGrid() {
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {CARE_SERVICES.map((c, i) => (
-        <Reveal key={c.id} delay={(i % 3) * 60}>
-          <a
-            href={waLink(`Hi Eco Plants Group, I need ${c.title.toLowerCase()}. Location: `)}
-            target="_blank"
-            rel="noopener"
-            className="group flex h-full flex-col rounded-2xl border border-forest/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-leaf hover:shadow-md"
-          >
+      {CARE_SERVICES.map((c, i) => {
+        const card = 'group flex h-full flex-col rounded-2xl border border-forest/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-leaf hover:shadow-md'
+        const body = (
+          <>
             <h3 className="font-display text-lg text-forest">{c.title}</h3>
             <p className="mt-1.5 flex-1 text-[15px] leading-relaxed text-bark">{c.text}</p>
-            <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-dark group-hover:gap-2.5">
-              <WhatsAppIcon className="h-4 w-4" /> Ask for a quote
-            </span>
-          </a>
-        </Reveal>
-      ))}
+          </>
+        )
+        const booking = BOOKABLE_CARE[c.id]
+        return (
+          <Reveal key={c.id} delay={(i % 3) * 60}>
+            {booking ? (
+              // Services with set prices open the booking form, with the service and its price box already chosen
+              <Link href={`/book?service=${booking}`} className={card}>
+                {body}
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-dark group-hover:gap-2.5">
+                  See prices &amp; book <ArrowIcon className="h-4 w-4" />
+                </span>
+              </Link>
+            ) : (
+              <a href={waLink(`Hi Eco Plants Group, I need ${c.title.toLowerCase()}. Location: `)} target="_blank" rel="noopener" className={card}>
+                {body}
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-dark group-hover:gap-2.5">
+                  <WhatsAppIcon className="h-4 w-4" /> Ask for a quote
+                </span>
+              </a>
+            )}
+          </Reveal>
+        )
+      })}
     </div>
   )
 }
@@ -149,14 +167,23 @@ export function PlantCard({ plant, index = 0 }: { plant: (typeof PLANTS)[number]
               </span>
             ))}
           </div>
-          <a
-            href={waLink(`Hi Eco Plants Hub, please share bulk prices for ${plant.name}. Quantity: __ , Size: __`)}
-            target="_blank"
-            rel="noopener"
-            className="mt-5 flex items-center justify-center gap-2 rounded-full border border-forest/15 py-2.5 text-sm font-semibold text-forest transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
-          >
-            <WhatsAppIcon className="h-4 w-4" /> Bulk price
-          </a>
+          {/* Two ways to ask: WhatsApp now, or book a free phone consultation */}
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            <a
+              href={waLink(`Hi Eco Plants Hub, please share bulk prices for ${plant.name}. Quantity: __ , Size: __`)}
+              target="_blank"
+              rel="noopener"
+              className="flex items-center justify-center gap-1.5 rounded-full border border-forest/15 py-2.5 text-sm font-semibold text-forest transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
+            >
+              <WhatsAppIcon className="h-4 w-4" /> Bulk price
+            </a>
+            <Link
+              href={`/book?service=plants&plant=${plant.id}`}
+              className="flex items-center justify-center gap-1.5 rounded-full border border-forest/15 py-2.5 text-sm font-semibold text-forest transition hover:border-forest hover:bg-forest hover:text-cream"
+            >
+              <PhoneIcon className="h-4 w-4" /> Book a call
+            </Link>
+          </div>
         </div>
       </article>
     </Reveal>
@@ -185,14 +212,14 @@ export function CtaBand() {
       <Container>
         <Reveal>
           <div className="grid overflow-hidden rounded-[2rem] bg-forest md:grid-cols-2">
-            <Link href="/landscaping" className="group border-b border-cream/10 p-8 md:border-b-0 md:border-r md:p-12">
+            <HashLink href="/landscaping#estimate" className="group border-b border-cream/10 p-8 md:border-b-0 md:border-r md:p-12">
               <p className="text-sm font-semibold uppercase tracking-wider text-leaf">Landscaping</p>
               <p className="mt-3 font-display text-3xl text-cream md:text-4xl">Planning a garden?</p>
               <p className="mt-3 text-cream/70">Site visit (free within 5 km) and a clear per-sq-ft quote.</p>
               <span className="mt-6 inline-flex items-center gap-2 font-semibold text-leaf group-hover:gap-3">
                 Get free estimate <ArrowIcon />
               </span>
-            </Link>
+            </HashLink>
             <Link href="/plants" className="group p-8 md:p-12">
               <p className="text-sm font-semibold uppercase tracking-wider text-leaf">Eco Plants Hub</p>
               <p className="mt-3 font-display text-3xl text-cream md:text-4xl">Need plants in bulk?</p>

@@ -2,6 +2,17 @@
 // Shared by the private form (/billing), the customer link (/q/[id]) and the API.
 
 import { CARE_SERVICES, PLANTS, SITE } from './constants'
+import {
+  MAINTENANCE_EXTRAS,
+  MAINTENANCE_INCLUDES,
+  MAINTENANCE_SLABS,
+  MANURE_10KG,
+  MONTHLY_PLANS,
+  MONTHLY_VISITS,
+  REPOT_PACKAGE,
+  REPOT_RATES,
+  TRANSPORT,
+} from './prices'
 
 export type DocType = 'estimate' | 'quotation' | 'invoice'
 
@@ -90,12 +101,29 @@ export const TERMS: string[] = [
 export type Preset = { group: string; desc: string; detail?: string; unit: string; rate: number; hsn?: string }
 
 const REPOT_DETAIL =
-  'Fresh potting mix (red soil + cocopeat + compost), root trimming, organic feed, watering and full clean-up after work.'
+  'Fresh potting mix of red soil with compost and cow/goat dung manure, root trimming where needed, watering and clean-up after work.'
+const MAINT_DETAIL = `Standard package: ${MAINTENANCE_INCLUDES.join(', ').toLowerCase()}. ${MAINTENANCE_EXTRAS}`
 
 export const PRESETS: Preset[] = [
-  { group: 'Repotting', desc: 'Repotting – 6"–8" pots', detail: REPOT_DETAIL, unit: 'pot', rate: 0 },
-  { group: 'Repotting', desc: 'Repotting – 10"–12" pots', detail: REPOT_DETAIL, unit: 'pot', rate: 149 },
-  { group: 'Repotting', desc: 'Repotting – 14"–18" pots', detail: REPOT_DETAIL, unit: 'pot', rate: 0 },
+  // Prices come from lib/prices.ts (same as the booking page).
+  {
+    group: 'Repotting',
+    desc: `Repotting package – up to ${REPOT_PACKAGE.maxPots} pots (up to ${REPOT_PACKAGE.maxPotInches}")`,
+    detail: `${REPOT_PACKAGE.includes.join('; ')}.`,
+    unit: 'package',
+    rate: REPOT_PACKAGE.price,
+  },
+  ...REPOT_RATES.map((r) => ({ group: 'Repotting', desc: `Repotting – ${r.label}`, detail: REPOT_DETAIL, unit: 'pot', rate: r.rate })),
+  { group: 'Repotting', desc: 'Composted cow/goat dung manure – 10 kg', detail: 'Compost and organic manure to feed the plants after repotting.', unit: 'bag', rate: MANURE_10KG },
+  { group: 'Repotting', desc: 'Transport', detail: 'Team visit, transport of materials, and taking back old soil and waste.', unit: 'trip', rate: TRANSPORT },
+  ...MAINTENANCE_SLABS.map((m) => ({ group: 'Garden maintenance', desc: `Garden maintenance (one-time) – ${m.label}`, detail: MAINT_DETAIL, unit: 'sq ft', rate: m.rate })),
+  ...MONTHLY_PLANS.map((m) => ({
+    group: 'Garden maintenance',
+    desc: `Monthly maintenance plan – ${m.label}, ${MONTHLY_VISITS} visits a month`,
+    detail: MAINT_DETAIL,
+    unit: 'month',
+    rate: m.price,
+  })),
   ...CARE_SERVICES.map((c) => ({ group: 'Garden care', desc: c.title, detail: c.text, unit: 'job', rate: 0 })),
   ...PLANTS.flatMap((p) =>
     p.sizes.map((s) => ({

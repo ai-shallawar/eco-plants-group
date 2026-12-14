@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { Container, Eyebrow, PageHero, PlantCard, SectionHeading } from '@/components/Blocks'
 import { EnquiryForm } from '@/components/EnquiryForm'
-import { CheckIcon, LeafIcon, TruckIcon, WhatsAppIcon } from '@/components/Icons'
+import Link from 'next/link'
+import { CheckIcon, LeafIcon, PhoneIcon, TruckIcon, WhatsAppIcon } from '@/components/Icons'
 import { Reveal } from '@/components/Reveal'
 import { FarmPhoto, PlantTicker } from '@/components/Media'
 import { BUYERS, PLANTS, PRICE_TIERS, SITE, waLink } from '@/lib/constants'
@@ -32,6 +33,9 @@ export default function PlantsPage() {
         >
           <WhatsAppIcon /> Get bulk price on WhatsApp
         </a>
+        <Link href="/book?service=plants" className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-6 py-3.5 font-semibold">
+          <PhoneIcon /> Book free phone consultation
+        </Link>
       </PageHero>
       <PlantTicker />
 
@@ -95,6 +99,14 @@ export default function PlantsPage() {
                   >
                     <WhatsAppIcon className="h-4 w-4" /> Get my price
                   </a>
+                  <Link
+                    href="/book?service=plants"
+                    className={`mt-2 flex items-center justify-center gap-1.5 py-1.5 text-sm font-semibold underline-offset-4 hover:underline ${
+                      'popular' in t && t.popular ? 'text-forest-deep' : 'text-cream/80 hover:text-cream'
+                    }`}
+                  >
+                    <PhoneIcon className="h-4 w-4" /> or book a call
+                  </Link>
                 </div>
               </Reveal>
             ))}
@@ -155,6 +167,21 @@ export default function PlantsPage() {
             <h2 className="mt-3 text-3xl text-forest md:text-5xl">Get a bulk price</h2>
             <p className="mt-4 text-lg text-bark">
               Tell us the plant, quantity and size. We&apos;ll reply with price and availability.
+            </p>
+            <p className="mt-4 text-bark">
+              Prefer to pick a time?{' '}
+              <Link href="/book?service=plants" className="font-semibold text-forest underline underline-offset-4 hover:text-leaf-dark">
+                Book a free phone consultation →
+              </Link>{' '}
+              · or{' '}
+              <a
+                href={waLink('Hi Eco Plants Hub, I need plants in bulk. Plant: __ , Quantity: __ , Size: __ , Location: __')}
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-forest underline underline-offset-4 hover:text-leaf-dark"
+              >
+                Get bulk price on WhatsApp
+              </a>
             </p>
           </div>
           <EnquiryForm defaultKind="plants" />

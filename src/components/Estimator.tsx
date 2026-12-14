@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { SERVICES, waLink, type ServiceId } from '@/lib/constants'
-import { WhatsAppIcon } from './Icons'
+import Link from 'next/link'
+import { PhoneIcon, WhatsAppIcon } from './Icons'
 
 const inr = (n: number) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)
@@ -67,8 +68,14 @@ export function Estimator() {
         rel="noopener"
         className="mt-6 flex items-center justify-center gap-2 rounded-full bg-leaf px-6 py-3.5 font-semibold text-forest-deep hover:bg-[#8bc853]"
       >
-        <WhatsAppIcon /> Book a site visit
+        <WhatsAppIcon /> Book site visit on WhatsApp
       </a>
+      <Link
+        href={`/book?service=landscaping&space=${serviceId}&area=${area}`}
+        className="mt-3 flex items-center justify-center gap-2 rounded-full border border-cream/30 px-6 py-3.5 font-semibold text-cream hover:border-cream/60"
+      >
+        <PhoneIcon /> Book free phone consultation
+      </Link>
     </div>
   )
 }

@@ -1,19 +1,34 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import { BOOKING_STEPS, purposeOf, type BookingPurpose } from '@/lib/booking-config'
+import { purposeOf, stepsFor, type BookingPurpose } from '@/lib/booking-config'
+import type { PickAnswer } from './ServicePrices'
 import { Container } from './Blocks'
 import { BookingForm } from './BookingForm'
 import { CheckIcon } from './Icons'
 
 /**
- * "How it works" steps + the booking form, sharing the customer's choice:
- * a new customer is at step 1 (phone consultation); one who already called is at step 2 (site visit).
+ * "How it works" steps + the booking form, sharing the customer's choices: the steps follow the service picked
+ * (bulk plants have no site visit), and a new customer is at step 1 (phone consultation); one who already called
+ * is at step 2 (site visit).
  * `children` is the sidebar next to the form.
  */
-export function BookingSection({ children }: { children: ReactNode }) {
+export function BookingSection({
+  children,
+  initialService = '',
+  initialPlants = [],
+  initialLandscape,
+}: {
+  children: ReactNode
+  /** Pre-filled from the link, e.g. /book?service=plants&plant=areca */
+  initialService?: string
+  initialPlants?: string[]
+  initialLandscape?: PickAnswer
+}) {
   const [purpose, setPurpose] = useState<BookingPurpose>('consult')
+  const [service, setService] = useState(initialService)
   const current = purposeOf(purpose)?.step ?? 0
+  const steps = stepsFor(service)
 
   return (
     <>
@@ -22,8 +37,8 @@ export function BookingSection({ children }: { children: ReactNode }) {
           <h2 id="how-it-works" className="font-display text-2xl text-forest">
             How it works
           </h2>
-          <ol className="mt-5 overflow-hidden rounded-2xl bg-white sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:bg-transparent lg:grid-cols-5">
-            {BOOKING_STEPS.map((step, i) => {
+          <ol aria-live="polite" className={`mt-5 overflow-hidden rounded-2xl bg-white sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:bg-transparent ${steps.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-5'}`}>
+            {steps.map((step, i) => {
               const done = i < current
               const here = i === current
               return (
@@ -55,7 +70,7 @@ export function BookingSection({ children }: { children: ReactNode }) {
       </section>
       <section className="py-12 md:py-16">
         <Container className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
-          <BookingForm purpose={purpose} onPurposeChange={setPurpose} />
+          <BookingForm purpose={purpose} onPurposeChange={setPurpose} service={service} onServiceChange={setService} initialPlants={initialPlants} initialLandscape={initialLandscape} />
           {children}
         </Container>
       </section>

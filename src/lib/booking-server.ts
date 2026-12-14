@@ -15,9 +15,11 @@ import {
   type Taken,
   type TimeKey,
 } from '@/components/booking/slots'
-import { BOOKING, BOOKING_PURPOSES, BOOKING_STEPS, FREE_VISIT_KM, purposeLabel, purposeOf, type Booking } from './booking-config'
+import { BOOKING, BOOKING_PURPOSES, FREE_VISIT_KM, needsSiteVisit, purposeLabel, purposeOf, serviceOf, stepsFor, type Booking } from './booking-config'
 import { SITE, waLink } from './constants'
 import { esc, oneLine, OWNER_EMAIL, sendMail } from './mailer'
+import { LANDSCAPE_TYPES } from './prices'
+import { PLANTS, PRICE_TIERS } from './constants'
 import { callScript, sheetConfigured } from './sheet-script'
 
 /*
@@ -90,7 +92,7 @@ export async function getSchedule(from: DateKey, to: DateKey): Promise<Schedule>
   return {
     bookings: dev.bookings
       .filter((b) => b.status !== 'Cancelled' && b.date >= from && b.date <= to)
-      .map(({ id, date, time, end, purpose, name, phone, status }) => ({ id, date, time, end, purpose: purposeLabel(purpose), name, phone, status })),
+      .map((b) => ({ id: b.id, date: b.date, time: b.time, end: b.end, purpose: bookingLabel(b), name: b.name, phone: b.phone, status: b.status })),
     blocks: dev.blocks.filter((b) => b.date >= from && b.date <= to),
   }
 }
@@ -117,6 +119,12 @@ export async function getTaken(from: DateKey, to: DateKey): Promise<Taken> {
 
 export type BookingInput = Omit<Booking, 'id' | 'createdAt' | 'end'>
 
+/** "Phone consultation – Garden maintenance": what was booked and what it's about. Shown in the sheet, admin page and emails. */
+export const bookingLabel = (b: { purpose: string; service?: string }) => {
+  const svc = b.service ? serviceOf(b.service) : undefined
+  return svc ? `${purposeLabel(b.purpose)} – ${svc.label}` : purposeLabel(b.purpose)
+}
+
 /** Check and clean what the form sent. Returns the cleaned booking or an error message. */
 export function validateBooking(raw: Record<string, unknown>): BookingInput | string {
   const s = (k: string, max: number) =>
@@ -127,6 +135,7 @@ export function validateBooking(raw: Record<string, unknown>): BookingInput | st
     date: s('date', 10),
     time: s('time', 5),
     purpose: (s('purpose', 20) || BOOKING_PURPOSES[0].value) as BookingInput['purpose'],
+    service: s('service', 30) as BookingInput['service'],
     name: s('name', 80),
     phone: s('phone', 20),
     email: s('email', 120).toLowerCase(),
@@ -135,12 +144,34 @@ export function validateBooking(raw: Record<string, unknown>): BookingInput | st
   }
   const purpose = purposeOf(b.purpose)
   if (!purpose) return 'Please choose what to book.'
+  const service = serviceOf(b.service)
+  if (!service) return 'Please choose what you need help with.'
+  if (b.purpose === 'site' && !needsSiteVisit(service.value)) return 'Bulk plant orders don’t need a site visit. Please book a phone consultation.'
   if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date) || !/^\d{2}:\d{2}$/.test(b.time)) return 'Please pick a date and time.'
   if (!isRunOpen(BOOKING, b.date, b.time, purpose.slots)) return 'That time is no longer available. Please pick another.'
   if (b.name.length < 2) return 'Please enter your name.'
   if (b.phone.replace(/\D/g, '').length < 10) return 'Please enter a valid phone number.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)) return 'Please enter a valid email address.'
   if (purpose.needsAddress && b.address.length < 10) return 'Please enter the full site address.'
+  if (service.noteRequired && b.note.length < 5) return 'Please tell us what you need.'
+  if (service.value === 'landscaping') {
+    // Garden types and area go at the top of the note, so they show in the email, sheet and admin page.
+    const picked = Array.isArray(raw.gardenTypes) ? raw.gardenTypes.map(String) : []
+    const types = LANDSCAPE_TYPES.filter((t) => picked.includes(t.value)).map((t) => t.label)
+    if (!types.length) return 'Please choose at least one space.'
+    const area = Math.round(Number(raw.area))
+    const facts = [`Space: ${types.join(', ')}`, area > 0 && area < 10_000_000 ? `Approx. area: ${area} sq ft` : '']
+    b.note = [facts.filter(Boolean).join(' · '), b.note].filter(Boolean).join('\n').slice(0, 1100)
+  }
+  if (service.value === 'plants') {
+    // Plants and order size go at the top of the note, like landscaping above.
+    const picked = Array.isArray(raw.plants) ? raw.plants.map(String) : []
+    const names = PLANTS.filter((p) => picked.includes(p.id)).map((p) => p.name)
+    if (!names.length) return 'Please choose at least one plant.'
+    const tier = PRICE_TIERS.find((t) => t.name === raw.plantQty)
+    const facts = [`Plants: ${names.join(', ')}`, tier ? `Quantity: ${tier.qty}` : '']
+    b.note = [facts.filter(Boolean).join(' · '), b.note].filter(Boolean).join('\n').slice(0, 1100)
+  }
   return b
 }
 
@@ -150,10 +181,10 @@ export async function createBooking(input: BookingInput): Promise<Booking> {
   const booking: Booking = { ...input, end: runEnd(BOOKING, input.time, span), id: randomId('BK-'), createdAt: new Date().toISOString() }
   if (sheetConfigured()) {
     try {
-      // The sheet's Visit column shows the readable label, e.g. "Phone consultation".
+      // The sheet's Visit column shows the readable label, e.g. "Phone consultation – Garden maintenance".
       await callScript({
         action: 'book',
-        booking: { ...booking, purpose: purposeLabel(booking.purpose) },
+        booking: { ...booking, purpose: bookingLabel(booking) },
         capacity: BOOKING.capacity,
         slotMinutes: BOOKING.slotMinutes,
       })
@@ -226,7 +257,7 @@ function icsFor(b: Booking) {
     `DTSTAMP:${fmt(new Date())}`,
     `DTSTART:${fmt(start)}`,
     `DTEND:${fmt(end)}`,
-    `SUMMARY:${text(`${purposeLabel(b.purpose)} – ${SITE.name}`)}`,
+    `SUMMARY:${text(`${bookingLabel(b)} – ${SITE.name}`)}`,
     `LOCATION:${text(where(b))}`,
     `DESCRIPTION:${text(`Booking ${b.id}\nName: ${b.name}\nPhone: ${b.phone}\nQuestions or changes: WhatsApp ${SITE.phone}`)}`,
     'END:VEVENT',
@@ -247,7 +278,7 @@ function ownerMail(b: Booking) {
   const html = shell(
     `📅 New booking – ${esc(when(b))}`,
     `<table style="border-collapse:collapse;font-size:14px">
-      ${row('Booking', esc(purposeLabel(b.purpose)))}
+      ${row('Booking', esc(bookingLabel(b)))}
       ${row('When', `<strong>${esc(when(b))}</strong>`)}
       ${row('Name', esc(b.name))}
       ${row('Phone', `${esc(b.phone)} · <a href="${esc(wa)}">WhatsApp</a>`)}
@@ -258,20 +289,20 @@ function ownerMail(b: Booking) {
     </table>
     <p style="font-size:13px;color:#555">Saved in the Bookings tab of your billing sheet. To free the slot, set its Status to "Cancelled".</p>`,
   )
-  return { to: OWNER_EMAIL, replyTo: b.email, subject: `📅 Booking: ${oneLine(b.name, 60)} – ${when(b)}`, html }
+  return { to: OWNER_EMAIL, replyTo: b.email, subject: `📅 ${oneLine(bookingLabel(b), 80)}: ${oneLine(b.name, 60)} – ${when(b)}`, html }
 }
 
 function customerMail(b: Booking) {
   const change = waLink(`Hi ${SITE.name}, I'd like to change my booking ${b.id} (${when(b)}).`)
   const step = purposeOf(b.purpose)?.step ?? 0
-  const next = BOOKING_STEPS.slice(step + 1)
+  const next = stepsFor(b.service).slice(step + 1)
     .map((st) => `<li style="margin-bottom:4px"><strong>${esc(st.title)}</strong> – ${esc(st.text)}</li>`)
     .join('')
   const html = shell(
     `Your ${purposeLabel(b.purpose).toLowerCase()} is booked 🌿`,
     `<p style="font-size:14px">Namaskara ${esc(b.name)}, thank you for booking with us.</p>
     <table style="border-collapse:collapse;font-size:14px">
-      ${row('Booking', esc(purposeLabel(b.purpose)))}
+      ${row('Booking', esc(bookingLabel(b)))}
       ${row('When', `<strong>${esc(when(b))}</strong>`)}
       ${row(isVisit(b) ? 'Where' : 'How', esc(where(b)))}
       ${row('Booking ID', esc(b.id))}

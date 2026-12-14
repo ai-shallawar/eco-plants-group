@@ -2,16 +2,33 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { BookingPicker, formatSlot, formatTime, nowIn, parseDateKey, toDateKey, type BookingValue, type Taken } from '@/components/booking'
-import { BOOKING, BOOKING_STEPS, FREE_VISIT_KM, purposeOf, type BookingPurpose } from '@/lib/booking-config'
+import { BOOKING, BOOKING_SERVICES, FREE_VISIT_KM, menuValueOf, needsSiteVisit, purposeOf, serviceOf, stepsFor, type BookingPurpose } from '@/lib/booking-config'
 import { SITE, waLink } from '@/lib/constants'
 import { CheckIcon, WhatsAppIcon } from './Icons'
+import { ServicePrices, type PickAnswer } from './ServicePrices'
 
 const field = 'mt-1 w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-ink outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/30'
 
-type Done = { id: string; date: string; time: string; purpose: BookingPurpose; emailed: { customer: boolean } }
+type Done = { id: string; date: string; time: string; purpose: BookingPurpose; service: string; emailed: { customer: boolean } }
 
-/** Eco Plants booking form: the reusable picker + contact details + submit. `purpose` is shared with the steps strip (BookingSection). */
-export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurpose; onPurposeChange: (p: BookingPurpose) => void }) {
+/** Eco Plants booking form: the reusable picker + contact details + submit. `purpose` and `service` are shared with the steps strip (BookingSection). */
+export function BookingForm({
+  purpose,
+  onPurposeChange,
+  service,
+  onServiceChange,
+  initialPlants = [],
+  initialLandscape = { types: [], extra: '' },
+}: {
+  purpose: BookingPurpose
+  onPurposeChange: (p: BookingPurpose) => void
+  service: string
+  onServiceChange: (s: string) => void
+  /** Plants ticked when the page opens (from the link) */
+  initialPlants?: string[]
+  /** Landscaping spaces and area filled in when the page opens (from the calculator's link) */
+  initialLandscape?: PickAnswer
+}) {
   const [mounted, setMounted] = useState(false)
   const [slot, setSlot] = useState<BookingValue>({ date: null, time: null })
   const [taken, setTaken] = useState<Taken>({})
@@ -19,6 +36,8 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const [error, setError] = useState('')
   const [done, setDone] = useState<Done | null>(null)
+  const [landscape, setLandscape] = useState<PickAnswer>(initialLandscape)
+  const [plants, setPlants] = useState<PickAnswer>({ types: initialPlants, extra: '' })
 
   const loadMonth = useCallback(async (y: number, m: number) => {
     setLoading(true)
@@ -41,6 +60,21 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (!service) {
+      setError('Please choose what you need help with.')
+      setStatus('error')
+      return
+    }
+    if (service === 'landscaping' && !landscape.types.length) {
+      setError('Please choose at least one space.')
+      setStatus('error')
+      return
+    }
+    if (service === 'plants' && !plants.types.length) {
+      setError('Please choose at least one plant.')
+      setStatus('error')
+      return
+    }
     if (!slot.date || !slot.time) {
       setError('Please pick a date and time above.')
       setStatus('error')
@@ -53,7 +87,7 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
       const res = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, purpose, date: slot.date, time: slot.time }),
+        body: JSON.stringify({ ...data, purpose, service, gardenTypes: landscape.types, area: landscape.extra, plants: plants.types, plantQty: plants.extra, date: slot.date, time: slot.time }),
       })
       const out = await res.json().catch(() => ({}))
       if (res.ok && out.booking) {
@@ -72,8 +106,18 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
     }
   }
 
+  /** Picking a service with no site visit (bulk plants) moves a site-visit booking back to a phone call. */
+  const setService = (s: string) => {
+    onServiceChange(s)
+    if (!needsSiteVisit(s) && purpose === 'site') {
+      onPurposeChange('consult')
+      setSlot({ date: slot.date, time: null })
+    }
+  }
+
   const p = purposeOf(purpose)!
   const isVisit = purpose === 'site'
+  const svc = serviceOf(service)
 
   if (done) {
     const dp = purposeOf(done.purpose)!
@@ -92,7 +136,7 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
         <div className="mx-auto mt-6 max-w-md rounded-2xl bg-cream p-5 text-left">
           <p className="text-sm font-semibold text-forest">After the {done.purpose === 'site' ? 'visit' : 'call'}</p>
           <ol start={dp.step + 2} className="mt-2 list-decimal space-y-1 pl-5 text-sm text-bark">
-            {BOOKING_STEPS.slice(dp.step + 1).map((s) => (
+            {stepsFor(done.service).slice(dp.step + 1).map((s) => (
               <li key={s.title}>
                 <b className="text-forest">{s.title}</b> – {s.text}
               </li>
@@ -119,20 +163,27 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
           {(
             [
               ['consult', 'No, I’m new', 'Book a phone consultation'],
-              ['site', 'Yes, I’ve already called', 'Book your site visit'],
+              ['site', 'Yes, I’ve already called', needsSiteVisit(service) ? 'Book your site visit' : 'Not needed for bulk plants – we call you'],
             ] as const
-          ).map(([value, title, sub]) => (
-            <label
-              key={value}
-              className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition ${
-                purpose === value ? 'border-forest bg-leaf-soft' : 'border-forest/15 hover:border-leaf'
-              }`}
-            >
+          ).map(([value, title, sub]) => {
+            const off = value === 'site' && !needsSiteVisit(service)
+            return (
+              <label
+                key={value}
+                className={`flex items-start gap-3 rounded-xl border px-4 py-3 transition ${
+                  off
+                    ? 'cursor-not-allowed border-forest/10 opacity-60'
+                    : purpose === value
+                      ? 'cursor-pointer border-forest bg-leaf-soft'
+                      : 'cursor-pointer border-forest/15 hover:border-leaf'
+                }`}
+              >
               <input
                 type="radio"
                 name="purpose_choice"
                 value={value}
                 checked={purpose === value}
+                disabled={off}
                 onChange={() => {
                   onPurposeChange(value)
                   setSlot({ date: slot.date, time: null })
@@ -144,7 +195,8 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
                 <span className="block text-sm text-bark">{sub}</span>
               </span>
             </label>
-          ))}
+            )
+          })}
         </div>
         {isVisit && (
           <p className="mt-3 rounded-xl bg-cream px-4 py-3 text-sm text-bark">
@@ -154,7 +206,28 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
       </fieldset>
 
       <fieldset>
-        <legend className="font-display text-xl text-forest">2. Pick a time for your {isVisit ? 'site visit' : 'call'}</legend>
+        <legend className="font-display text-xl text-forest">2. What do you need help with?</legend>
+        <label className="relative mt-3 block text-sm font-medium text-forest">
+          <span className="sr-only">Service</span>
+          <select name="service_choice" required value={menuValueOf(service)} onChange={(e) => setService(e.target.value)} className={`${field} appearance-none pr-10`}>
+            <option value="" disabled>
+              Choose a service…
+            </option>
+            {BOOKING_SERVICES.filter((x) => x.menu).map((x) => (
+              <option key={x.value} value={x.value}>
+                {x.menu}
+              </option>
+            ))}
+          </select>
+          <svg viewBox="0 0 20 20" className="pointer-events-none absolute right-4 top-1/2 mt-0.5 h-5 w-5 -translate-y-1/2 text-forest" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="m5 8 5 5 5-5" />
+          </svg>
+        </label>
+        {svc?.prices && <ServicePrices box={svc.prices} choice={service} onChoice={setService} landscape={landscape} onLandscape={setLandscape} plants={plants} onPlants={setPlants} />}
+      </fieldset>
+
+      <fieldset>
+        <legend className="font-display text-xl text-forest">3. Pick a time for your {isVisit ? 'site visit' : 'call'}</legend>
         <p className="mb-4 text-sm text-bark">
           {formatTime(BOOKING, `${String(BOOKING.startHour).padStart(2, '0')}:00`)} – {formatTime(BOOKING, `${BOOKING.endHour}:00`)}, every day.{' '}
           {isVisit ? 'Our team will come to your site at the time you pick.' : 'We’ll call you at the time you pick.'}
@@ -167,7 +240,7 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="font-display text-xl text-forest">3. Your details</legend>
+        <legend className="font-display text-xl text-forest">4. Your details</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-sm font-medium text-forest">
             Name*
@@ -194,8 +267,20 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
           </label>
         )}
         <label className="block text-sm font-medium text-forest">
-          What do you need? <span className="font-normal text-bark">(optional)</span>
-          <textarea name="note" rows={3} className={field} placeholder="E.g. terrace garden about 800 sq ft, office plants, lawn, garden maintenance…" />
+          {svc?.noteRequired ? (
+            'Tell us what you need*'
+          ) : (
+            <>
+              What do you need? <span className="font-normal text-bark">(optional)</span>
+            </>
+          )}
+          <textarea
+            name="note"
+            rows={3}
+            required={svc?.noteRequired}
+            className={field}
+            placeholder={svc?.notePrompt || 'E.g. garden size in sq ft, number of pots, what you’d like done…'}
+          />
         </label>
         {/* Spam trap – hidden from people */}
         <input name="company_site" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -203,7 +288,8 @@ export function BookingForm({ purpose, onPurposeChange }: { purpose: BookingPurp
 
       {slot.date && slot.time && (
         <p className="rounded-xl bg-leaf-soft px-4 py-3 text-sm text-forest">
-          {p.label} on <b>{formatSlot(BOOKING, slot.date, slot.time, p.slots)}</b>
+          {p.label}
+          {svc ? ` – ${svc.label}` : ''} on <b>{formatSlot(BOOKING, slot.date, slot.time, p.slots)}</b>
         </p>
       )}
       {status === 'error' && error && (
