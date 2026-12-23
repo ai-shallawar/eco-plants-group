@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
+import Script from 'next/script'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { SITE } from '@/lib/constants'
 import './globals.css'
@@ -44,6 +45,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen">
         {children}
         <Analytics />
+        {process.env.NEXT_PUBLIC_HQ_URL && (
+          <Script src={`${process.env.NEXT_PUBLIC_HQ_URL}/t.js`} data-site="eco" strategy="afterInteractive" />
+        )}
       </body>
     </html>
   )
