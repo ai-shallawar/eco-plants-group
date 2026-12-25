@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { butterfly } from './butterfly'
+import { perch } from './perch'
 
 const { lerp } = THREE.MathUtils
 
@@ -7,7 +8,7 @@ const { lerp } = THREE.MathUtils
  * The butterfly that travels down every public page with the visitor. It is drawn on its own small canvas, which is
  * moved around the window, so it costs very little and can fly over any section.
  *
- * It lands beside whichever heading is being read, in a spot that is measured to be free of text. On long
+ * On the homepage it starts on the garden's plants. From there on it lands beside whichever heading is being read, in a spot that is measured to be free of text. On long
  * stretches between headings it finds any clear spot on screen, so it is always there, and
  * now and then it takes a short flight to another clear spot and back.
  */
@@ -148,8 +149,23 @@ export function startGuide(canvas: HTMLCanvasElement) {
     return st.visibility === 'hidden' ? 0 : parseFloat(st.opacity)
   }
 
+  /** During the homepage's opening: a leaf to sit on, clear of the words. Null while the plants are still loading. */
+  function onPlant(stage: HTMLElement): Spot | null {
+    const home = stage.getBoundingClientRect()
+    const size = full * 0.9
+    const avoid = busy()
+    const n = perch.spots.length
+    for (let i = 0; i < n; i++) {
+      const p = perch.spots[(leaf + i) % n]
+      if (p.x > size / 2 && p.x < innerWidth - size / 2 && !avoid.some((a) => hits(around(home.left + p.x, home.top + p.y, size), a))) return { el: stage, dx: p.x, dy: p.y, size }
+    }
+    return null
+  }
+
   /** The heading being read, or failing that a clear spot. */
   function choose(): Spot | null {
+    const stage = document.querySelector<HTMLElement>('.story:not(.is-still) .story-stage')
+    if (stage && document.documentElement.dataset.story === 'day' && (perch.spots.length || !spot)) return onPlant(stage)
     const inView = (el: HTMLElement) => {
       const r = el.getBoundingClientRect()
       return r.width > 0 && r.bottom > 110 && r.top < innerHeight * 0.86
@@ -196,6 +212,7 @@ export function startGuide(canvas: HTMLCanvasElement) {
   let tripEnd = 0
   let nextTrip = last / 1000 + 7
   let lastScroll = scrollY
+  let leaf = 0 // which of the plants' leaves it sits on
 
   const step = (now: number) => {
     raf = requestAnimationFrame(step)
@@ -206,7 +223,8 @@ export function startGuide(canvas: HTMLCanvasElement) {
     if (count % 30 === 0) headings = [...document.querySelectorAll<HTMLElement>('main :is(h1, h2)')]
     if (spot && !spot.el.isConnected) spot = null
     if (t > nextTrip) {
-      trip = clearSpot(pos.x, pos.y, full, true)
+      if (perch.spots.length) leaf++ // in the garden it only moves from leaf to leaf
+      else trip = clearSpot(pos.x, pos.y, full, true)
       tripEnd = t + 2.6
       nextTrip = t + 8 + Math.random() * 5
     }

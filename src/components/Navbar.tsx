@@ -91,7 +91,7 @@ export function Navbar() {
     <header className={`z-50 border-b border-forest/10 bg-cream/90 backdrop-blur ${pathname === '/' ? `nav-home ${open ? 'is-open' : ''}` : 'sticky top-0'}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-6">
         <Link href="/" className="flex shrink-0 items-center" onClick={() => setOpen(false)}>
-          <Logo className="h-9 md:h-11" />
+          <Logo className="h-9 w-54 md:h-11 md:w-66" />
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex">

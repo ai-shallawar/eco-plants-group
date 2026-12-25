@@ -282,6 +282,13 @@ html.lenis {
   height: 100svh;
   overflow: hidden;
 }
+/* Tablet browsers shrink their address bar while scrolling, so the scene fills the taller screen too. On phones the
+   call bar covers that strip, and the shorter height keeps the whole bed in view above it. */
+@media (min-width: 768px) {
+  .story-stage {
+    height: 100lvh;
+  }
+}
 /* Shade behind the words once it gets dark; by day they sit on the sunlit wall */
 .story-stage::before {
   content: '';
@@ -566,7 +573,7 @@ html:is([data-story='dusk'], [data-story='past']) .story-stage::before {
 .nav-home {
   position: fixed;
   inset: 0 0 auto;
-  transition: background-color 0.35s, border-color 0.35s, color 0.35s;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
 }
 html:not([data-story='past']) .nav-home:not(.is-open) {
   background: transparent;
@@ -574,7 +581,7 @@ html:not([data-story='past']) .nav-home:not(.is-open) {
   backdrop-filter: none;
 }
 .nav-home img {
-  transition: filter 0.35s;
+  transition: filter 0.18s;
 }
 /* Shade behind the menu, so it reads over leaves as well as sky */
 .nav-home::before {

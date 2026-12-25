@@ -51,7 +51,8 @@ export function GardenStory() {
     let onScreen = true
     const state = { p: 0, intro: 0 }
     const tone = () => {
-      const past = el.getBoundingClientRect().bottom < 90
+      // The header turns solid as soon as the story starts to scroll away, so its words pass behind the logo, not under it
+      const past = el.firstElementChild!.getBoundingClientRect().top < -2
       html.dataset.story = past ? 'past' : state.p > 0.1 ? 'dusk' : 'day'
     }
 
@@ -67,14 +68,14 @@ export function GardenStory() {
       tl.to(state, { p: 1, duration: 1 }, 0)
       const show = (sel: string, from: number, to: number | null) => {
         tl.fromTo(sel, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.035, ease: 'power2.out', immediateRender: true }, from)
-        if (to) tl.to(sel, { autoAlpha: 0, y: -28, duration: 0.03, ease: 'power1.in' }, to)
+        if (to) tl.to(sel, { autoAlpha: 0, y: -10, duration: 0.03, ease: 'power1.in' }, to)
       }
-      tl.to('[data-panel=hero]', { autoAlpha: 0, y: -44, duration: 0.035, ease: 'power1.in' }, 0.07)
+      tl.to('[data-panel=hero]', { autoAlpha: 0, y: -10, duration: 0.035, ease: 'power1.in' }, 0.07)
       show('[data-panel=services]', 0.11, 0.35)
       show('[data-panel=care]', 0.38, 0.635)
       show('[data-panel=farm]', 0.675, null)
       tl.fromTo('.story-ruler', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.715)
-      ScrollTrigger.create({ trigger: el, start: 'bottom 90px', onToggle: tone, onRefresh: tone })
+      ScrollTrigger.create({ trigger: el, start: 'bottom bottom+=80', end: 'bottom top', onUpdate: tone, onToggle: tone, onRefresh: tone })
     }, el)
 
     const io = new IntersectionObserver(([e]) => {
@@ -222,7 +223,7 @@ export function GardenStory() {
             <p className="mt-4 max-w-[30rem] text-pretty text-lg leading-snug text-[#f3f6e9]/90 md:mt-6 md:text-xl">
               Our farm in Kaggalipura supplies our gardens, and sells plants in bulk.
             </p>
-            <ul className="mt-5 hidden max-w-2xl gap-x-8 md:flex">
+            <ul className="mt-5 hidden max-w-2xl gap-x-8 min-[900px]:flex">
               {PRICE_TIERS.map((t) => (
                 <li key={t.name}>
                   <span className="block text-2xl font-semibold">{t.qty}</span>

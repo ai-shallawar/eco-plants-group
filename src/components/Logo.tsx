@@ -52,6 +52,7 @@ function path() {
 /** Wings fold around the line of the body. */
 const fold = (deg: number) => ({ transform: `perspective(160px) rotate3d(0.77, -0.64, 0, ${deg}deg)` })
 
+/** Give it both a height and a width (6 times the height): Safari can't work out the width by itself. */
 export function Logo({ className = '' }: { className?: string }) {
   const root = useRef<HTMLSpanElement>(null)
 

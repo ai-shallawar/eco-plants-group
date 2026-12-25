@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { farm } from './farm'
 import { garden } from './garden'
 import { clamp01, lerp, shared, smooth } from './live'
+import { perch } from './perch'
 
 /*
  * The homepage story, driven by one number: progress 0 → 1. Landscaping leads; the farm closes it.
@@ -13,6 +14,9 @@ import { clamp01, lerp, shared, smooth } from './live'
  * There is a full picture on screen at every point: the change of place is a dissolve, never a fade to nothing.
  */
 const DISSOLVE = [0.63, 0.74] as const
+/** Places on the garden's plants for the butterfly to sit while the opening words are up: two palm fronds and a cordyline. */
+const PERCHES = [[-0.95, 1.95, 0.35], [0.95, 2.0, 0.3], [-1.0, 0.85, 0.7]]
+const OPENING = 0.085
 /** Camera stops: position, what it looks at, and how far to slide the picture right (wide) or down (phone) to leave room for words. */
 type Shot = { p: number; pos: number[]; at: number[]; slide: number }
 const WIDE: Shot[] = [
@@ -146,16 +150,19 @@ float e = uT * 1.5; float a = smoothstep(e - 0.5, e, m); gl_FragColor = vec4(tex
     renderer.render(scene, camera)
   }
 
+  /** A place in the scene, in pixels on the canvas. */
+  const px = (x: number, y: number, z: number) => {
+    a.set(x, y, z).project(camera)
+    return { x: ((a.x + 1) / 2) * size.w, y: ((1 - a.y) / 2) * size.h }
+  }
+
   /** Works out where the height scale stands: beside the palm, from the soil to its full height. */
   function rule() {
     const { ground, tip } = farmSet!
     const wide = size.w / size.h >= 0.85
-    const px = (x: number, y: number) => {
-      a.set(x, y, 0).project(camera)
-      return [((a.x + 1) / 2) * size.w, ((1 - a.y) / 2) * size.h]
-    }
-    const [x, bottom] = px(wide ? 1.9 : 1.05, ground)
-    onGrow({ x: Math.min(x, size.w - (wide ? 72 : 50)), bottom, top: px(0, tip)[1], palm: px(0, tip)[0], size: grown })
+    const foot = px(wide ? 1.9 : 1.05, ground, 0)
+    const top = px(0, tip, 0)
+    onGrow({ x: Math.min(foot.x, size.w - (wide ? 72 : 50)), bottom: foot.y, top: top.y, palm: top.x, size: grown })
   }
 
   function frame(time: number) {
@@ -163,6 +170,7 @@ float e = uT * 1.5; float a = smoothstep(e - 0.5, e, m); gl_FragColor = vec4(tex
     eased.lerp(pointer, 0.05)
     const t = farmSet ? clamp01((progress - DISSOLVE[0]) / (DISSOLVE[1] - DISSOLVE[0])) : 0
     if (t < 1) view(progress, true)
+    perch.spots = progress < OPENING ? PERCHES.map(([x, y, z]) => px(x, y, z)) : []
     if (t === 0) return
     if (t < 1) renderer.copyFramebufferToTexture(snapshot)
     view(progress, false)
@@ -243,6 +251,7 @@ float e = uT * 1.5; float a = smoothstep(e - 0.5, e, m); gl_FragColor = vec4(tex
     setActive,
     dispose() {
       disposed = true
+      perch.spots = []
       renderer.setAnimationLoop(null)
       ro.disconnect()
       scene.traverse((o) => {
