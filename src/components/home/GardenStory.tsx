@@ -7,19 +7,28 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CARE_SERVICES, PRICE_TIERS, SERVICES, SITE } from '@/lib/constants'
 import type { StoryScene } from './scene'
 
-/** Still pictures of the scene, for visitors who turn motion off or whose device has no WebGL. */
+/** Our tallest Areca Palms, in feet. */
+const FULL_HEIGHT = 10
+
+/** One picture of each chapter, for visitors who turn motion off. The first is also what everyone sees while the 3D loads. */
 function Still({ name, alt }: { name: string; alt: string }) {
-  // eslint-disable-next-line @next/next/no-img-element -- hidden (and never downloaded) unless the 3D scene is off
-  return <img src={`/3d/still-${name}.webp`} alt={alt} loading="lazy" width={1600} height={1000} className="story-still" />
+  return (
+    <picture>
+      <source media="(max-aspect-ratio: 85/100)" srcSet={`/3d/still-${name}-tall.webp`} />
+      { }
+      <img src={`/3d/still-${name}.webp`} alt={alt} loading="lazy" width={1920} height={1080} className="story-still" />
+    </picture>
+  )
 }
 
 /**
  * The opening of the homepage, landscaping first: a finished garden in late sun, then at dusk, then close up at
- * night, and last the farm its plants come from. Text is ordinary HTML over a Three.js canvas.
+ * night, and last the farm its plants come from. Text is ordinary HTML over the live 3D scene in ./scene.
  */
 export function GardenStory() {
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const ruler = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = root.current!
@@ -29,7 +38,9 @@ export function GardenStory() {
       el.classList.add('is-still')
       html.dataset.story = 'past'
     }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Also for visitors who asked their browser to save data
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    if (saving || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       still()
       return () => void delete html.dataset.story
     }
@@ -41,7 +52,7 @@ export function GardenStory() {
     const state = { p: 0, intro: 0 }
     const tone = () => {
       const past = el.getBoundingClientRect().bottom < 90
-      html.dataset.story = past ? 'past' : state.p > 0.1 && state.p < 0.67 ? 'dusk' : 'day'
+      html.dataset.story = past ? 'past' : state.p > 0.1 ? 'dusk' : 'day'
     }
 
     const ctx = gsap.context(() => {
@@ -62,6 +73,7 @@ export function GardenStory() {
       show('[data-panel=services]', 0.11, 0.35)
       show('[data-panel=care]', 0.38, 0.635)
       show('[data-panel=farm]', 0.675, null)
+      tl.fromTo('.story-ruler', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.715)
       ScrollTrigger.create({ trigger: el, start: 'bottom 90px', onToggle: tone, onRefresh: tone })
     }, el)
 
@@ -84,6 +96,19 @@ export function GardenStory() {
         if (gone) return
         const s = await m.createStoryScene(cv, {
           high,
+          onGrow: ({ x, top, bottom, palm, size }) => {
+            const r = ruler.current
+            if (!r) return
+            r.dataset.on = ''
+            r.style.transform = `translate(${x}px, ${top}px)`
+            r.style.height = `${bottom - top}px`
+            const mark = r.lastElementChild as HTMLElement
+            mark.style.transform = `translateY(${(bottom - top) * (1 - size)}px)`
+            mark.style.setProperty('--reach', `${x - palm}px`)
+            const label = `${Math.round(size * FULL_HEIGHT)} ft`
+            const tag = mark.firstElementChild!
+            if (tag.textContent !== label) tag.textContent = label
+          },
           onReady: () => {
             if (gone) return
             cv.classList.add('is-ready')
@@ -105,11 +130,11 @@ export function GardenStory() {
 
     return () => {
       gone = true
+      gsap.killTweensOf(state)
       io.disconnect()
       document.removeEventListener('visibilitychange', vis)
       window.removeEventListener('pointermove', move)
       ctx.revert()
-      gsap.killTweensOf(state)
       scene?.dispose()
       delete html.dataset.story
     }
@@ -118,7 +143,24 @@ export function GardenStory() {
   return (
     <section ref={root} className="story" aria-label="From our farm to your garden">
       <div className="story-stage">
+        <picture>
+          <source media="(max-aspect-ratio: 85/100)" srcSet="/3d/still-hero-tall.webp" />
+          { }
+          <img src="/3d/still-hero.webp" alt="" fetchPriority="high" width={1920} height={1080} className="story-poster" />
+        </picture>
         <canvas ref={canvas} aria-hidden className="story-canvas" />
+
+        {/* A height scale beside the farm's palm; the marker climbs with its top leaf as it grows */}
+        <div ref={ruler} aria-hidden className="story-ruler">
+          {Array.from({ length: FULL_HEIGHT + 1 }, (_, ft) => (
+            <i key={ft} style={{ bottom: `${(ft / FULL_HEIGHT) * 100}%` }}>
+              {ft && ft % 2 === 0 ? ft : null}
+            </i>
+          ))}
+          <b>
+            <span>3 ft</span>
+          </b>
+        </div>
 
         <div data-panel="hero" className="story-panel">
           <Still name="hero" alt="A finished garden in late sun: an Areca Palm bed edged with white pebbles, a lawn and stepping stones" />
@@ -173,22 +215,22 @@ export function GardenStory() {
           </div>
         </div>
 
-        <div data-panel="farm" className="story-panel story-later">
+        <div data-panel="farm" className="story-panel story-later story-night">
           <Still name="farm" alt="Rows of Areca Palms in grow bags under tall areca nut trees" />
           <div className="story-copy">
             <h2 className="display max-w-[11ch] text-[clamp(2.5rem,5.2vw,5.25rem)]">We grow the plants too.</h2>
-            <p className="mt-4 max-w-[30rem] text-pretty text-lg leading-snug text-forest-deep/85 md:mt-6 md:text-xl">
+            <p className="mt-4 max-w-[30rem] text-pretty text-lg leading-snug text-[#f3f6e9]/90 md:mt-6 md:text-xl">
               Our farm in Kaggalipura supplies our gardens, and sells plants in bulk.
             </p>
             <ul className="mt-5 hidden max-w-2xl gap-x-8 md:flex">
               {PRICE_TIERS.map((t) => (
                 <li key={t.name}>
                   <span className="block text-2xl font-semibold">{t.qty}</span>
-                  <span className="block max-w-[10.5rem] text-[15px] leading-snug text-forest/80">{t.text}</span>
+                  <span className="block max-w-[10.5rem] text-[15px] leading-snug text-[#f3f6e9]/80">{t.text}</span>
                 </li>
               ))}
             </ul>
-            <Link href="/plants#pricing" className="btn btn-solid mt-5 md:mt-8">
+            <Link href="/plants#pricing" className="btn btn-light mt-5 md:mt-8">
               Bulk plant prices
             </Link>
           </div>

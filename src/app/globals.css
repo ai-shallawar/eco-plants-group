@@ -282,24 +282,68 @@ html.lenis {
   height: 100svh;
   overflow: hidden;
 }
-/* A little extra mist behind the words in the daylight chapters */
+/* Shade behind the words once it gets dark; by day they sit on the sunlit wall */
 .story-stage::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(ellipse 58% 75% at 16% 52%, rgb(240 240 220 / 0.78), rgb(240 240 220 / 0.46) 45%, transparent 100%);
+  background: linear-gradient(90deg, rgb(9 20 16 / 0.8), rgb(9 20 16 / 0.58) 42%, transparent 72%);
+  opacity: 0;
   transition: opacity 0.7s;
   pointer-events: none;
 }
 html:is([data-story='dusk'], [data-story='past']) .story-stage::before {
-  background: linear-gradient(90deg, rgb(9 24 22 / 0.72), rgb(9 24 22 / 0.5) 45%, transparent);
+  opacity: 1;
 }
+/* By day, extra sun on the wall keeps the opening words clear of the plants below them */
+@media (min-width: 900px) {
+  .story-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(46% 42% at 16% 53%, rgb(250 240 224 / 0.9) 35%, transparent);
+    transition: opacity 0.7s;
+    pointer-events: none;
+  }
+  html:is([data-story='dusk'], [data-story='past']) .story-stage::after {
+    opacity: 0;
+  }
+  .story-panel[data-panel='hero'] {
+    padding-bottom: 7rem;
+  }
+}
+@media (max-width: 899px) {
+  /* On phones the words stand in the sky: thin cloud keeps the treetops from running through them */
+  .story-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 50%;
+    background: linear-gradient(rgb(226 236 240 / 0.5), rgb(236 238 232 / 0.86) 30%, rgb(240 236 224 / 0.78) 74%, transparent);
+    transition: opacity 0.7s;
+    pointer-events: none;
+  }
+  html:is([data-story='dusk'], [data-story='past']) .story-stage::after {
+    opacity: 0;
+  }
+}
+[data-panel='hero'] .btn-line {
+  background: rgb(255 255 255 / 0.8);
+}
+.story-poster,
 .story-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+/* The same framing as FOCUS in scene/film.ts */
+.story-poster {
+  max-width: none;
+  object-fit: cover;
+  object-position: 62% 60%;
+}
+.story-canvas {
   opacity: 0;
   transition: opacity 1.1s ease;
 }
@@ -359,13 +403,10 @@ html:is([data-story='dusk'], [data-story='past']) .story-stage::before {
   .story {
     height: 540svh;
   }
-  /* On phones the words sit above the plant, so the mist and the dusk shade come from the top */
+  /* On phones the words sit above the plant, so the shade comes from the top */
   .story-stage::before {
-    inset: 0 0 45%;
-    background: linear-gradient(rgb(232 238 217 / 0.75), rgb(232 238 217 / 0.55) 65%, transparent);
-  }
-  html:is([data-story='dusk'], [data-story='past']) .story-stage::before {
-    background: linear-gradient(rgb(9 24 22 / 0.7), rgb(9 24 22 / 0.6) 72%, transparent);
+    inset: 0 0 40%;
+    background: linear-gradient(rgb(9 20 16 / 0.78), rgb(9 20 16 / 0.62) 70%, transparent);
   }
   .story .btn {
     min-height: 3rem;
@@ -385,7 +426,13 @@ html:is([data-story='dusk'], [data-story='past']) .story-stage::before {
   }
 }
 
-/* No motion, or no WebGL: the same four chapters as pictures with text */
+@media (max-aspect-ratio: 85/100) {
+  .story-poster {
+    object-position: 50% 82%;
+  }
+}
+
+/* No motion: the same four chapters as pictures with text */
 .story.is-still {
   height: auto;
 }
@@ -393,7 +440,7 @@ html:is([data-story='dusk'], [data-story='past']) .story-stage::before {
   position: static;
   height: auto;
 }
-.is-still .story-canvas {
+.is-still :is(.story-canvas, .story-poster) {
   display: none;
 }
 .is-still .story-panel {
@@ -456,6 +503,65 @@ html:is([data-story='dusk'], [data-story='past']) .story-stage::before {
   }
 }
 
+/* The height scale beside the farm's palm. Its place comes from the 3D scene. */
+.story-ruler {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  visibility: hidden;
+  width: 0;
+  border-left: 2px solid rgb(248 247 236 / 0.85);
+  color: #f8f7ec;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgb(6 20 12 / 0.75));
+}
+.story-ruler:not([data-on]),
+.is-still .story-ruler {
+  display: none;
+}
+.story-ruler i {
+  position: absolute;
+  left: 0;
+  width: 8px;
+  height: 2px;
+  margin-bottom: -1px;
+  background: currentcolor;
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 2px;
+  text-indent: 14px;
+}
+.story-ruler i:nth-child(odd) {
+  width: 11px;
+}
+.story-ruler b {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.story-ruler b::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: 0;
+  width: var(--reach, 0);
+  border-top: 2px dashed rgb(248 247 236 / 0.8);
+}
+.story-ruler span {
+  position: absolute;
+  left: -2px;
+  padding: 0.3em 0.55em;
+  border-radius: 0.4rem;
+  background: #f8f7ec;
+  color: var(--color-forest-deep);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  translate: 0 -50%;
+}
+
 /* Navigation floats over the story, then turns solid */
 .nav-home {
   position: fixed;
@@ -470,26 +576,23 @@ html:not([data-story='past']) .nav-home:not(.is-open) {
 .nav-home img {
   transition: filter 0.35s;
 }
-/* A light band behind the menu, so it reads over leaves as well as sky */
+/* Shade behind the menu, so it reads over leaves as well as sky */
 .nav-home::before {
   content: '';
   position: absolute;
   inset: 0 0 -60%;
   z-index: -1;
-  background: linear-gradient(rgb(240 240 220 / 0.72), transparent);
-  pointer-events: none;
-}
-html[data-story='dusk'] .nav-home::before {
   background: linear-gradient(rgb(9 24 22 / 0.78), transparent);
+  pointer-events: none;
 }
 html[data-story='past'] .nav-home::before,
 .nav-home.is-open::before {
   content: none;
 }
-html[data-story='dusk'] .nav-home:not(.is-open) > div:first-child :is(a, button):not(.nav-keep) {
+html:not([data-story='past']) .nav-home:not(.is-open) > div:first-child :is(a, button):not(.nav-keep) {
   color: #f3f6e9;
 }
-html[data-story='dusk'] .nav-home:not(.is-open) img {
+html:not([data-story='past']) .nav-home:not(.is-open) img {
   filter: brightness(0) invert(1);
 }
 
@@ -565,7 +668,7 @@ html[data-story='dusk'] .nav-home:not(.is-open) img {
     font-stretch: 100%;
   }
 }
-html[data-story='dusk'] .nav-home:not(.is-open) a[href='/book'] {
+html:not([data-story='past']) .nav-home:not(.is-open) a[href='/book'] {
   border-color: rgb(243 246 233 / 0.45);
   background: transparent;
 }
