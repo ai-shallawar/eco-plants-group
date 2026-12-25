@@ -7,14 +7,14 @@ export function Footer() {
     <footer className="bg-forest-deep text-cream/80">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4 md:px-6">
         <div className="md:col-span-1">
-          <div className="flex items-center gap-3">
+          <Link href="/" className="inline-flex items-center gap-3">
             <Image src="/brand/logo-butterfly.png" alt="" width={48} height={46} className="h-11 w-auto" />
-            <p className="font-display text-xl leading-tight text-cream">
+            <span className="font-display text-xl leading-tight text-cream">
               Eco Plants
               <br />
               Group
-            </p>
-          </div>
+            </span>
+          </Link>
           <p className="mt-4 text-sm leading-relaxed">
             Landscaping and farm-direct air-purifying plants in Bengaluru since {SITE.established}.
           </p>
