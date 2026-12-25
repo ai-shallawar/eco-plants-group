@@ -1,6 +1,12 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "eco-plants-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    { "name": "eco-plants-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
+    {
+      "name": "eco-plants-safe-preview",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["BILLING_SCRIPT_URL=", "BILLING_SCRIPT_SECRET=", "SMTP_USER=", "SMTP_PASS=", "NEXT_PUBLIC_HQ_URL=", "npm", "run", "dev"],
+      "port": 3000
+    }
   ]
 }
