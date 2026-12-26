@@ -138,7 +138,7 @@ export default async function PostPage({ params }: Props) {
         ])}
       />
       <article>
-        <header className="bg-forest text-cream">
+        <header className="page-hero bg-forest text-cream">
           <Container className="max-w-3xl py-14 md:py-20">
             <nav className="mb-4 text-sm text-cream/60" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-cream">

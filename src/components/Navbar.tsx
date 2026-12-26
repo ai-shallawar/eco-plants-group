@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NAVIGATION, SITE, waLink } from '@/lib/constants'
 import { PhoneIcon, WhatsAppIcon } from './Icons'
 import { Logo } from './Logo'
@@ -11,10 +11,14 @@ import { Logo } from './Logo'
 const MORE = ['/blog', '/about', '/contact']
 const BOOK = '/book'
 const main = NAVIGATION.filter((n) => !MORE.includes(n.href) && n.href !== BOOK)
+/** Which menu item a page belongs to; none for the homepage. */
+const tabOf = (path: string) =>
+  path.startsWith(BOOK) ? BOOK : MORE.some((m) => path.startsWith(m)) ? 'more' : main.find((n) => path.startsWith(n.href))?.href
+
 const more = NAVIGATION.filter((n) => MORE.includes(n.href))
 
 /** "More ▾" menu: opens on click (and hover with a mouse), closes on Escape, outside click or choosing a link. */
-function MoreMenu({ pathname }: { pathname: string }) {
+function MoreMenu({ pathname, onGo }: { pathname: string; onGo: (e: React.MouseEvent, tab: string) => void }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const active = more.some((n) => pathname.startsWith(n.href))
@@ -38,6 +42,7 @@ function MoreMenu({ pathname }: { pathname: string }) {
   return (
     <div
       ref={ref}
+      data-tab="more"
       className="relative"
       onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
@@ -48,7 +53,7 @@ function MoreMenu({ pathname }: { pathname: string }) {
         aria-expanded={open}
         aria-controls="nav-more"
         onClick={() => setOpen(!open)}
-        className={`flex items-center gap-1 whitespace-nowrap text-[15px] font-medium transition-colors hover:text-leaf-dark ${active ? 'text-leaf-dark' : 'text-forest'}`}
+        className={`flex items-center gap-1 whitespace-nowrap text-[15px] font-medium transition-colors hover:text-forest-deep ${active ? 'text-forest-deep' : 'text-forest'}`}
       >
         More
         <svg
@@ -69,7 +74,10 @@ function MoreMenu({ pathname }: { pathname: string }) {
             <li key={n.href}>
               <Link
                 href={n.href}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  setOpen(false)
+                  onGo(e, 'more')
+                }}
                 aria-current={pathname === n.href ? 'page' : undefined}
                 className={`nav-keep block rounded-xl px-4 py-2.5 text-[15px] font-medium hover:bg-leaf-soft ${pathname.startsWith(n.href) ? 'text-leaf-dark' : 'text-forest'}`}
               >
@@ -86,10 +94,60 @@ function MoreMenu({ pathname }: { pathname: string }) {
 export function Navbar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [clicked, setClicked] = useState<string | null>(null)
+  const row = useRef<HTMLDivElement>(null)
+  const drop = useRef<HTMLSpanElement>(null)
+  const [over, setOver] = useState<string | null>(null)
+  const tab = clicked ?? over ?? tabOf(pathname)
+
+  // The highlight sets off on the click itself, without waiting for the next page
+  const go = (e: React.MouseEvent, to: string) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey) setClicked(to)
+  }
+  useEffect(() => () => setClicked(null), [pathname])
+
+  // It follows the mouse from item to item, waits in the gaps between them, and goes home when the mouse leaves
+  const follow = (e: React.PointerEvent) => {
+    const at = e.target as Element
+    if (e.pointerType === 'mouse' && at.closest('a, button')) setOver(at.closest<HTMLElement>('[data-tab]')?.dataset.tab ?? null)
+  }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(scrollY > 4)
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [pathname])
+
+  useLayoutEffect(() => {
+    const place = (slide: boolean) => {
+      const [bar, d] = [row.current!, drop.current!]
+      const r = tab && bar.querySelector(`[data-tab="${tab}"]`)!.getBoundingClientRect()
+      if (!r || !r.width) return void (d.style.opacity = '0')
+      const home = bar.getBoundingClientRect()
+      const room = tab === BOOK ? 0 : 14
+      const left = r.left - home.left - room
+      d.dataset.way = left < parseFloat(d.style.left) ? 'left' : 'right'
+      // If it was not showing, it appears in place instead of sliding in from its last spot
+      if (!slide || d.style.opacity !== '1') d.style.transition = 'none'
+      d.style.left = `${left}px`
+      d.style.right = `${home.right - r.right - room}px`
+      void d.offsetWidth
+      d.style.transition = ''
+      d.style.opacity = '1'
+    }
+    place(true)
+    const settle = () => place(false)
+    addEventListener('resize', settle)
+    document.fonts?.ready.then(() => drop.current && place(true))
+    return () => removeEventListener('resize', settle)
+  }, [tab])
 
   return (
-    <header className={`z-50 border-b border-forest/10 bg-cream/90 backdrop-blur ${pathname === '/' ? `nav-home ${open ? 'is-open' : ''}` : 'sticky top-0'}`}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-6">
+    <header className={`nav-glass ${pathname === '/' ? 'is-home' : scrolled ? '' : 'is-top'} ${open ? 'is-open' : ''}`}>
+      <div ref={row} className="nav-row" onPointerOver={follow} onPointerLeave={() => setOver(null)}>
+        <span ref={drop} className="nav-drop" aria-hidden />
         <Link href="/" className="flex shrink-0 items-center" onClick={() => setOpen(false)}>
           <Logo className="h-9 w-54 md:h-11 md:w-66" />
         </Link>
@@ -99,14 +157,17 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap text-[15px] font-medium transition-colors hover:text-leaf-dark ${
-                pathname === item.href ? 'text-leaf-dark' : 'text-forest'
+              data-tab={item.href}
+              aria-current={pathname === item.href ? 'page' : undefined}
+              onClick={(e) => go(e, item.href)}
+              className={`whitespace-nowrap text-[15px] font-medium transition-colors hover:text-forest-deep ${
+                pathname === item.href ? 'text-forest-deep' : 'text-forest'
               }`}
             >
               {item.name}
             </Link>
           ))}
-          <MoreMenu pathname={pathname} />
+          <MoreMenu pathname={pathname} onGo={go} />
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
@@ -118,6 +179,8 @@ export function Navbar() {
           </a>
           <Link
             href={BOOK}
+            data-tab={BOOK}
+            onClick={(e) => go(e, BOOK)}
             className={`whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${
               pathname === BOOK ? 'border-leaf-dark bg-leaf-soft text-forest' : 'border-forest/25 text-forest hover:border-forest hover:bg-forest/5'
             }`}
@@ -147,7 +210,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <nav className="border-t border-forest/10 bg-cream px-4 pb-6 pt-2 lg:hidden">
+        <nav className="border-t border-forest/10 px-4 pb-6 pt-2 lg:hidden">
           {NAVIGATION.map((item) => (
             <Link
               key={item.href}

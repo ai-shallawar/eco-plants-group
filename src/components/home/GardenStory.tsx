@@ -34,6 +34,7 @@ export function GardenStory() {
     const el = root.current!
     const cv = canvas.current!
     const html = document.documentElement
+    const header = document.querySelector<HTMLElement>('.nav-glass')
     const still = () => {
       el.classList.add('is-still')
       html.dataset.story = 'past'
@@ -62,6 +63,8 @@ export function GardenStory() {
         scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.7, onUpdate: tone },
         onUpdate: () => {
           scene?.setProgress(state.p)
+          // The glint on the glass header moves across with the light
+          header?.style.setProperty('--glint', state.p.toFixed(3))
           tone()
         },
       })

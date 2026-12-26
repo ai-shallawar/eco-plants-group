@@ -89,7 +89,9 @@ export function Logo({ className = '' }: { className?: string }) {
 
   return (
     <span ref={root} className={`relative block aspect-[6/1] ${className}`}>
-      <Image src="/brand/logo-full.png" alt={SITE.name} width={1344} height={224} priority className="h-full w-full max-w-none" style={{ clipPath: WORDS }} />
+      <Image src="/brand/logo-full.png" alt={SITE.name} width={1344} height={224} priority className="logo-words h-full w-full max-w-none" style={{ clipPath: WORDS }} />
+      {/* For clear glass over dark scenes: the same greens, with the dark letters made light */}
+      <Image src="/brand/logo-light.png" alt="" width={1344} height={224} loading="eager" className="logo-words-light absolute inset-0 h-full w-full max-w-none opacity-0" style={{ clipPath: WORDS }} />
       <span aria-hidden data-part="fly" className="pointer-events-none absolute inset-0" style={{ transformOrigin: '7% 40%' }}>
         {part('back', BACK)}
         {part('front', FRONT)}

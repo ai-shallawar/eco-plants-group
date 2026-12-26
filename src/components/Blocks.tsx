@@ -249,7 +249,7 @@ export function PageHero({
   media?: React.ReactNode
 }) {
   return (
-    <section className="relative overflow-hidden bg-forest text-cream">
+    <section className="page-hero relative overflow-hidden bg-forest text-cream">
       <Container className={`py-14 md:py-20 ${media ? 'grid items-center gap-10 md:grid-cols-[1.3fr_1fr]' : ''}`}>
         <div>
           <div className="rise-in">
