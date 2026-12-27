@@ -1,0 +1,53 @@
+/* The document customers get. Fixed colours and sizes on purpose: it is paper, so it does not follow the page or theme around it. */
+.billBox { container-type: inline-size; background: #fff; color-scheme: light; }
+.bill { --b-ink: #1b2a1f; --b-deep: #1d4a2a; --b-mute: #55645a; --b-pale: #cfe3c4; --b-line: #dfe7da; --b-accent: #6fae3c; --b-dot: #55952a; --b-tint: #f3f8ee; --b-fine: #3c4a40; --b-rule: #8d9a90; }
+/* Shallavar Technologies: the navy and blue of its logo. */
+.billTech { --b-ink: #14233a; --b-deep: #16325b; --b-mute: #52647a; --b-pale: #c9dcf2; --b-line: #d9e2ec; --b-accent: #4192d9; --b-dot: #1b64be; --b-tint: #eef4fb; --b-fine: #3b4b61; --b-rule: #8c9bb0; }
+.bill { width: 100%; max-width: 794px; margin: 0 auto; padding: 24px 18px; background: #fff; color: var(--b-ink); font: 13px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0; overflow-wrap: break-word; text-align: left; }
+.bill :is(h1, h2, p, ul, ol, dl, dt, dd) { margin: 0; padding: 0; font-family: inherit; letter-spacing: 0; color: inherit; }
+.bill h2 { margin-bottom: 6px; font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--b-deep); }
+.bill dl > div { display: flex; justify-content: space-between; gap: 16px; } .bill dd { text-align: right; font-variant-numeric: tabular-nums; }
+.billTop { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; font-size: 12px; color: var(--b-mute); } .bill .billTop p { text-wrap: balance; }
+.billTop img { display: block; align-self: flex-start; width: auto; height: 40px; max-width: none; }
+.billBand { display: grid; gap: 14px; padding: 18px 20px; border-radius: 12px; background: var(--b-deep); color: #fff; }
+.bill .billBand h1 { font-size: 25px; line-height: 1.15; font-weight: 700; }
+.bill .billBand p { font-size: 13px; color: var(--b-pale); }
+.billBig b { display: block; font-size: 30px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+.billWho { display: grid; gap: 16px; padding: 20px 0; }
+.bill .billCap { font-size: 12px; color: var(--b-mute); }
+.bill .billName { font-size: 16px; line-height: 1.35; font-weight: 700; }
+.bill .billWork { margin-top: 6px; color: var(--b-deep); font-weight: 600; }
+.billWho dl { display: grid; gap: 3px; align-content: start; } .billWho dt { color: var(--b-mute); } .billWho dd { font-weight: 600; }
+.billRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 11px 0; border-bottom: 1px solid var(--b-line); }
+.billRow > span { display: none; text-align: right; font-variant-numeric: tabular-nums; } .billRow > span:last-child { display: block; font-weight: 600; }
+.billHead { padding: 0 0 7px; border-bottom: 2px solid var(--b-accent); font-size: 12px; color: var(--b-mute); }
+.billHead > span:first-child { display: block; text-align: left; } .billHead > span:last-child { font-weight: 400; }
+.bill .billItem { font-weight: 600; font-size: 13.5px; }
+.bill .billSmall { margin-top: 2px; font-size: 11.5px; line-height: 1.45; color: var(--b-mute); }
+.billEnd { display: grid; gap: 14px; padding-top: 14px; }
+.billWords { display: grid; gap: 6px; align-content: start; font-size: 11.5px; color: var(--b-mute); order: 2; } .bill .billWords > p:first-child:not(:last-child) { font-size: 12.5px; color: var(--b-ink); }
+.billSums { display: grid; gap: 5px; }
+.billSums .strong { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--b-deep); font-size: 17px; font-weight: 700; color: var(--b-deep); }
+.billOptions { display: grid; gap: 12px; padding-top: 16px; }
+.billOptions > div { padding: 14px 16px; border: 1.5px solid var(--b-accent); border-radius: 12px; }
+.billOptions b { display: block; margin: 2px 0 8px; font-size: 23px; line-height: 1.2; color: var(--b-deep); font-variant-numeric: tabular-nums; }
+.billOptions dl { display: grid; gap: 3px; font-size: 12px; color: var(--b-mute); } .billOptions dd { flex: none; }
+.bill .billTax { margin-top: 8px; }
+.billNotes { display: grid; gap: 18px; margin-top: 24px; }
+.bill :is(ul, ol) { padding-left: 18px; font-size: 12px; } .bill ul { list-style: disc; } .bill ol { list-style: decimal; }
+.bill li { margin-bottom: 4px; padding-left: 2px; } .bill li::marker { color: var(--b-dot); }
+.bill .billNote { margin-top: 18px; padding: 10px 14px; border-radius: 8px; background: var(--b-tint); font-size: 12px; }
+.billSign { width: 190px; margin: 40px 0 0 auto; font-size: 12px; text-align: center; color: var(--b-mute); } .billSign i { display: block; height: 34px; margin-bottom: 6px; border-bottom: 1px solid var(--b-rule); }
+.billTerms { margin-top: 24px; } .bill .billTerms ol { font-size: 10.5px; line-height: 1.45; color: var(--b-fine); }
+.bill footer { margin-top: 24px; padding: 0; font-size: 11.5px; color: var(--b-mute); }
+@container (min-width: 600px) {
+  .bill { padding: 40px 48px; }
+  .billTop { flex-direction: row; align-items: center; justify-content: space-between; } .billTop img { height: 46px; } .billTop p { text-align: right; }
+  .billBand { grid-template-columns: 1fr auto; align-items: end; padding: 22px 26px; } .billBig { text-align: right; } .bill .billBand h1 { font-size: 30px; } .billBig b { font-size: 34px; }
+  .billWho { grid-template-columns: minmax(0, 1fr) 270px; gap: 32px; padding: 24px 0 26px; }
+  .billRow { grid-template-columns: minmax(0, 1fr) 84px 72px 92px; } .billRow > span { display: block; }
+  .billNarrow { display: none; }
+  .billEnd { grid-template-columns: minmax(0, 1fr) 270px; gap: 32px; } .billWords { order: 0; }
+  .billOptions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .billNotes { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; } .billNotes > :only-child { grid-column: 1 / -1; }
+}

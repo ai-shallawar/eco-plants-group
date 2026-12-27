@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { addDays, daySlots, formatDate, formatTime, nowIn, timeToMinutes, type DateKey, type TimeKey } from '@/components/booking/slots'
 import { BOOKING } from '@/lib/booking-config'
@@ -20,7 +19,7 @@ export function BookingsAdmin({ email }: { email: string }) {
     setError('')
     const res = await fetch(`/api/booking/admin?from=${from}&to=${addDays(from, DAYS - 1)}`, { cache: 'no-store' })
     const out = await res.json().catch(() => ({}))
-    if (res.status === 401) return window.location.assign('/billing')
+    if (res.status === 401) return window.location.reload()
     if (!res.ok) return setError(out.error ?? 'Could not load bookings.')
     setData(out)
   }, [])
@@ -67,7 +66,7 @@ export function BookingsAdmin({ email }: { email: string }) {
         <div>
           <h1 className="text-2xl text-forest md:text-3xl">Bookings</h1>
           <p className="text-xs text-bark">
-            {email} · <Link href="/billing" className="underline">Billing</Link>
+            {email} · <a href="https://hq.shallavar.com/billing" className="underline">Billing</a>
           </p>
         </div>
         <div className="flex gap-2">

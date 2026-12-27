@@ -2,7 +2,7 @@ import 'server-only'
 
 /*
  * The owner's Google Sheet, through one small Apps Script web app
- * (eco-plants-business/billing-apps-script.gs). Used by billing and bookings.
+ * (eco-plants-business/billing-apps-script.gs). Used by the customer document pages and bookings.
  * Env:
  *   BILLING_SCRIPT_URL     – the deployed web app URL
  *   BILLING_SCRIPT_SECRET  – shared secret, same value as the script's SECRET property

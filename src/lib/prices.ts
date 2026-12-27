@@ -1,5 +1,5 @@
-// Eco Plants Group price list – one place for the booking page (/book) and the billing tool (/billing).
-// Change a price here and both pick it up. All prices are before 18% GST.
+// Eco Plants Group price list – for the booking page (/book) and the website chat.
+// Billing in Shallavar HQ has its own list (packages/mod-billing/src/prices.ts there): change both. All prices are before 18% GST.
 
 import { SERVICES } from './constants'
 

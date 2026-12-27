@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { DocView } from '@/components/billing/DocView'
 import { ExportButtons } from '@/components/billing/ExportButtons'
 import { WhatsAppIcon } from '@/components/Icons'
-import { DOC_LABELS, isExpired, prettyDate, validTill } from '@/lib/billing'
+import { companyOf, DOC_LABELS, isExpired, prettyDate, validTill } from '@/components/billing/doc'
 import { getDoc } from '@/lib/billing-server'
 import { waLink } from '@/lib/constants'
 
@@ -11,7 +11,8 @@ import { waLink } from '@/lib/constants'
 export default async function QuotePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const doc = await getDoc(id)
-  if (!doc || doc.type === 'invoice') notFound()
+  // The sheet also holds Shallavar Technologies' documents, which have their own link.
+  if (!doc || doc.type === 'invoice' || companyOf(doc) !== 'eco') notFound()
 
   const label = DOC_LABELS[doc.type].short
 
@@ -40,9 +41,9 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         <p className="text-sm text-bark">
           {DOC_LABELS[doc.type].title} {doc.number} · valid till {prettyDate(validTill(doc))}
         </p>
-        <ExportButtons filename={`Eco-Plants-Group-${doc.number}`} compact />
+        <ExportButtons filename={`Eco-Plants-Group-${doc.number}`} />
       </div>
-      <div className="overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5">
+      <div id="bill-doc" className="overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5">
         <DocView doc={doc} />
       </div>
       <div className="mt-5 flex flex-col items-center gap-3 pb-8 text-center">
