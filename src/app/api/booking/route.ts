@@ -2,7 +2,7 @@ import { after, NextRequest } from 'next/server'
 import { addDays, formatSlot, nowIn } from '@/components/booking/slots'
 import { BOOKING, purposeLabel, serviceOf } from '@/lib/booking-config'
 import { createBooking, getTaken, sendBookingEmails, SlotTakenError, validateBooking } from '@/lib/booking-server'
-import { sendToHq } from '@/lib/hq'
+import { sendToHq, trailOf } from '@/lib/hq'
 
 const isDate = (v: string | null): v is string => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v)
 
@@ -46,6 +46,7 @@ export async function POST(req: NextRequest) {
       message: booking.note,
       address: booking.address,
       visit: booking.purpose === 'site' ? `${booking.date}T${booking.time}` : undefined,
+      trail: trailOf(req, body.trail),
     })
     after(() => inHq)
     const emailed = await sendBookingEmails(booking)

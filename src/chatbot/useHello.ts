@@ -45,7 +45,9 @@ export function useHello() {
       const now = Date.now()
       const next = Number(kept(NEXT))
       const typing = document.activeElement?.matches('input,textarea,select')
-      if (now < next || document.hidden || typing || now - active > HELLO.away) return
+      // Wait until the cookie question is answered, so two boxes never compete
+      const asking = document.querySelector('.cookies')
+      if (now < next || document.hidden || typing || asking || now - active > HELLO.away) return
       const again = kept('chat-seen') !== null
       setShown(again ? 'again' : 'first')
       keep('chat-seen', '1')

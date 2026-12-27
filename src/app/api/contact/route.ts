@@ -1,5 +1,5 @@
 import { after, NextRequest } from 'next/server'
-import { sendToHq } from '@/lib/hq'
+import { sendToHq, trailOf } from '@/lib/hq'
 import { esc, OWNER_EMAIL, sendMail } from '@/lib/mailer'
 
 export async function POST(request: NextRequest) {
@@ -52,6 +52,7 @@ export async function POST(request: NextRequest) {
       wants: /^call back/i.test(about) ? about : !about || about === topic || /not sure/i.test(about) ? topic : `${topic}: ${about}`,
       facts: rows.slice(1),
       message: body.message,
+      trail: trailOf(request, body.trail),
     })
     after(() => inHq)
 

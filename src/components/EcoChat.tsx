@@ -7,6 +7,7 @@ import { ecoBot } from '@/chatbot/eco'
 import type { BotLead, LeadResult } from '@/chatbot/types'
 import { formatSlot } from '@/components/booking/slots'
 import { BOOKING } from '@/lib/booking-config'
+import { visitTrail } from '@/lib/consent'
 import { SITE } from '@/lib/constants'
 
 const post = async (url: string, data: unknown) => {
@@ -24,6 +25,7 @@ const sendLead = async ({ name, phone, service, message, website }: BotLead): Pr
     projectType: service,
     message,
     company_site: website,
+    trail: visitTrail(),
   })
   return ok
     ? { ok, text: 'Thank you. We’ve got your details and will call you back.' }
@@ -32,7 +34,7 @@ const sendLead = async ({ name, phone, service, message, website }: BotLead): Pr
 
 /** Bookings go the same way as the booking page, which checks the time again before saving. */
 const sendBooking = async (booking: Record<string, unknown>): Promise<LeadResult> => {
-  const { ok, body } = await post('/api/booking', booking)
+  const { ok, body } = await post('/api/booking', { ...booking, trail: visitTrail() })
   if (!ok) return { ok, text: body.error ?? `That didn’t go through. Please call us on ${SITE.phone}.` }
   const when = body.booking ? formatSlot(BOOKING, body.booking.date, body.booking.time) : 'your chosen time'
   return {

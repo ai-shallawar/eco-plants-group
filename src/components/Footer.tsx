@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { CookieSettings } from './CookieChoice'
 import { NAVIGATION, PLANTS, SERVICES, SITE, waLink } from '@/lib/constants'
 
 export function Footer() {
@@ -102,6 +103,7 @@ export function Footer() {
             <Link href="/privacy" className="hover:text-cream">
               Privacy
             </Link>
+            <CookieSettings />
           </nav>
         </div>
       </div>

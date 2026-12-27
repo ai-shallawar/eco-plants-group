@@ -1,5 +1,6 @@
 'use client'
 
+import { visitTrail } from '@/lib/consent'
 import { useCallback, useEffect, useState } from 'react'
 import { BookingPicker, formatSlot, formatTime, nowIn, parseDateKey, toDateKey, type BookingValue, type Taken } from '@/components/booking'
 import { BOOKING, BOOKING_SERVICES, FREE_VISIT_KM, menuValueOf, needsSiteVisit, purposeOf, serviceOf, stepsFor, type BookingPurpose } from '@/lib/booking-config'
@@ -87,7 +88,7 @@ export function BookingForm({
       const res = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, purpose, service, gardenTypes: landscape.types, area: landscape.extra, plants: plants.types, plantQty: plants.extra, date: slot.date, time: slot.time }),
+        body: JSON.stringify({ ...data, purpose, service, gardenTypes: landscape.types, area: landscape.extra, plants: plants.types, plantQty: plants.extra, date: slot.date, time: slot.time, trail: visitTrail() }),
       })
       const out = await res.json().catch(() => ({}))
       if (res.ok && out.booking) {

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { visitTrail } from '@/lib/consent'
 import { CARE_SERVICES, PLANTS, SERVICES, waLink } from '@/lib/constants'
 import { GIFT_MIN, GIFT_OCCASIONS, GIFT_PLANTS } from '@/lib/gifting'
 import { CheckIcon, WhatsAppIcon } from './Icons'
@@ -23,7 +24,7 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, kind }),
+        body: JSON.stringify({ ...data, kind, trail: visitTrail() }),
       })
       setStatus(res.ok ? 'sent' : 'error')
     } catch {
@@ -153,7 +154,7 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
         <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> Faster? WhatsApp us — we reply in minutes.
       </p>
       <p className="mt-2 text-center text-xs text-bark/80">
-        We use your details only to reply to this enquiry.{' '}
+        We use your details to help with your enquiry.{' '}
         <Link href="/privacy" className="underline hover:text-forest">
           Privacy policy
         </Link>

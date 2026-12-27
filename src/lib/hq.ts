@@ -13,7 +13,29 @@ export type HqEnquiry = {
   address?: unknown
   /** A booked site visit, "YYYY-MM-DDTHH:mm" in India time. */
   visit?: string
+  trail?: object
 }
+
+/** Their visits, from someone who accepted cookies, with the device and the approximate city of this request. HQ checks every part. */
+export function trailOf(req: Request, sent: unknown): object | undefined {
+  if (!sent || typeof sent !== 'object' || JSON.stringify(sent).length > 6000) return undefined
+  let city = ''
+  try {
+    city = decodeURIComponent(req.headers.get('x-vercel-ip-city') ?? '')
+  } catch {}
+  return { ...sent, city, device: deviceOf(req.headers.get('user-agent') ?? '') }
+}
+
+const DEVICES: [RegExp, string][] = [
+  [/iphone/i, 'iPhone'],
+  [/ipad/i, 'iPad'],
+  [/android.*mobi/i, 'Android phone'],
+  [/android|tablet/i, 'Android tablet'],
+  [/windows/i, 'Windows computer'],
+  [/macintosh/i, 'Mac'],
+]
+/** The kind of device. Browsers hide the exact model, and an iPad can look like a Mac. */
+const deviceOf = (ua: string) => DEVICES.find(([re]) => re.test(ua))?.[1] ?? 'Computer'
 
 /**
  * Puts an enquiry in the HQ dashboard as a lead. Never throws: the email is the main copy, this runs next to it.
