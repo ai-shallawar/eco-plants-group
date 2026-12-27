@@ -13,11 +13,13 @@ export async function POST(request: NextRequest) {
       return Response.json({ error: 'Name and phone are required' }, { status: 400 })
     }
 
-    const isPlants = kind === 'plants'
+    const isGifts = kind === 'gifts'
+    const isPlants = kind === 'plants' || isGifts
     const rows: [string, unknown][] = isPlants
       ? [
           ['Plant', body.plant],
           ['Quantity', body.quantity],
+          ...(isGifts ? [['Occasion', body.occasion] as [string, unknown]] : []),
         ]
       : [
           ['Type of space', body.projectType],
@@ -31,7 +33,7 @@ export async function POST(request: NextRequest) {
       )
       .join('')
 
-    const subject = `${isPlants ? '🌿 Bulk plant enquiry' : '🏡 Landscaping enquiry'} — ${String(name).replace(/[\r\n]/g, ' ').slice(0, 80)}`
+    const subject = `${isGifts ? '🎁 Gift plant enquiry' : isPlants ? '🌿 Bulk plant enquiry' : '🏡 Landscaping enquiry'} — ${String(name).replace(/[\r\n]/g, ' ').slice(0, 80)}`
     const html = `<div style="font-family:sans-serif;max-width:600px;margin:auto">
       <h2 style="color:#1f3a2b">${esc(subject)}</h2>
       <table style="width:100%;border-collapse:collapse">${table}</table>

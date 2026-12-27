@@ -8,7 +8,7 @@ import { SITE, waLink } from '@/lib/constants'
 export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
   title: 'Contact — Site Visits & Bulk Plant Quotes',
-  description: 'Call or WhatsApp Eco Plants Group for landscaping quotes and bulk plant prices in Bengaluru.',
+  description: 'Call or WhatsApp Eco Plants Group for landscaping quotes, bulk plant prices and gift plants in Bengaluru.',
 }
 
 export default function ContactPage() {
@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let's talk greenery"
-        text="Landscaping or bulk plants — WhatsApp is the fastest way to reach us."
+        text="Landscaping, bulk plants or gifts — WhatsApp is the fastest way to reach us."
       />
       <section className="py-16 md:py-24">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">

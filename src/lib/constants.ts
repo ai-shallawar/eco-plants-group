@@ -287,6 +287,10 @@ export const FAQS = [
     a: 'Tell us what you need on WhatsApp. We quote for small bulk orders too, and prices drop as quantity goes up.',
   },
   {
+    q: 'Do you supply plants as gifts?',
+    a: 'Yes, for weddings, functions, special guests and teams. Plants come potted and packed, with your logo if you like, from 50 plants. See the Gifting page for the plants and packs.',
+  },
+  {
     q: 'How is landscaping priced?',
     a: 'Per square foot, depending on the type of garden, plants and materials. The quote is free, and so is the site visit within 5 km of our farm; visits beyond 5 km are chargeable.',
   },

@@ -32,7 +32,7 @@ export const businessSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Landscaping services and bulk plants',
+    name: 'Landscaping services, bulk plants and gift plants',
     itemListElement: [
       ...SERVICES.map((s) => ({
         '@type': 'Offer',
@@ -46,6 +46,10 @@ export const businessSchema = {
         '@type': 'Offer',
         itemOffered: { '@type': 'Product', name: p.name, description: p.benefit },
       })),
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Gift plants', description: 'Potted and packed plants as gifts for weddings, functions and teams.' },
+      },
     ],
   },
   review: TESTIMONIALS.map((t) => ({
