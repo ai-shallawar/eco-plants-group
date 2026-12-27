@@ -4,6 +4,7 @@ import { Container, Eyebrow, PageHero, PlantCard, SectionHeading } from '@/compo
 import { EnquiryForm } from '@/components/EnquiryForm'
 import Link from 'next/link'
 import { CheckIcon, LeafIcon, PhoneIcon, TruckIcon, WhatsAppIcon } from '@/components/Icons'
+import { PlantsSwitch } from '@/components/PlantsSwitch'
 import { Reveal } from '@/components/Reveal'
 import { FarmPhoto, PlantTicker } from '@/components/Media'
 import { BUYERS, PLANTS, PRICE_TIERS, SITE, waLink } from '@/lib/constants'
@@ -20,6 +21,7 @@ export default function PlantsPage() {
   return (
     <>
       <PageHero
+        top={<PlantsSwitch at="/plants" />}
         eyebrow={`${SITE.hubName} · by Eco Plants Group`}
         title="Air-purifying plants, farm-direct in bulk"
         text="We grow a short list of the best indoor air-purifying plants in large numbers — led by our specialty, the Areca Palm."
