@@ -241,16 +241,20 @@ export function PageHero({
   text,
   children,
   media,
+  top,
 }: {
   eyebrow: string
   title: string
   text: string
   children?: React.ReactNode
   media?: React.ReactNode
+  /** A row of its own above the title */
+  top?: React.ReactNode
 }) {
   return (
     <section className="page-hero relative overflow-hidden bg-forest text-cream">
       <Container className={`py-14 md:py-20 ${media ? 'grid items-center gap-10 md:grid-cols-[1.3fr_1fr]' : ''}`}>
+        {top && <div className="col-span-full -mb-2">{top}</div>}
         <div>
           <div className="rise-in">
             <Eyebrow light>{eyebrow}</Eyebrow>

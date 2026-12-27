@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Container, Eyebrow, SectionHeading } from '@/components/Blocks'
 import { GiftQuote } from '@/components/GiftQuote'
 import { AirIcon, CheckIcon, SunIcon, WhatsAppIcon } from '@/components/Icons'
+import { PlantsSwitch } from '@/components/PlantsSwitch'
 import { Reveal } from '@/components/Reveal'
 import { waLink } from '@/lib/constants'
 import { GIFT_FAQS, GIFT_MIN, GIFT_PACKS, GIFT_PLANTS } from '@/lib/gifting'
@@ -41,12 +42,12 @@ export default function GiftingPage() {
       />
 
       <section className="page-hero relative overflow-hidden bg-forest text-cream">
-        <Container className="grid items-center gap-10 py-12 md:py-20 lg:grid-cols-2">
+        <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2">
+          <div className="col-span-full -mb-2">
+            <PlantsSwitch at="/gifting" />
+          </div>
           <div>
-            <div className="rise-in">
-              <Eyebrow light>Gifting</Eyebrow>
-            </div>
-            <h1 className="rise-in mt-3 text-4xl leading-tight [animation-delay:100ms] md:text-6xl">A gift that keeps growing</h1>
+            <h1 className="rise-in text-4xl leading-tight [animation-delay:100ms] md:text-6xl">A gift that keeps growing</h1>
             <p className="rise-in mt-5 max-w-xl text-lg text-cream/75 [animation-delay:200ms]">
               A bouquet lasts a few days. A plant stays for years. For weddings, functions, special guests and teams, potted, packed and delivered from {GIFT_MIN} plants.
             </p>

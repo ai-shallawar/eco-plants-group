@@ -7,15 +7,19 @@ import { NAVIGATION, SITE, waLink } from '@/lib/constants'
 import { PhoneIcon, WhatsAppIcon } from './Icons'
 import { Logo } from './Logo'
 
-/** Desktop: these go under "More"; the booking link becomes a button. Mobile menu and footer list everything. */
+/** Bulk plants and gifts share one menu item: a switch at the top of both pages leads from one to the other. The footer lists both. */
+const GIFTS = '/gifting'
+const PLANTS = '/plants'
+const MENU = NAVIGATION.filter((n) => n.href !== GIFTS).map((n) => (n.href === PLANTS ? { ...n, name: 'Plants & Gifts' } : n))
+/** Desktop: these go under "More"; the booking link becomes a button. The mobile menu lists everything. */
 const MORE = ['/blog', '/about', '/contact']
 const BOOK = '/book'
-const main = NAVIGATION.filter((n) => !MORE.includes(n.href) && n.href !== BOOK)
+const main = MENU.filter((n) => !MORE.includes(n.href) && n.href !== BOOK)
 /** Which menu item a page belongs to; none for the homepage. */
 const tabOf = (path: string) =>
-  path.startsWith(BOOK) ? BOOK : MORE.some((m) => path.startsWith(m)) ? 'more' : main.find((n) => path.startsWith(n.href))?.href
+  path.startsWith(BOOK) ? BOOK : path.startsWith(GIFTS) ? PLANTS : MORE.some((m) => path.startsWith(m)) ? 'more' : main.find((n) => path.startsWith(n.href))?.href
 
-const more = NAVIGATION.filter((n) => MORE.includes(n.href))
+const more = MENU.filter((n) => MORE.includes(n.href))
 
 /** "More ▾" menu: opens on click (and hover with a mouse), closes on Escape, outside click or choosing a link. */
 function MoreMenu({ pathname, onGo }: { pathname: string; onGo: (e: React.MouseEvent, tab: string) => void }) {
@@ -185,8 +189,7 @@ export function Navbar() {
               pathname === BOOK ? 'border-leaf-dark bg-leaf-soft text-forest' : 'border-forest/25 text-forest hover:border-forest hover:bg-forest/5'
             }`}
           >
-            {/* Shorter on an iPad held sideways, so everything fits in the bar */}
-            Book<span className="hidden xl:inline"> a consultation</span>
+            Book a consultation
           </Link>
           <a
             href={waLink('Hi Eco Plants Group, I have an enquiry.')}
@@ -212,7 +215,7 @@ export function Navbar() {
 
       {open && (
         <nav className="border-t border-forest/10 px-4 pb-6 pt-2 lg:hidden">
-          {NAVIGATION.map((item) => (
+          {MENU.map((item) => (
             <Link
               key={item.href}
               href={item.href}
