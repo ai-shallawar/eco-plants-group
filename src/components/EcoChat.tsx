@@ -50,12 +50,21 @@ const LEAVES = [
   ['222px', '16px', '0.7s'],
 ]
 
+/** A leaf that folds into the butterfly, with small leaves drifting down around it. */
 const Leaves = () => (
-  <span className="cb-arrive cb-leaves" aria-hidden="true">
-    {LEAVES.map(([x, s, d]) => (
-      <i key={x} style={{ '--x': x, '--s': s, '--d': d } as CSSProperties} />
-    ))}
-  </span>
+  <>
+    <span className="cb-arrive cb-leaf" aria-hidden="true">
+      <b>
+        <i />
+        <i />
+      </b>
+    </span>
+    <span className="cb-arrive cb-leaves" aria-hidden="true">
+      {LEAVES.map(([x, s, d]) => (
+        <i key={x} style={{ '--x': x, '--s': s, '--d': d } as CSSProperties} />
+      ))}
+    </span>
+  </>
 )
 
 export function EcoChat() {
