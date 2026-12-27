@@ -1,46 +1,19 @@
 import 'server-only'
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { createHmac, timingSafeEqual } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { callScript, sheetConfigured } from './sheet-script'
-import { computeTotals, DOC_LABELS, totalSummary, validTill, type BillDoc } from './billing'
+import type { BillDoc } from '@/components/billing/doc'
 
 /*
- * Storage: the owner's billing Google Sheet (see sheet-script.ts).
- * In local development without the script URL, documents are kept in .billing-dev.json.
+ * Documents are made in Shallavar HQ and kept in the owner's billing Google Sheet (see sheet-script.ts). Here they are only shown.
+ * In local development without the script URL, they are read from .billing-dev.json.
  */
 
 const DEV_FILE = path.join(process.cwd(), '.billing-dev.json')
 const isProd = process.env.NODE_ENV === 'production'
 
-const ID_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-export function newId(len = 8) {
-  const bytes = randomBytes(len)
-  return Array.from(bytes, (b) => ID_ALPHABET[b % ID_ALPHABET.length]).join('')
-}
-
-export const isValidId = (id: string) => /^[A-Z2-9]{8}$/.test(id)
-
-/** Flat summary written to the sheet row, next to the full JSON. */
-function summary(doc: BillDoc) {
-  const t = computeTotals(doc)
-  const r = t.rows[0]
-  return {
-    type: doc.type,
-    date: doc.date,
-    customer: doc.customer.name,
-    phone: doc.customer.phone,
-    work: doc.customer.work,
-    total: totalSummary(t),
-    validTill: validTill(doc),
-    taxable: r.taxable,
-    gst: r.cgst + r.sgst,
-    grand: r.total,
-    received: doc.amountReceived,
-    balance: r.total - doc.amountReceived,
-    quoteRef: doc.quoteRef,
-  }
-}
+const isValidId = (id: string) => /^[A-Z2-9]{8}$/.test(id)
 
 async function readDev(): Promise<BillDoc[]> {
   try {
@@ -50,32 +23,7 @@ async function readDev(): Promise<BillDoc[]> {
   }
 }
 
-/** Save a new document. Returns it with its id and running number. */
-export async function saveDoc(doc: BillDoc, link: (id: string) => string): Promise<BillDoc> {
-  const id = newId()
-  const year = doc.date.slice(0, 4)
-  const prefix = `${DOC_LABELS[doc.type].prefix}-${year}-`
-
-  if (sheetConfigured()) {
-    const data = await callScript<{ number: string }>({
-      action: 'create',
-      id,
-      prefix,
-      link: doc.type === 'invoice' ? '' : link(id),
-      summary: summary(doc),
-      doc: { ...doc, id },
-    })
-    return { ...doc, id, number: data.number }
-  }
-
-  if (isProd) throw new Error('Billing storage is not configured (BILLING_SCRIPT_URL).')
-  const all = await readDev()
-  const n = all.filter((d) => d.number.startsWith(prefix)).length + 1
-  const saved = { ...doc, id, number: `${prefix}${String(n).padStart(3, '0')}` }
-  await fs.writeFile(DEV_FILE, JSON.stringify([...all, saved], null, 2))
-  return saved
-}
-
+/** The document behind a customer link. */
 export async function getDoc(id: string): Promise<BillDoc | null> {
   if (!isValidId(id)) return null
   if (sheetConfigured()) {
