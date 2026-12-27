@@ -21,6 +21,12 @@ export const kept = (key: string) => {
   }
 }
 
+// A refresh starts the chat from the beginning. Moving between pages keeps it.
+try {
+  const [page] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  if (page?.type === 'reload') [USED, NEXT, 'chat-seen', 'chat-messages'].forEach((key) => sessionStorage.removeItem(key))
+} catch {}
+
 /** Invites the visitor to chat, then reminds them after 30 seconds and each minute after that, until they open it. Quiet while they type or are away. */
 export function useHello() {
   const [shown, setShown] = useState<false | 'first' | 'again'>(false)

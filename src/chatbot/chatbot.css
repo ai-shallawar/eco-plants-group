@@ -1,14 +1,13 @@
 /* Reusable chatbot. Colours come from the config through --cb-main, --cb-dark and --cb-soft. */
 .cb,.cb-open{--main:var(--cb-main,#3f7a17);--dark:var(--cb-dark,#1f3a2b);--soft:var(--cb-soft,#e8f3dc)}
 .cb-open{position:fixed;right:24px;bottom:24px;z-index:45;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px 0 14px;border:0;border-radius:99px;background:var(--dark);color:#fff;font-weight:650;font-size:18px;box-shadow:0 6px 20px #1f3a2b40;transition:transform .2s}
-.cb-open:hover{transform:translateY(-2px)}.cb-open img{object-fit:contain;width:32px;height:32px;margin:0;padding:3px;border-radius:50%;background:#fff}
+.cb-open:hover{transform:translateY(-2px)}
 
 .cb{position:fixed;inset:auto 24px 24px auto;width:min(400px,calc(100vw - 32px));height:min(640px,calc(100dvh - 48px));margin:0;padding:0;border:0;border-radius:24px;overflow:hidden;background:#fff;color:var(--dark);font-size:17px;line-height:1.45;box-shadow:0 24px 70px #142a1e59}
 .cb:popover-open{display:flex;flex-direction:column;animation:cb-in .28s cubic-bezier(.2,.8,.2,1)}
 .cb:focus{outline:0}
 @keyframes cb-in{from{opacity:0;transform:translateY(20px)}}
 .cb-top{display:flex;align-items:center;gap:12px;padding:14px 10px 14px 18px;background:var(--dark);color:#fff}
-.cb-top>img{object-fit:contain;width:44px;height:44px;padding:5px;border-radius:50%;background:#fff;flex:none}
 .cb-top div{flex:1}.cb-top strong{display:block;font-size:20px;line-height:1.15}.cb-top span{font-size:15px}
 .cb-top button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:inherit}
 .cb :focus-visible{outline:3px solid var(--main);outline-offset:2px}.cb-top :focus-visible{outline-color:#fff}
@@ -35,7 +34,7 @@
 .cb-end a{display:block;padding:9px 0;text-align:center;font-size:16px;font-weight:600;text-underline-offset:4px}
 
 @media(max-width:767px){.cb-open{right:14px;bottom:calc(74px + env(safe-area-inset-bottom));width:56px;min-height:56px;padding:0;justify-content:center}
- .cb-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+ .cb-open .cb-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:600px){.cb{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0}}
 @media(prefers-reduced-motion:reduce){.cb:popover-open{animation:none}}
 
@@ -65,31 +64,47 @@
 .cb-hello>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cb-hello>div button{padding:0 14px;border-radius:99px;background:var(--soft)}
 .cb-hello :focus-visible{outline:3px solid var(--main);outline-offset:2px}
 @keyframes cb-pop{from{opacity:0;transform:translateY(16px) scale(.92)}}
-@keyframes cb-wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg) scaleX(.86)}}
 @media(max-width:767px){.cb-hello{right:14px;bottom:calc(142px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.cb-hello,.cb-hi svg,.cb-hi img,.cb-dots i{animation:none}}
 
-.cb button,.cb-open,.cb-hello button{cursor:pointer}.cb a{text-decoration:underline}.cb-top>img{background:#fff}
-
+.cb button,.cb-open,.cb-hello button{cursor:pointer}.cb a{text-decoration:underline}
 /* Motion: the butterfly flies in and lands beside the greeting, then the chat opens out of its button */
 .cb-flight,.cb-arrive{display:block;flex:none;width:44px;height:44px}
-.cb-flight{animation:cb-flight 2.4s cubic-bezier(.45,.05,.35,1) both}
+.cb-flight{pointer-events:none;animation:cb-flight 2.4s linear both}
 .cb-arrive{position:absolute;left:14px;top:14px;pointer-events:none}
-.cb-hi .cb-flight>*{display:block;transform-origin:72% 82%;animation:cb-flap .2s ease-in-out 12 alternate,cb-wave 2.4s ease-in-out 2.4s infinite}
-@keyframes cb-flight{0%{transform:translate(-30px,-150px) rotate(-24deg) scale(1.2);opacity:0}8%{opacity:1}34%{transform:translate(110px,-120px) rotate(16deg) scale(1.9)}62%{transform:translate(170px,-46px) rotate(-14deg) scale(1.7)}84%{transform:translate(34px,-26px) rotate(8deg) scale(1.25)}100%{transform:none}}
-@keyframes cb-flap{to{transform:scaleX(.38) skewY(6deg)}}
+.cb-hi .cb-flight>*{display:block;transform-origin:75% 78%;animation:cb-flap .2s ease-in-out 12 alternate,cb-rest 3.6s ease-in-out 2.4s infinite}
+/* It always flies the way it faces: each step turns the body along the path, and the logo faces 40 degrees up and right */
+@keyframes cb-flight{0%{transform:translate(-320px,-90px) rotate(-11deg) scale(1.80);opacity:0}5%{transform:translate(-295px,-119px) rotate(-7deg) scale(1.76);opacity:1}10%{transform:translate(-268px,-144px) rotate(1deg) scale(1.72)}15%{transform:translate(-238px,-163px) rotate(18deg) scale(1.68)}20%{transform:translate(-205px,-167px) rotate(50deg) scale(1.64)}25%{transform:translate(-176px,-153px) rotate(78deg) scale(1.60)}30%{transform:translate(-155px,-132px) rotate(92deg) scale(1.56)}35%{transform:translate(-139px,-108px) rotate(98deg) scale(1.52)}40%{transform:translate(-125px,-86px) rotate(98deg) scale(1.48)}45%{transform:translate(-111px,-64px) rotate(97deg) scale(1.44)}50%{transform:translate(-98px,-45px) rotate(95deg) scale(1.40)}55%{transform:translate(-86px,-27px) rotate(92deg) scale(1.36)}60%{transform:translate(-73px,-12px) rotate(87deg) scale(1.32)}65%{transform:translate(-60px,0px) rotate(78deg) scale(1.28)}70%{transform:translate(-46px,8px) rotate(65deg) scale(1.24)}75%{transform:translate(-33px,12px) rotate(45deg) scale(1.20)}80%{transform:translate(-21px,11px) rotate(26deg) scale(1.16)}85%{transform:translate(-12px,8px) rotate(13deg) scale(1.12)}90%{transform:translate(-6px,4px) rotate(6deg) scale(1.08)}95%{transform:translate(-1px,1px) rotate(1deg) scale(1.04)}100%{transform:none}}
+@keyframes cb-flight-phone{0%{transform:translate(-62px,-210px) rotate(135deg) scale(1.70);opacity:0}6.25%{transform:translate(-63px,-183px) rotate(131deg) scale(1.66);opacity:1}12.5%{transform:translate(-63px,-157px) rotate(129deg) scale(1.61)}18.75%{transform:translate(-62px,-133px) rotate(126deg) scale(1.57)}25%{transform:translate(-61px,-110px) rotate(124deg) scale(1.52)}31.25%{transform:translate(-58px,-89px) rotate(122deg) scale(1.48)}37.5%{transform:translate(-55px,-69px) rotate(119deg) scale(1.44)}43.75%{transform:translate(-51px,-51px) rotate(116deg) scale(1.39)}50%{transform:translate(-46px,-35px) rotate(112deg) scale(1.35)}56.25%{transform:translate(-41px,-21px) rotate(107deg) scale(1.31)}62.5%{transform:translate(-35px,-9px) rotate(98deg) scale(1.26)}68.75%{transform:translate(-27px,0px) rotate(83deg) scale(1.22)}75%{transform:translate(-19px,5px) rotate(56deg) scale(1.18)}81.25%{transform:translate(-11px,6px) rotate(27deg) scale(1.13)}87.5%{transform:translate(-5px,3px) rotate(10deg) scale(1.09)}93.75%{transform:translate(-1px,1px) rotate(3deg) scale(1.04)}100%{transform:none}}
+@media(max-width:767px){.cb-flight{animation-name:cb-flight-phone}}
+/* Resting: two slow wing folds, then still */
+@keyframes cb-rest{0%,40%,70%,100%{transform:none}20%,55%{transform:rotate(-40deg) scaleY(.6) rotate(40deg)}}
+/* The wings fold toward the body, which lies at about 40 degrees in the logo, so the body stays still */
+@keyframes cb-flap{to{transform:rotate(-40deg) scaleY(.45) rotate(40deg)}}
 .cb:popover-open{transform-origin:calc(100% - 60px) 100%;animation:cb-in .42s cubic-bezier(.2,1.1,.3,1)}
 @keyframes cb-in{from{opacity:0;transform:translateY(28px) scale(.72)}}
 .cb-turn:nth-last-child(-n+2){animation:cb-say .34s cubic-bezier(.2,.9,.3,1) backwards}.cb-turn:last-child{animation-delay:.09s}
 @keyframes cb-say{from{opacity:0;transform:translateY(14px)}}
 .cb-card{animation:cb-say .4s cubic-bezier(.2,1.2,.4,1) backwards}
-.cb-top>:first-child,.cb-open>:first-child{transform-origin:72% 82%}
-.cb:popover-open .cb-top>:first-child{animation:cb-flap .18s ease-in-out .3s 6 alternate}
-.cb .cb-top.busy>:first-child{animation:cb-flap .26s ease-in-out infinite alternate}
-@media(hover:hover){.cb-open:hover>:first-child{animation:cb-flap .18s ease-in-out 6 alternate}}
+/* The white circle stays still. Only the butterfly inside it moves. */
+.cb-badge{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff}.cb-top .cb-badge{width:44px;height:44px}
+.cb-badge>*{display:block;width:72%;height:72%;margin:0;object-fit:contain;transform-origin:75% 78%}
+.cb:popover-open .cb-top .cb-badge>*{animation:cb-flap .18s ease-in-out .3s 6 alternate}
+.cb .cb-top.busy .cb-badge>*{animation:cb-flap .26s ease-in-out infinite alternate}
+@media(hover:hover){.cb-open:hover .cb-badge>*{animation:cb-flap .3s ease-in-out 6 alternate}}
 
+/* A leaf glides in tip first, folds along its middle and opens into the butterfly */
+.cb-leaf{animation:cb-flight 2.4s linear both}
+.cb-leaf b{position:absolute;inset:0;perspective:220px;transform:rotate(50deg)}
+.cb-leaf i{position:absolute;top:0;width:22px;height:44px;animation:cb-fold 1.1s ease-in both}
+.cb-leaf i:first-child{left:0;transform-origin:100% 50%;clip-path:path("M22 0C6 9 1 27 22 44Z");background:repeating-linear-gradient(28deg,#76b83b 0 6px,#8fcb55 6px 7px)}
+.cb-leaf i:last-child{right:0;--turn:-1;transform-origin:0 50%;clip-path:path("M0 0C16 9 21 27 0 44Z");background:repeating-linear-gradient(-28deg,#5a9a26 0 6px,#8fcb55 6px 7px)}
+.cb-leaf~.cb-hi .cb-flight{animation-name:cb-flight,cb-unfold;animation-duration:2.4s;animation-timing-function:linear;animation-fill-mode:both}
+@media(max-width:767px){.cb-leaf{animation-name:cb-flight-phone}.cb-leaf~.cb-hi .cb-flight{animation-name:cb-flight-phone,cb-unfold}}
+@keyframes cb-fold{0%,28%{transform:none}66%{transform:rotateY(calc(var(--turn,1)*68deg))}85%{opacity:1}100%{opacity:0;transform:rotateY(calc(var(--turn,1)*25deg))}}
+@keyframes cb-unfold{0%,36%{filter:opacity(0)}46%,100%{filter:none}}
 /* Leaves drift down as the butterfly lands */
-.cb-leaves i{position:absolute;top:-96px;left:var(--x);width:var(--s);height:calc(var(--s)*.62);border-radius:0 100% 0 100%;background:linear-gradient(135deg,#76b83b 48%,#5a9a26 49% 52%,#8fcb55 53%);opacity:0;animation:cb-leaf 3.2s ease-in var(--d) both}
-@keyframes cb-leaf{0%{opacity:0;transform:translate(0,-20px) rotate(0)}12%{opacity:1}35%{transform:translate(26px,46px) rotate(95deg) rotateX(50deg)}65%{transform:translate(-14px,112px) rotate(190deg) rotateX(-40deg)}82%{opacity:1}100%{opacity:0;transform:translate(16px,176px) rotate(300deg)}}
+.cb-leaves i{position:absolute;top:-96px;left:var(--x);width:var(--s);height:calc(var(--s)*.62);border-radius:0 100% 0 100%;background:linear-gradient(135deg,#76b83b 48%,#5a9a26 49% 52%,#8fcb55 53%);opacity:0;animation:cb-drift 3.2s ease-in var(--d) both}
+@keyframes cb-drift{0%{opacity:0;transform:translate(0,-20px) rotate(0)}12%{opacity:1}35%{transform:translate(26px,46px) rotate(95deg) rotateX(50deg)}65%{transform:translate(-14px,112px) rotate(190deg) rotateX(-40deg)}82%{opacity:1}100%{opacity:0;transform:translate(16px,176px) rotate(300deg)}}
 @media(max-width:600px){.cb:popover-open{transform-origin:50% 100%;animation-name:cb-say}}
-@media(prefers-reduced-motion:reduce){.cb-arrive{display:none}.cb-hello,.cb-hello *,.cb:popover-open,.cb:popover-open *,.cb .cb-top.busy>*,.cb-open:hover>*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.cb-arrive{display:none}.cb-hello,.cb-hello *,.cb:popover-open,.cb:popover-open *,.cb .cb-top.busy *,.cb-open:hover *{animation:none!important}}
