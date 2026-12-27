@@ -62,6 +62,7 @@ function readSize(text: string, bare: boolean): number | undefined {
 type Job = 'landscaping' | 'maintenance' | 'maintenance-monthly' | 'repot' | 'plants'
 
 function readJob(text: string): Job | undefined {
+  if (/\bgift/.test(text)) return 'plants'
   if (/re-?\s?pot/.test(text)) return 'repot'
   const care = /maint[ae]?i?n|clean|mow|trim|prun|weed|garden care/.test(text)
   if (/month/.test(text) && (care || /plan|visit/.test(text))) return 'maintenance-monthly'
@@ -132,7 +133,7 @@ function estimate(text: string, remember: string, latest: string): Smart | null 
   if (job === 'plants') return null
 
   const space = SERVICES.find((s) => s.id === find(SPACE_WORDS, text))
-  const wantsPrice = remember !== '' || /price|cost|rate|charge|estimate|how much|quote|budget/.test(text)
+  const wantsPrice = remember !== '' || /price|cost|\brates?\b|charge|estimate|how much|quote|budget/.test(text)
   if (!space)
     return size || /estimate/.test(text)
       ? {

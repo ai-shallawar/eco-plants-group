@@ -1,5 +1,6 @@
 import { BOOKING_STEPS, FREE_VISIT_KM } from '@/lib/booking-config'
 import { CARE_SERVICES, FAQS, PLANTS, PRICE_TIERS, SERVICES, SITE } from '@/lib/constants'
+import { GIFT_MIN, GIFT_PACKS, GIFT_PLANTS } from '@/lib/gifting'
 import {
   inrPrice,
   MAINTENANCE_INCLUDES,
@@ -26,6 +27,7 @@ const MENU = { label: 'Main menu', step: 'menu' }
 const menu: BotStep['options'] = [
   { label: 'Landscaping', step: 'landscaping' },
   { label: 'Bulk plants', step: 'plants' },
+  { label: 'Gift plants', step: 'gifting' },
   { label: 'Garden care', step: 'care' },
   { label: 'Prices', step: 'price' },
   BOOK,
@@ -86,6 +88,15 @@ export const ecoBot: BotConfig = {
         { label: 'Get a plant quote', step: 'plantcall' },
         MENU,
       ],
+    },
+    gifting: {
+      say: [
+        `A plant is a lovely gift for weddings, functions, special guests and teams, and it lasts much longer than a bouquet. We suggest ${GIFT_PLANTS.map((p) => p.name).join(', ')}.`,
+        ...GIFT_PACKS.map((p) => `${p.name} pack: ${p.includes.join(', ').toLowerCase()}.`),
+        `The smallest gift order is ${GIFT_MIN} plants.`,
+      ],
+      links: [{ label: 'See gifts and get a price', href: '/gifting' }],
+      options: [{ label: 'Get a plant quote', step: 'plantcall' }, MENU],
     },
     plantprice: {
       say: [
@@ -239,6 +250,8 @@ export const ecoBot: BotConfig = {
       step: 'landscaping',
       words: ['landscap*', 'garden', 'gardens', 'lawn', 'terrace', 'balcony', 'vertical garden*', 'green wall', 'villa', 'hotel', 'office'],
     },
+    // "Gift" is listed three ways so it outweighs a plant's name or "price" in the same question
+    { step: 'gifting', words: ['gift*', 'gift', 'gifts', 'gif*', 'gift plant*', 'plant gift*', 'corporate gift*', 'return gift*', 'joining kit*', 'diwali', 'bouquet*', 'wedding*', 'function*', 'celebrity', 'chief guest*'] },
     { step: 'plantprice', words: ['plant price*', 'plant cost*', 'bulk price*', 'price of plant*', 'areca price*', 'areca palm price*'] },
     {
       step: 'plants',

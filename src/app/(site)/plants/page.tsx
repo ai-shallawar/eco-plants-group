@@ -155,6 +155,12 @@ export default function PlantsPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 text-bark">
+                Buying plants as gifts?{' '}
+                <Link href="/gifting" className="font-semibold text-forest underline underline-offset-4 hover:text-leaf-dark">
+                  See our gift plants and packs
+                </Link>
+              </p>
             </div>
           </Reveal>
         </Container>

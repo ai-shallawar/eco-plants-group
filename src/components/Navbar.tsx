@@ -185,7 +185,8 @@ export function Navbar() {
               pathname === BOOK ? 'border-leaf-dark bg-leaf-soft text-forest' : 'border-forest/25 text-forest hover:border-forest hover:bg-forest/5'
             }`}
           >
-            Book a consultation
+            {/* Shorter on an iPad held sideways, so everything fits in the bar */}
+            Book<span className="hidden xl:inline"> a consultation</span>
           </Link>
           <a
             href={waLink('Hi Eco Plants Group, I have an enquiry.')}
