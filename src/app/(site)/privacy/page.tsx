@@ -28,7 +28,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: 'Who can see it',
     p: [
-      'Our own team. Enquiries are delivered to our business email, and the website is hosted by Vercel. We share delivery details with a transporter only when needed to deliver your order.',
+      'Our own team. Enquiries are delivered to our business email and saved in our private staff dashboard, which needs a sign-in. The website is hosted by Vercel, and the dashboard’s database by Neon. We share delivery details with a transporter only when needed to deliver your order.',
     ],
   },
   {

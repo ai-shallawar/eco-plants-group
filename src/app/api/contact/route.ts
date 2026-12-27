@@ -1,4 +1,5 @@
-import { NextRequest } from 'next/server'
+import { after, NextRequest } from 'next/server'
+import { sendToHq } from '@/lib/hq'
 import { esc, OWNER_EMAIL, sendMail } from '@/lib/mailer'
 
 export async function POST(request: NextRequest) {
@@ -40,7 +41,26 @@ export async function POST(request: NextRequest) {
       <p style="color:#888;font-size:12px">Sent from ecoplantsgroup.in · ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>
     </div>`
 
-    await sendMail({ to: OWNER_EMAIL, subject, html })
+    // The same enquiry goes to HQ, side by side. The visitor waits for it only if the email fails.
+    const about = String((isPlants ? body.plant : body.projectType) ?? '')
+    const topic = isGifts ? 'Gift plants' : isPlants ? 'Bulk plants' : 'Landscaping'
+    const inHq = sendToHq(request, {
+      name,
+      phone,
+      type: isGifts ? 'gifting' : undefined,
+      // The chat's "Call back from chat" can be about anything, so it stands on its own
+      wants: /^call back/i.test(about) ? about : !about || about === topic || /not sure/i.test(about) ? topic : `${topic}: ${about}`,
+      facts: rows.slice(1),
+      message: body.message,
+    })
+    after(() => inHq)
+
+    try {
+      await sendMail({ to: OWNER_EMAIL, subject, html })
+    } catch (err) {
+      if (!(await inHq)) throw err
+      console.error('Enquiry email failed, but it is in HQ:', err)
+    }
     return Response.json({ success: true })
   } catch (err) {
     console.error('Contact form error:', err)
