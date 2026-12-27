@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/', 1],
     ['/landscaping', 0.9],
     ['/plants', 0.9],
+    ['/gifting', 0.8],
     ['/projects', 0.7],
     ['/blog', 0.7],
     ['/about', 0.6],

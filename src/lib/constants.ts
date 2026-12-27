@@ -42,6 +42,7 @@ export const waLink = (message: string) =>
 export const NAVIGATION = [
   { name: 'Landscaping', href: '/landscaping' },
   { name: 'Bulk Plants', href: '/plants' },
+  { name: 'Gifting', href: '/gifting' },
   { name: 'Projects', href: '/projects' },
   { name: 'Guides', href: '/blog' },
   { name: 'About', href: '/about' },
