@@ -1,5 +1,6 @@
 import { Anek_Latin } from 'next/font/google'
 import { ButterflyGuide } from '@/components/home/ButterflyGuide'
+import { CookieChoice } from '@/components/CookieChoice'
 import { EcoChat } from '@/components/EcoChat'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -20,6 +21,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <MobileActionBar />
       <ButterflyGuide />
       <EcoChat />
+      <CookieChoice />
     </div>
   )
 }

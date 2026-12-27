@@ -80,6 +80,7 @@ export default function GiftingPage() {
             {GIFT_PLANTS.map((p, i) => (
               <Reveal key={p.id} delay={i * 70} className={i ? 'h-full' : 'h-full sm:col-span-2'}>
                 <article
+                  data-look={`${p.name} (gift)`}
                   className={`flex h-full flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white ${i ? '' : 'sm:grid sm:grid-cols-[1.25fr_1fr]'}`}
                 >
                   <div className={`relative aspect-[4/5] bg-leaf-soft ${i ? '' : 'sm:aspect-auto sm:min-h-96'}`}>

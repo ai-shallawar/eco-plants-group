@@ -63,7 +63,7 @@ export function ServiceGrid() {
         const Icon = SERVICE_ICONS[s.id]
         return (
           <Reveal key={s.id} delay={i * 60}>
-            <div className="group h-full rounded-3xl border border-forest/10 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
+            <div data-look={s.title} className="group h-full rounded-3xl border border-forest/10 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-leaf-soft text-leaf-dark">
                 <Icon />
               </div>
@@ -124,7 +124,7 @@ export function CareGrid() {
 export function PlantCard({ plant, index = 0 }: { plant: (typeof PLANTS)[number]; index?: number }) {
   return (
     <Reveal delay={index * 70} className={`h-full ${plant.featured ? 'sm:col-span-2' : ''}`}>
-      <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white">
+      <article data-look={plant.name} className="flex h-full flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white">
         <div
           className={`group/photo relative overflow-hidden bg-leaf-soft ${plant.featured ? 'aspect-[4/5] sm:aspect-[8/5]' : 'aspect-[4/5]'}`}
           tabIndex={0}
