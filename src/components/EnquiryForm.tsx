@@ -3,9 +3,10 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { CARE_SERVICES, PLANTS, SERVICES, waLink } from '@/lib/constants'
+import { GIFT_MIN, GIFT_OCCASIONS, GIFT_PLANTS } from '@/lib/gifting'
 import { CheckIcon, WhatsAppIcon } from './Icons'
 
-type Kind = 'landscaping' | 'plants'
+type Kind = 'landscaping' | 'plants' | 'gifts'
 
 const field =
   'mt-1 w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-ink outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/30'
@@ -46,11 +47,12 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
     <form onSubmit={onSubmit} className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
       {/* Spam trap: hidden from people, bots fill it in */}
       <input type="text" name="company_site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <div className="grid grid-cols-2 gap-1 rounded-full bg-cream p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-full bg-cream p-1">
         {(
           [
             ['landscaping', 'Landscaping'],
             ['plants', 'Bulk plants'],
+            ['gifts', 'Gifts'],
           ] as const
         ).map(([k, label]) => (
           <button
@@ -100,8 +102,8 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
           <>
             <label className="text-sm font-medium text-forest">
               Plant
-              <select name="plant" className={field}>
-                {PLANTS.map((p) => (
+              <select key={kind} name="plant" className={field}>
+                {(kind === 'gifts' ? GIFT_PLANTS : PLANTS).map((p) => (
                   <option key={p.id}>{p.name}</option>
                 ))}
                 <option>Mixed / not sure</option>
@@ -109,14 +111,24 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
             </label>
             <label className="text-sm font-medium text-forest">
               Quantity
-              <input name="quantity" inputMode="numeric" placeholder="e.g. 100" className={field} />
+              <input name="quantity" inputMode="numeric" placeholder={kind === 'gifts' ? `From ${GIFT_MIN}` : 'e.g. 100'} className={field} />
             </label>
+            {kind === 'gifts' && (
+              <label className="text-sm font-medium text-forest sm:col-span-2">
+                Occasion
+                <select name="occasion" className={field}>
+                  {GIFT_OCCASIONS.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              </label>
+            )}
           </>
         )}
 
         <label className="text-sm font-medium text-forest sm:col-span-2">
           Location & details
-          <textarea name="message" rows={3} className={field} placeholder="Area / city, sizes, timeline…" />
+          <textarea name="message" rows={3} className={field} placeholder={kind === 'gifts' ? 'Delivery place, date, Classic or Premium pack…' : 'Area / city, sizes, timeline…'} />
         </label>
       </div>
 
@@ -124,7 +136,7 @@ export function EnquiryForm({ defaultKind = 'landscaping' }: { defaultKind?: Kin
         disabled={status === 'sending'}
         className="mt-6 w-full rounded-full bg-forest py-3.5 font-semibold text-cream hover:bg-forest-deep disabled:opacity-60"
       >
-        {status === 'sending' ? 'Sending…' : kind === 'plants' ? 'Get bulk price' : 'Get free estimate'}
+        {status === 'sending' ? 'Sending…' : kind === 'plants' ? 'Get bulk price' : kind === 'gifts' ? 'Get gift price' : 'Get free estimate'}
       </button>
 
       {status === 'error' && (

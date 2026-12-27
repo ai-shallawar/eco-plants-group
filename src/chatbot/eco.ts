@@ -52,6 +52,7 @@ export const ecoBot: BotConfig = {
     picks: [
       { label: 'Garden price', ask: 'Estimate landscaping' },
       { label: 'Bulk plants', step: 'plants' },
+      { label: 'Gift plants', step: 'gifting' },
       { label: 'Book a call', ask: 'Book a call' },
     ],
   },

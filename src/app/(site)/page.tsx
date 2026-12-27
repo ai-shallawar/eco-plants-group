@@ -82,7 +82,12 @@ export default function Home() {
         <div className={wrap}>
           <h2 className={`${heading} max-w-[14ch]`}>Only need the plants?</h2>
           <p className="mt-5 max-w-[38rem] text-lg leading-snug text-forest/80 md:text-xl">
-            We also sell seven indoor plants in bulk, straight from our farm, to offices, builders, nurseries and resellers.
+            We also sell seven indoor plants in bulk, straight from our farm, to offices, builders, nurseries and resellers. For weddings, functions and
+            teams, we{' '}
+            <Link href="/gifting" className="font-semibold text-forest-deep underline underline-offset-4">
+              pack plants as gifts
+            </Link>
+            .
           </p>
           <PlantPicker />
         </div>

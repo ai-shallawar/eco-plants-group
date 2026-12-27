@@ -38,7 +38,7 @@ export default function AboutPage() {
               <p>
                 Today we do two things well: <strong className="text-forest">landscaping</strong> for villas, hotels and
                 offices, and <strong className="text-forest">bulk supply</strong> of a focused range of air-purifying
-                plants through Eco Plants Hub.
+                plants through Eco Plants Hub, which we also pack as gifts.
               </p>
               <p>Because we grow our own plants, our clients get healthier greenery and fairer prices.</p>
             </div>
