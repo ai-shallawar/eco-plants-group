@@ -1,7 +1,8 @@
-import { NextRequest } from 'next/server'
-import { addDays, nowIn } from '@/components/booking/slots'
-import { BOOKING } from '@/lib/booking-config'
+import { after, NextRequest } from 'next/server'
+import { addDays, formatSlot, nowIn } from '@/components/booking/slots'
+import { BOOKING, purposeLabel, serviceOf } from '@/lib/booking-config'
 import { createBooking, getTaken, sendBookingEmails, SlotTakenError, validateBooking } from '@/lib/booking-server'
+import { sendToHq } from '@/lib/hq'
 
 const isDate = (v: string | null): v is string => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v)
 
@@ -32,6 +33,21 @@ export async function POST(req: NextRequest) {
 
   try {
     const booking = await createBooking(input)
+    const inHq = sendToHq(req, {
+      name: booking.name,
+      phone: booking.phone,
+      email: booking.email,
+      wants: (booking.service && serviceOf(booking.service)?.label) || 'Booking',
+      facts: [
+        [purposeLabel(booking.purpose), formatSlot(BOOKING, booking.date, booking.time)],
+        ['Address', booking.address],
+        ['Booking ID', booking.id],
+      ],
+      message: booking.note,
+      address: booking.address,
+      visit: booking.purpose === 'site' ? `${booking.date}T${booking.time}` : undefined,
+    })
+    after(() => inHq)
     const emailed = await sendBookingEmails(booking)
     return Response.json({ ok: true, booking: { id: booking.id, date: booking.date, time: booking.time, purpose: booking.purpose }, emailed })
   } catch (e) {
